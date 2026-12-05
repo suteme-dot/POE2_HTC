@@ -19,8 +19,8 @@ import { t } from '../../i18n/index.ts';
  * would be a second way to say something the plan already says.
  */
 const EFFECT: Readonly<Record<string, string>> = {
-  'astrids-creativity': 'a second crafted modifier — Essence, Perfect Essence or Alloy',
-  'serles-triumph': 'a fourth suffix',
+  'astrids-creativity': t('a second crafted modifier — Essence, Perfect Essence or Alloy'),
+  'serles-triumph': t('a fourth suffix'),
 };
 
 /** Title case for a pool's tag: `destruction` -> `Destruction`, as the rune's own text prints it. */
@@ -34,7 +34,9 @@ const titled = (tag: string): string => tag.charAt(0).toUpperCase() + tag.slice(
  * copy that eventually disagrees with it.
  */
 const effectOf = (rune: Rune): string =>
-  rune.effect.kind === 'pool' ? `${titled(rune.effect.tag)} modifiers to be rolled on it` : EFFECT[rune.id] ?? '';
+  rune.effect.kind === 'pool'
+    ? t('{tag} modifiers to be rolled on it', { tag: titled(rune.effect.tag) })
+    : EFFECT[rune.id] ?? '';
 
 const RunePicker: React.FC<{
   /** The base's category, which decides which runes fit it. */

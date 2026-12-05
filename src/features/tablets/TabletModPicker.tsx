@@ -5,7 +5,8 @@ import { PER_SIDE, THIN_EVIDENCE, type TabletBase, type TabletMod } from '../../
 import { t } from '../../i18n/index.ts';
 
 /** "1 in 7" — the rolls it takes, on average, for one roll on that side to be this modifier. */
-export const oneIn = (share: number): string => `1 in ${share > 0 ? Math.round(1 / share).toLocaleString() : '—'}`;
+export const oneIn = (share: number): string =>
+  t('1 in {n}', { n: share > 0 ? Math.round(1 / share).toLocaleString() : '—' });
 
 // The same controls the Plan tab's modifier picker uses, so the two pickers read as one.
 const inputCls =

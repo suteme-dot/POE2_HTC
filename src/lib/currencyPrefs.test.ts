@@ -140,16 +140,16 @@ describe('toExcludedKeys — group settings become price-sheet keys', () => {
 
 describe('describeGroup — the UI must state the effect, since the rule is non-monotone', () => {
   it('says "all" when the group is marked without narrowing', () => {
-    expect(describeGroup(OMEN_GROUP, [])).toMatch(/excluding all omens/i);
+    expect(describeGroup(OMEN_GROUP, [])).toMatch(/をすべて除外/);
   });
 
   it('names the members when narrowed', () => {
-    expect(describeGroup(STRENGTH_GROUP, ['perfect'])).toBe('excluding only Perfect');
+    expect(describeGroup(STRENGTH_GROUP, ['perfect'])).toBe('Perfect のみ除外');
   });
 
   it('says "all" for a group that has no members to narrow', () => {
     const annul = CURRENCY_GROUPS.find((g) => g.id === 'annul')!;
-    expect(describeGroup(annul, [])).toMatch(/excluding all/i);
+    expect(describeGroup(annul, [])).toMatch(/をすべて除外/);
   });
 });
 

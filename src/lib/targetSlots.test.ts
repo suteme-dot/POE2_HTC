@@ -68,7 +68,7 @@ describe('whyNotAdd — adding a NEW slot', () => {
   const full = [t('fire'), t('spell'), t('mana')]; // three prefix slots
 
   it('refuses a fourth slot on a full side', () => {
-    expect(whyNotAdd(XCOLD, full, modById)).toMatch(/side is full/i);
+    expect(whyNotAdd(XCOLD, full, modById)).toMatch(/この側は満杯/);
   });
 
   it('still allows the other side', () => {
@@ -97,11 +97,11 @@ describe('whyNotAdd — adding a NEW slot', () => {
 
   // Two carved mods in slots of their own can never both land, so this stays refused…
   it('refuses a second desecrated mod that has no alternative', () => {
-    expect(whyNotAdd(DES2, [t('des')], modById)).toMatch(/an item holds one/i);
+    expect(whyNotAdd(DES2, [t('des')], modById)).toMatch(/desecrated mod でしか埋められず/);
   });
 
   it('refuses a mod already in the target', () => {
-    expect(whyNotAdd(FIRE, [t('fire')], modById)).toMatch(/already/i);
+    expect(whyNotAdd(FIRE, [t('fire')], modById)).toMatch(/すでに目標/);
   });
 });
 
@@ -131,7 +131,7 @@ describe('whyNotAdd — joining an existing slot', () => {
   });
 
   it('refuses an alternative from the other side', () => {
-    expect(whyNotAdd(CAST, [t('fire', 0)], modById, { intoSlot: 0 })).toMatch(/same side/i);
+    expect(whyNotAdd(CAST, [t('fire', 0)], modById, { intoSlot: 0 })).toMatch(/同じ側/);
   });
 });
 
@@ -164,7 +164,7 @@ describe('whyNotAdd — desecrated alternatives', () => {
 
   // Slot 0 holds only `des`, so it is already forced; a bare second carved mod would force another.
   it('refuses a carved mod that would make a SECOND slot carved-only', () => {
-    expect(whyNotAdd(DES2, [t('des', 0)], modById)).toMatch(/an item holds one/i);
+    expect(whyNotAdd(DES2, [t('des', 0)], modById)).toMatch(/desecrated mod でしか埋められず/);
   });
 
   // …but JOINING that slot adds no slot: still one forced position, and either carved mod may fill it.
@@ -242,7 +242,7 @@ describe('free slots and the side cap', () => {
   it('refuses a mod on a side whose last position is already spoken for', () => {
     expect(whyNotAdd(MANA, two, modById)).toBeNull();
     expect(whyNotAdd(MANA, two, modById, { spare: { prefixes: 1, suffixes: 0 } }))
-      .toMatch(/side is full/i);
+      .toMatch(/この側は満杯/);
   });
 
   it('leaves a side with no free slots exactly as it was', () => {

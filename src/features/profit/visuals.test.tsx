@@ -10,8 +10,8 @@ describe('the profit verdict', () => {
   it('sets what you spend against what you get, on one scale, and says the difference', () => {
     render(<ProfitVerdict spend={100} salePrice={150} salesOnWay={20} fmt={fmt} />);
     const verdict = screen.getByRole('img');
-    expect(verdict).toHaveAttribute('aria-label', 'You spend about 100 ex and get about 170 ex: a profit of 70 ex per tablet.');
-    expect(verdict.textContent).toMatch(/Profit per tablet: about 70 ex.*counting what you sell on the way/);
+    expect(verdict).toHaveAttribute('aria-label', '約100 exを使い、約170 exを得ます。tabletあたり70 exのprofitです。');
+    expect(verdict.textContent).toMatch(/tablet あたりの利益: 平均約 70 ex.*途中で売却するものも含めて/);
     // The larger of the two fills the track; the other is drawn to the same scale.
     const fills = [...verdict.querySelectorAll<HTMLElement>('[style]')].map((e) => e.style.width);
     expect(fills).toEqual([`${(100 * 100) / 170}%`, `${(100 * 150) / 170}%`, `${(100 * 20) / 170}%`]);
@@ -19,10 +19,10 @@ describe('the profit verdict', () => {
 
   it('says a loss as a loss, and asks for a price before it has one', () => {
     render(<ProfitVerdict spend={1000} salePrice={200} salesOnWay={0} fmt={fmt} />);
-    expect(screen.getByText(/Loss per tablet: about 800 ex/)).toHaveTextContent('buying one is cheaper');
+    expect(screen.getByText(/tablet あたりの損失: 平均約 800 ex/)).toHaveTextContent('購入したほうが安く済みます');
     cleanup();
     render(<ProfitVerdict spend={1000} salePrice={undefined} salesOnWay={0} fmt={fmt} />);
-    expect(screen.getByText(/Type what it sells for/)).toBeInTheDocument();
+    expect(screen.getByText(/売値を入力すると、採算が合うか確認できます/)).toBeInTheDocument();
   });
 });
 
@@ -31,14 +31,14 @@ describe('the risk chart', () => {
 
   it('marks how often a craft finishes within what it sells for', () => {
     render(<RiskChart percentiles={pct} mean={400} salePrice={505} fmt={fmt} />);
-    expect(screen.getByRole('img')).toHaveAttribute('aria-label', '50% of crafts finish within the 505 ex it sells for.');
-    expect(screen.getByText('50% finish within 505 ex')).toBeInTheDocument();
-    expect(screen.getByText('average 400 ex')).toBeInTheDocument();
+    expect(screen.getByRole('img')).toHaveAttribute('aria-label', 'クラフトの 50% は、売却価格 505 ex 以内で完了します。');
+    expect(screen.getByText('50% が次の範囲内で完了: 505 ex')).toBeInTheDocument();
+    expect(screen.getByText('平均 400 ex')).toBeInTheDocument();
   });
 
   it('reads the spread before a price is typed, and draws nothing without one', () => {
     render(<RiskChart percentiles={pct} mean={400} salePrice={undefined} fmt={fmt} />);
-    expect(screen.getByRole('img')).toHaveAttribute('aria-label', 'Half the crafts finish within 500 ex, nine in ten within 900 ex.');
+    expect(screen.getByRole('img')).toHaveAttribute('aria-label', 'クラフトの半数は 500 ex 以内に完了し、9割は 900 ex 以内に完了します。');
     cleanup();
     const { container } = render(<RiskChart percentiles={[]} mean={400} salePrice={undefined} fmt={fmt} />);
     expect(container.innerHTML).toBe('');

@@ -43,11 +43,11 @@ describe('the guide route', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: /New here/i }));
-    await user.click(screen.getByRole('button', { name: /Read the full guide/i }));
+    await user.click(screen.getByRole('button', { name: /初めての方へ/ }));
+    await user.click(screen.getByRole('button', { name: /ガイド全文を読む/ }));
     expect(await screen.findByRole('heading', { level: 1, name: /User Guide/i })).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /Back to the app/i }));
+    await user.click(screen.getByRole('button', { name: /アプリに戻る/ }));
     await waitFor(() => {
       expect(screen.queryByRole('heading', { level: 1, name: /User Guide/i })).not.toBeInTheDocument();
     });
@@ -67,8 +67,8 @@ describe('the guide route', () => {
     await user.type(field, 'half a craft');
     expect(field).toHaveValue('half a craft');
 
-    await user.click(screen.getByRole('button', { name: /New here/i }));
-    await user.click(screen.getByRole('button', { name: /Read the full guide/i }));
+    await user.click(screen.getByRole('button', { name: /初めての方へ/ }));
+    await user.click(screen.getByRole('button', { name: /ガイド全文を読む/ }));
     await screen.findByRole('heading', { level: 1, name: /User Guide/i });
 
     // Still in the tree, merely not on screen — this is the assertion that fails if App ever swaps
@@ -76,7 +76,7 @@ describe('the guide route', () => {
     expect(screen.getByLabelText(/work in progress/i)).toHaveValue('half a craft');
     expect(screen.getByText('the crafting lab')).not.toBeVisible();
 
-    await user.click(screen.getByRole('button', { name: /Back to the app/i }));
+    await user.click(screen.getByRole('button', { name: /アプリに戻る/ }));
     expect(screen.getByLabelText(/work in progress/i)).toHaveValue('half a craft');
   });
 });

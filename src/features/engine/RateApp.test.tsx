@@ -11,8 +11,8 @@ import { FEEDBACK_PATH, MAX_MESSAGE } from './feedbackForm';
 import { MAX_MESSAGE as SERVER_KEEPS } from '../../../api/feedback';
 
 const show = () => render(<RateApp version="9.9.9" open onClose={() => {}} />);
-const star = (n: number) => screen.getByRole('radio', { name: new RegExp(`^${n} stars? —`) });
-const sendButton = () => screen.getByRole('button', { name: /^Send/ });
+const star = (n: number) => screen.getByRole('radio', { name: new RegExp(`^星${n}`) });
+const sendButton = () => screen.getByRole('button', { name: /^送信/ });
 
 let server: ReturnType<typeof vi.fn>;
 const answer = (status: number) => server.mockResolvedValue(new Response('{}', { status }));
@@ -51,17 +51,17 @@ describe('Rate the app', () => {
     const user = userEvent.setup();
     show();
     await user.click(star(5));
-    await user.type(screen.getByRole('textbox', { name: /What’s good/ }), '  The true cost is great  ');
+    await user.type(screen.getByRole('textbox', { name: /良い点と、良くない点は/ }), '  The true cost is great  ');
     await user.click(sendButton());
     expect(server).toHaveBeenCalledWith(FEEDBACK_PATH, expect.objectContaining({ method: 'POST' }));
     expect(posted()).toEqual({ rating: 5, message: 'The true cost is great', version: '9.9.9', website: '' });
-    expect(await screen.findByRole('status')).toHaveTextContent('Thank you!');
+    expect(await screen.findByRole('status')).toHaveTextContent('ありがとうございます！');
   });
 
   it('can send words without stars', async () => {
     const user = userEvent.setup();
     show();
-    await user.type(screen.getByRole('textbox', { name: /What’s good/ }), 'Needs a dark mode');
+    await user.type(screen.getByRole('textbox', { name: /良い点と、良くない点は/ }), 'Needs a dark mode');
     await user.click(sendButton());
     expect(posted()).toMatchObject({ rating: null, message: 'Needs a dark mode' });
   });
@@ -79,7 +79,7 @@ describe('Rate the app', () => {
     await user.click(sendButton());
     const alert = await screen.findByRole('alert');
     expect(alert).toHaveTextContent(words);
-    expect(screen.getByRole('link', { name: 'Open Discord' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Discord を開く' })).toBeInTheDocument();
     expect(sendButton()).toBeEnabled(); // and they can try again
   });
 
@@ -96,16 +96,16 @@ describe('Rate the app', () => {
   // screen reader. Stars and the text box are what a player reaches.
   it('keeps its bot trap away from people', () => {
     show();
-    const trap = screen.getByLabelText('Leave this empty');
+    const trap = screen.getByLabelText('空欄のままにする');
     expect(trap).toHaveAttribute('tabindex', '-1');
     expect(trap.closest('[aria-hidden="true"]')).not.toBeNull();
-    expect(screen.queryByRole('textbox', { name: 'Leave this empty' })).toBeNull();
+    expect(screen.queryByRole('textbox', { name: '空欄のままにする' })).toBeNull();
   });
 
   it('stops typing where the server stops keeping', () => {
     show();
     expect(MAX_MESSAGE).toBe(SERVER_KEEPS);
-    expect(screen.getByRole('textbox', { name: /What’s good/ })).toHaveAttribute('maxlength', String(MAX_MESSAGE));
+    expect(screen.getByRole('textbox', { name: /良い点と、良くない点は/ })).toHaveAttribute('maxlength', String(MAX_MESSAGE));
   });
 
   // The route is a file: Vercel serves `api/feedback.ts` at `/api/feedback`.

@@ -20,7 +20,7 @@ import { t } from '../../i18n/index.ts';
  */
 const BasisSwitch: React.FC<{ found: boolean; busy: boolean; onPick: (found: boolean) => void }> = ({ found, busy, onPick }) => (
   <div role="group" aria-label={t('How this craft is planned')} className="inline-flex flex-wrap rounded-md border border-border bg-muted/40 p-0.5 text-sm">
-    {([[true, 'Counted in what drops'], [false, 'Priced on the trade market']] as const).map(([value, label]) => (
+    {([[true, t('Counted in what drops')], [false, t('Priced on the trade market')]] as const).map(([value, label]) => (
       <button
         key={label}
         type="button"

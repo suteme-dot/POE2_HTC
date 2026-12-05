@@ -26,7 +26,7 @@ const HOLDINGS = [
 describe('what to look for when buying a base', () => {
   it('shows the best set at each size, against the bare baseline', () => {
     render(<WhatToBuy markov={withHoldings(HOLDINGS)} />);
-    expect(screen.getByText(/What to look for/i)).toBeInTheDocument();
+    expect(screen.getByText(/購入時に確認するポイント/)).toBeInTheDocument();
     expect(screen.getByText('Adds Lightning')).toBeInTheDocument();
     expect(screen.getByText('Adds Fire + Adds Cold')).toBeInTheDocument();
   });
@@ -38,8 +38,8 @@ describe('what to look for when buying a base', () => {
    */
   it('prints how much a worth-nothing modifier actually costs you', () => {
     render(<WhatToBuy markov={withHoldings(HOLDINGS)} />);
-    expect(screen.getByText(/Worth nothing on its own/)).toBeInTheDocument();
-    expect(screen.getByText(/Worth nothing on its own/).closest('p')!.textContent)
+    expect(screen.getByText(/単体では価値なし/)).toBeInTheDocument();
+    expect(screen.getByText(/単体では価値なし/).closest('p')!.textContent)
       .toMatch(/Adds Fire \(\+5%\)/);
   });
 
@@ -77,13 +77,13 @@ describe('what to look for when buying a base', () => {
       { present: ['C'], cost: 95_000 },
     ];
     render(<WhatToBuy markov={withHoldings(tiny, { bareCost: 100_000 })} />);
-    expect(screen.getByText(/Worth nothing on its own/).closest('p')!.textContent)
+    expect(screen.getByText(/単体では価値なし/).closest('p')!.textContent)
       .toMatch(/\+<0\.01%/);
   });
 
   it('says every row assumes the rest of the item is empty', () => {
     render(<WhatToBuy markov={withHoldings(HOLDINGS)} />);
-    expect(screen.getByText(/rest of the item is empty/)).toBeInTheDocument();
+    expect(screen.getByText(/アイテムの残りは空です/)).toBeInTheDocument();
   });
 
   /**
@@ -103,9 +103,9 @@ describe('what to look for when buying a base', () => {
    */
   it('says why the table is missing, and points at Search effort', () => {
     render(<WhatToBuy markov={withHoldings(HOLDINGS, { bound: 'lower' })} />);
-    expect(screen.getByText(/What to look for when you buy one/)).toBeInTheDocument();
-    expect(screen.getByText(/only reached a floor/)).toBeInTheDocument();
-    expect(screen.getByText(/Raise/)).toBeInTheDocument();
+    expect(screen.getByText(/購入時に確認するポイント/)).toBeInTheDocument();
+    expect(screen.getByText(/下限/)).toBeInTheDocument();
+    expect(screen.getByText(/上げて/)).toBeInTheDocument();
   });
 
   it('draws nothing when the solver returned no lattice', () => {

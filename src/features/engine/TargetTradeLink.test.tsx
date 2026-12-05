@@ -43,7 +43,7 @@ const queryOf = (link: HTMLElement) =>
 describe('the target item has a trade search before anything is computed', () => {
   it('on the Plan tab, beside the target list', async () => {
     render(<EngineLab />);
-    const q = queryOf(await screen.findByRole('link', { name: 'Search on trade for the target item' }, { timeout: 5000 }));
+    const q = queryOf(await screen.findByRole('link', { name: 'the target item をトレードで検索' }, { timeout: 5000 }));
     expect(q.filters).toEqual({ type_filters: { filters: { category: { option: 'weapon.wand' }, rarity: { option: 'nonunique' } } } });
     expect(q.stats[1]!.filters[0]).toEqual({ id: 'explicit.stat_2974417149', value: { min: 105 }, disabled: false });
   });

@@ -101,9 +101,9 @@ describe('mapMarkov — naming a Chaos with the Omen of Whittling', () => {
       },
     } as unknown as Parameters<typeof mapMarkov>[1];
     const out = mapMarkov({ mods: new Map() } as unknown as Parameters<typeof mapMarkov>[0], res);
-    expect(out.nodes.map((n) => n.action)).toEqual(['Chaos + Omen of Whittling', 'Chaos']);
-    expect(out.edges[0]!.action).toBe('Chaos + Omen of Whittling');
-    expect(out.replay!.spendByMove.map((m) => m.label)).toEqual(['Chaos + Omen of Whittling', 'Chaos']);
+    expect(out.nodes.map((n) => n.action)).toEqual(['カオスオーブ + 削減のお告げ', 'Chaos']);
+    expect(out.edges[0]!.action).toBe('カオスオーブ + 削減のお告げ');
+    expect(out.replay!.spendByMove.map((m) => m.label)).toEqual(['カオスオーブ + 削減のお告げ', 'Chaos']);
   });
 });
 
@@ -250,8 +250,8 @@ describe('mapMarkov — a permutation class names all its members', () => {
 
     const step = stepFor(eng, m, t.keys[t.restartIdx]!)!;
     const words = step.edges.map((e) => outcomeWords(step.nodes[0]!, step.nodes.find((n) => n.key === e.to), e));
-    expect(words).toContain(`${fireOrCold} lands`);
-    expect(words).not.toContain(`${text('Bows/LocalFireDamage')} lands`);
+    expect(words).toContain(`${fireOrCold} が付きます`);
+    expect(words).not.toContain(`${text('Bows/LocalFireDamage')} が付きます`);
     // The craft's own graph names the state the same way.
     expect(m.nodes.some((n) => n.present.some((p) => p.text === fireOrCold))).toBe(true);
     expect(m.nodes.some((n) => n.present.some((p) => p.text === text('Bows/LocalFireDamage')))).toBe(false);
@@ -275,7 +275,7 @@ describe('mapMarkov — a permutation class names all its members', () => {
     const t = res.markov.routes!;
     const step = stepFor(eng, res.markov, t.keys[t.restartIdx]!)!;
     const words = step.edges.map((e) => outcomeWords(step.nodes[0]!, step.nodes.find((n) => n.key === e.to), e));
-    expect(words).toContain(`${either} lands`);
+    expect(words).toContain(`${either} が付きます`);
     const texts = res.markov.nodes.flatMap((n) => n.present.map((p) => p.text));
     expect(texts).toContain(either);
     expect(texts).not.toContain(text(wands('DamageGainedAsCold')));

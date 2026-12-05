@@ -67,8 +67,8 @@ describe('the streamer gear tab', () => {
     const staff = file.characters[0]!.items.find((i) => i.familyConflict.length > 0)!;
     await user.click(screen.getByRole('button', { name: new RegExp(staff.name) }));
 
-    expect(await screen.findByText(/two modifiers of the/)).toBeInTheDocument();
-    expect(screen.getByText(new RegExp(`${staff.mods.length - 1} of ${staff.mods.length} modifiers`)))
+    expect(await screen.findByText(/同じファミリーのModが2つ/)).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`${staff.mods.length} 個中 ${staff.mods.length - 1} 個の Mod`)))
       .toBeInTheDocument();
   });
 
@@ -76,7 +76,7 @@ describe('the streamer gear tab', () => {
     const { user } = await open();
     const helm = file.characters[0]!.items.find((i) => i.slot === 'Helm')!;
     await user.click(screen.getByRole('button', { name: new RegExp(helm.name) }));
-    expect(await screen.findByText(new RegExp(`All ${helm.mods.length} modifiers`))).toBeInTheDocument();
+    expect(await screen.findByText(new RegExp(`${helm.mods.length} の modifier はすべて引き継がれます`))).toBeInTheDocument();
   });
 
   /**
@@ -84,9 +84,9 @@ describe('the streamer gear tab', () => {
    * handler is the mistake that looks right on screen and silently answers the wrong question.
    */
   it.each([
-    ['Craft this from scratch', 'scratch'],
-    ['I have some of these', 'aim'],
-    ['I own this one', 'own'],
+    ['最初からクラフトする', 'scratch'],
+    ['これらを一部持っている', 'aim'],
+    ['これを持っている', 'own'],
   ] as const)('sends the item to the %s route, and only on that button', async (label, key) => {
     const { user, routes } = await open();
     const helm = file.characters[0]!.items.find((i) => i.slot === 'Helm')!;
@@ -113,18 +113,18 @@ describe('the streamer gear tab', () => {
     const { user } = await open();
     const helm = file.characters[0]!.items.find((i) => i.slot === 'Helm')!;
     await user.click(screen.getByRole('button', { name: new RegExp(helm.name) }));
-    expect(await screen.findByText(/plans it on a white/)).toBeInTheDocument();
-    expect(screen.getByText(/replacing what is there/)).toBeInTheDocument();
+    expect(await screen.findByText(/whiteのベース上でプランを立てます/)).toBeInTheDocument();
+    expect(screen.getByText(/現在の内容を置き換えます/)).toBeInTheDocument();
     // Spelled out in full, because JSX drops the space between an element and text across a line
     // break and this shipped reading "I have an itemand leaves your own item alone".
-    expect(screen.getByText(/makes it the target on/).textContent)
-      .toMatch(/I have an item and leaves your own item alone/);
+    expect(screen.getByText(/これを目標にして/).textContent)
+      .toMatch(/自分のアイテムには手を加えない/);
   });
 
   it('says so, rather than hanging, when the gear file cannot be fetched', async () => {
     vi.mocked(loadStreamers).mockRejectedValue(new Error('offline'));
     render(<StreamerGear data={data} routes={{ own: vi.fn(), scratch: vi.fn(), aim: vi.fn() }} />);
-    expect(await screen.findByText(/Couldn’t load the gear file/)).toBeInTheDocument();
+    expect(await screen.findByText(/装備ファイルを読み込めませんでした/)).toBeInTheDocument();
   });
 });
 
@@ -142,9 +142,9 @@ describe('an item a rune made', () => {
     const staff = staffOf();
     await user.click(screen.getByRole('button', { name: new RegExp(staff.name) }));
 
-    await user.click(screen.getByRole('button', { name: /Craft this from scratch/ }));
-    await user.click(screen.getByRole('button', { name: /I have some of these/ }));
-    await user.click(screen.getByRole('button', { name: /I own this one/ }));
+    await user.click(screen.getByRole('button', { name: /最初からクラフトする/ }));
+    await user.click(screen.getByRole('button', { name: /これらを一部持っている/ }));
+    await user.click(screen.getByRole('button', { name: /これを持っている/ }));
 
     // A goal counts POSITIONS — alternatives in one slot fill one place — and the held item its mods.
     const sent = (m: ReturnType<typeof vi.fn>) => vi.mocked(m).mock.calls[0]![0] as CraftGoal;
@@ -162,11 +162,11 @@ describe('an item a rune made', () => {
   it('says a rune finishes the craft, and which one', async () => {
     const { user } = await open();
     await user.click(screen.getByRole('button', { name: new RegExp(staffOf().name) }));
-    const note = (await screen.findByText(/This one was made with a rune/)).closest('p')!;
+    const note = (await screen.findByText(/rune で作られました/)).closest('p')!;
     // Named twice on purpose — once as the step that finishes the craft, once in the caveat about
     // what it converts — so this asserts the paragraph, not a unique node.
     expect(note.textContent).toMatch(/passion-of-aldur/);
-    expect(note.textContent).toMatch(/cross-family modifiers/);
+    expect(note.textContent).toMatch(/family をまたぐ modifiers/);
   });
 });
 
@@ -191,21 +191,21 @@ describe('items the character wears that the tab does not show', () => {
       { name: 'Doom Shell', slot: 'BodyArmour', rarity: 'Rare', reason: '“Grand Regalia” is not a base in the 0.5.0 data' },
     ]));
     await open();
-    const note = screen.getByText(/Not shown:/).closest('div')!;
-    expect(note.textContent).toMatch(/2 Uniques — a Unique can’t be crafted/);
-    expect(note.textContent).toMatch(/1 Rare this app can’t read yet/);
+    const note = screen.getByText(/非表示:/).closest('div')!;
+    expect(note.textContent).toMatch(/Unique はクラフトできません/);
+    expect(note.textContent).toMatch(/このアプリはまだ読み取れません/);
     expect(note.textContent).toMatch(/Doom Shell \(BodyArmour\) — “Grand Regalia” is not a base in the 0\.5\.0 data/);
   });
 
   it('says nothing when nothing was left out', async () => {
     vi.mocked(loadStreamers).mockResolvedValue(withSkips([]));
     await open();
-    expect(screen.queryByText(/Not shown:/)).toBeNull();
+    expect(screen.queryByText(/非表示:/)).toBeNull();
   });
 
   /** A gear file written before the list existed has none — that means "not recorded", not "nothing". */
   it('reads an older gear file with no skipped list without breaking', async () => {
     await open();
-    expect(screen.queryByText(/Not shown:/)).toBeNull();
+    expect(screen.queryByText(/非表示:/)).toBeNull();
   });
 });

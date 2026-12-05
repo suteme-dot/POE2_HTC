@@ -138,8 +138,11 @@ function systemPrompt(batch, glossary) {
  * @param {string[]} batch
  */
 async function requestBatch(key, system, batch) {
+  // A stalled connection used to hang the whole run. 120s is long enough for a
+  // batch of 80, and aborting throws so the retry loop sends that batch again.
   const res = await fetch(API, {
     method: 'POST',
+    signal: AbortSignal.timeout(120_000),
     headers: {
       'content-type': 'application/json',
       'x-api-key': key,

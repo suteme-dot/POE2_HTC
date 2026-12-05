@@ -175,7 +175,7 @@ describe('where a craft’s spend goes', () => {
     const lines = spendBreakdown(moves, plain, meanCost, priceOf);
     expect(lines.reduce((a, l) => a + l.total, 0)).toBeCloseTo(plain + meanCost, 9);
     expect(lines.find((l) => l.name === 'plain tablets')).toMatchObject({ count: 59, each: 130 });
-    expect(lines.find((l) => l.name === 'Exalted Orbs filling the finished tablet')!.count).toBeCloseTo(2, 9);
+    expect(lines.find((l) => l.name === '完成した tablet を埋める高貴なオーブ')!.count).toBeCloseTo(2, 9);
     expect(lines.find((l) => l.name === 'Chaos Orbs')).toMatchObject({ count: 27, each: 63 });
     // Dearest first.
     expect(lines.map((l) => l.total)).toEqual([...lines.map((l) => l.total)].sort((a, b) => b - a));

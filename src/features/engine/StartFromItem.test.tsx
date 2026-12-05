@@ -48,12 +48,12 @@ const show = (markov: EngineMarkovResult = lab(), over: { carved?: boolean; ranA
 
 /** The table's rows, top to bottom, named as each row's Route button names its item. */
 const order = (): string[] => screen.getAllByRole('row').slice(1)
-  .map((r) => within(r).getByRole('button').getAttribute('aria-label')!.replace(/^Route from /, ''));
+  .map((r) => within(r).getByRole('button').getAttribute('aria-label')!.replace(/ からのルート$/, ''));
 const row = (name: string): HTMLElement =>
-  screen.getAllByRole('row').find((r) => within(r).queryByRole('button', { name: `Route from ${name}` }))!;
+  screen.getAllByRole('row').find((r) => within(r).queryByRole('button', { name: `${name} からのルート` }))!;
 /** A row's price box, by the start of its name — compared as text, so no character in a name is syntax. */
 const priceBox = (name: string): HTMLElement =>
-  screen.getByRole('textbox', { name: (accessible) => accessible.startsWith(`Trade price for ${name},`) });
+  screen.getByRole('textbox', { name: (accessible) => accessible.startsWith(`${name} の trade 価格`) });
 /** Node positions in the mapped shape. These fixtures are about layout and wiring, so the side is a
  *  stand-in and the tier is left off — the cases that care about either say so. */
 const mods = (...texts: string[]): PolicyMod[] => texts.map((text) => ({ text, type: 'prefix' as const }));
@@ -92,7 +92,7 @@ describe('StartFromItem — the items you could buy instead of a white base', ()
     expect(within(first).getByText('20 ex')).toBeInTheDocument();
     expect(within(first).getByText('80 ex')).toBeInTheDocument();
     expect(screen.getByText('100 ex')).toBeInTheDocument();
-    expect(screen.getByText(/plus the craft/)).toHaveTextContent('a white base (10 ex) plus the craft');
+    expect(screen.getByText(/にクラフトを加えたもの/)).toHaveTextContent('— whiteベース（10 ex）にクラフトを加えたもの');
   });
 
   /** Every size is already in the result, so switching it re-reads the rows and asks for nothing. */
@@ -114,7 +114,7 @@ describe('StartFromItem — the items you could buy instead of a white base', ()
   it('marks an item that saves nothing', async () => {
     show();
     await userEvent.setup().click(screen.getByRole('button', { name: '1' }));
-    expect(within(row('Rare · Cast')).getByText('not worth buying')).toBeInTheDocument();
+    expect(within(row('Rare · Cast')).getByText('購入する価値なし')).toBeInTheDocument();
   });
 
   /**
@@ -131,20 +131,20 @@ describe('StartFromItem — the items you could buy instead of a white base', ()
     await user.type(priceBox('Magic · Fire + Int'), '0,4');
     expect(order()).toEqual(['Rare · Fire + Int', 'Magic · Fire + Int', 'Rare · Fire + Cast']);
     expect(within(row('Magic · Fire + Int')).getByText('50 ex')).toBeInTheDocument();
-    expect(within(row('Magic · Fire + Int')).getByText('saves 50 ex')).toBeInTheDocument();
-    expect(within(row('Magic · Fire + Int')).getByText('best buy')).toBeInTheDocument();
+    expect(within(row('Magic · Fire + Int')).getByText('50 ex を節約')).toBeInTheDocument();
+    expect(within(row('Magic · Fire + Int')).getByText('最もお得')).toBeInTheDocument();
     expect(within(row('Rare · Fire + Int')).getByText('270 ex')).toBeInTheDocument();
-    expect(within(row('Rare · Fire + Int')).getByText('170 ex more')).toBeInTheDocument();
+    expect(within(row('Rare · Fire + Int')).getByText('さらに 170 ex')).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent(
-      'Best of the items you priced: Magic · Fire + Int — 50 ex in total, 50 ex less than crafting from scratch.');
+      '価格を入力したアイテムのうち最良のもの： Magic · Fire + Int — 50 ex 合計で、 50 ex 少ない ゼロからクラフトするよりも。');
   });
 
   it('says so when no priced item beats crafting from scratch', async () => {
     const user = userEvent.setup();
     show();
     await user.type(priceBox('Rare · Fire + Cast'), '60');
-    expect(screen.getByRole('status')).toHaveTextContent(/None of the items you priced beats crafting from scratch.*110 ex, 10 ex more/);
-    expect(screen.queryByText('best buy')).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(/ゼロからクラフトするより得になりません。.*110 ex, 10 ex さらに/);
+    expect(screen.queryByText('最もお得')).not.toBeInTheDocument();
   });
 
   it('marks a price it cannot read, and leaves it out', async () => {
@@ -161,22 +161,22 @@ describe('StartFromItem — the items you could buy instead of a white base', ()
     const user = userEvent.setup();
     const markov = lab();
     show(markov);
-    await user.click(screen.getByRole('button', { name: 'Route from Rare · Fire + Int' }));
+    await user.click(screen.getByRole('button', { name: 'Rare · Fire + Int からのルート' }));
     expect(mocks.routeFor).toHaveBeenCalledWith(engine, markov, 'Fire+Int/rare');
-    expect(await screen.findByText(/crafts that finish go, from the item you buy to the target/)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Hide this route/ }));
-    expect(screen.queryByText(/crafts that finish go, from the item you buy to the target/)).not.toBeInTheDocument();
+    expect(screen.getAllByText(/完了するクラフトの大半の進み方/).length).toBeGreaterThan(0);
+    await user.click(screen.getByRole('button', { name: /このルートを非表示/ }));
+    expect(screen.queryAllByText(/完了するクラフトの大半の進み方/)).toHaveLength(0);
   });
 
   /** Typing a price re-renders the panel; the route on screen is the same one and is not walked again. */
   it('keeps the drawn route while prices are typed', async () => {
     const user = userEvent.setup();
     show();
-    await user.click(screen.getByRole('button', { name: 'Route from Rare · Fire + Int' }));
-    await screen.findByText(/crafts that finish go, from the item you buy to the target/);
+    await user.click(screen.getByRole('button', { name: 'Rare · Fire + Int からのルート' }));
+    expect(screen.getAllByText(/完了するクラフトの大半の進み方/).length).toBeGreaterThan(0);
     await user.type(priceBox('Rare · Fire + Cast'), '12');
     expect(mocks.routeFor).toHaveBeenCalledTimes(1);
-    expect(screen.getByText(/crafts that finish go, from the item you buy to the target/)).toBeInTheDocument();
+    expect(screen.getAllByText(/完了するクラフトの大半の進み方/).length).toBeGreaterThan(0);
   });
 
   /** Its route is "start over": no graph can show a plan that is the from-scratch plan above it. */
@@ -184,9 +184,9 @@ describe('StartFromItem — the items you could buy instead of a white base', ()
     const user = userEvent.setup();
     show();
     await user.click(screen.getByRole('button', { name: '1' }));
-    await user.click(screen.getByRole('button', { name: 'Route from Rare · Cast' }));
-    expect(screen.getByText(/cheapest move is to start over from a white base/)).toBeInTheDocument();
-    expect(screen.queryByText(/crafts that finish go, from the item you buy to the target/)).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Rare · Cast からのルート' }));
+    expect(screen.getByText(/白いベースからやり直すのが最安/)).toBeInTheDocument();
+    expect(screen.queryAllByText(/完了するクラフトの大半の進み方/)).toHaveLength(0);
   });
 });
 
@@ -195,20 +195,20 @@ describe('StartFromItem — shown on every craft, and hideable', () => {
   it('is open by default', () => {
     show();
     expect(screen.getByRole('table')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Hide' })).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('button', { name: '非表示' })).toHaveAttribute('aria-expanded', 'true');
   });
 
   it('stays hidden on the next craft once hidden, until shown again', async () => {
     const user = userEvent.setup();
     const first = show();
-    await user.click(screen.getByRole('button', { name: 'Hide' }));
+    await user.click(screen.getByRole('button', { name: '非表示' }));
     expect(screen.queryByRole('table')).not.toBeInTheDocument();
     first.unmount();
 
     show(); // the next solve's result
     expect(screen.queryByRole('table')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Show' })).toHaveAttribute('aria-expanded', 'false');
-    await user.click(screen.getByRole('button', { name: 'Show' }));
+    expect(screen.getByRole('button', { name: '表示' })).toHaveAttribute('aria-expanded', 'false');
+    await user.click(screen.getByRole('button', { name: '表示' }));
     expect(screen.getByRole('table')).toBeInTheDocument();
     expect(localStorage.getItem(HIDDEN_KEY)).toBeNull();
   });
@@ -221,16 +221,16 @@ describe('StartFromItem — shown on every craft, and hideable', () => {
     const user = userEvent.setup();
     show(unsettled());
     expect(screen.queryByRole('table')).not.toBeInTheDocument();
-    expect(screen.getByText(/stopped before its costs settled/)).toBeInTheDocument();
+    expect(screen.getByText(/コストが収束する前に停止/)).toBeInTheDocument();
     const next = nextEffort(DEFAULT_EFFORT)!;
-    await user.click(screen.getByRole('button', { name: `Compute again at ${next.label}` }));
+    await user.click(screen.getByRole('button', { name: `${next.label} で再計算` }));
     expect(mocks.recompute).toHaveBeenCalledWith(next.id);
     expect(getEffort()).toBe(next.id); // the dropdown follows, so the next Find plans keeps it
   });
 
   it('offers the same when the solve ran out before it had any number', () => {
     show(lab({ feasible: false, expectedCost: Infinity, stoppedEarly: true, reason: 'ran out of time', routes: undefined }));
-    expect(screen.getByRole('button', { name: /^Compute again at / })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /で再計算/ })).toBeInTheDocument();
   });
 
   /** It steps up from the effort the solve RAN at — the dropdown may have moved since. */
@@ -238,12 +238,12 @@ describe('StartFromItem — shown on every craft, and hideable', () => {
     const top = EFFORT_PRESETS[EFFORT_PRESETS.length - 1]!;
     show(unsettled(), { ranAt: top.id });
     expect(screen.queryByRole('button', { name: /Compute again/ })).not.toBeInTheDocument();
-    expect(screen.getByText(/beyond what the solver can settle/)).toHaveTextContent(top.label);
+    expect(screen.getByText(/ソルバーが解決できる範囲を超えています/)).toHaveTextContent(top.label);
   });
 
   it('waits for a solve that is already running', () => {
     show(unsettled(), { computing: true });
-    expect(screen.getByRole('button', { name: 'Computing…' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: '計算中…' })).toBeDisabled();
   });
 
   // No true cost for a reason trying harder cannot fix: the card above says which, and this adds nothing.
@@ -255,11 +255,11 @@ describe('StartFromItem — shown on every craft, and hideable', () => {
   it('says why it is not available on a craft that starts from fractured modifiers', () => {
     show(lab({ restartCost: undefined }), { carved: true });
     expect(screen.queryByRole('table')).not.toBeInTheDocument();
-    expect(screen.getByText(/starts from fractured modifiers/)).toBeInTheDocument();
+    expect(screen.getByText(/fractured Mod から始めるクラフトでは利用できません/)).toBeInTheDocument();
   });
 
   it('explains the empty list on a one-target craft', () => {
     show(lab({ holdings: [h([], 95), h(['Fire'], 0)] }));
-    expect(screen.getByText(/With a single target there is nothing to start from/)).toBeInTheDocument();
+    expect(screen.getByText(/ターゲットが1つだけの場合/)).toBeInTheDocument();
   });
 });

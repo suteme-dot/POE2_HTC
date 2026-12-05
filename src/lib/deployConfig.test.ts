@@ -153,7 +153,7 @@ describe('index.html says what the page is without JavaScript', () => {
   it('names the product and what it does', () => {
     expect(visibleText).toMatch(/POE2HTC/);
     expect(visibleText).toMatch(/Path of Exile 2/);
-    expect(visibleText).toMatch(/craft/i);
+    expect(visibleText).toMatch(/クラフト/);
   });
 
   // The fallback has to live inside the container React renders into, because that is what makes it

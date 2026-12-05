@@ -57,7 +57,7 @@ describe('ErrorFallback', () => {
     setUrl('https://poe2htc.com/?s=corrupt-payload');
     render(<ErrorFallback />);
 
-    const escape = screen.getByRole('button', { name: /start fresh/i });
+    const escape = screen.getByRole('button', { name: /最初から/ });
     await userEvent.click(escape);
 
     expect(window.location.href).toBe('https://poe2htc.com/');   // the query is gone
@@ -67,7 +67,7 @@ describe('ErrorFallback', () => {
   it('explains that the link is the likely cause when there is one', () => {
     setUrl('https://poe2htc.com/?s=corrupt-payload');
     render(<ErrorFallback />);
-    expect(screen.getByText(/shared link/i)).toBeInTheDocument();
+    expect(screen.getByText(/共有リンク/)).toBeInTheDocument();
   });
 
   // No query means the link is not the suspect, so offering to strip it would be noise — and
@@ -75,8 +75,8 @@ describe('ErrorFallback', () => {
   it('offers only a reload when the URL is clean', () => {
     setUrl('https://poe2htc.com/');
     render(<ErrorFallback />);
-    expect(screen.queryByRole('button', { name: /start fresh/i })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /reload/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /最初から/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /再読み込み/ })).toBeInTheDocument();
   });
 
   it('always offers somewhere to report it', () => {

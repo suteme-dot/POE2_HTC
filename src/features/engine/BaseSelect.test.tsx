@@ -22,7 +22,7 @@ const WANDS: EngineBase[] = [
 ];
 
 describe('BaseSelect — spell-element variants', () => {
-  const variantMenu = () => screen.getByRole('combobox', { name: /Variant/i });
+  const variantMenu = () => screen.getByRole('combobox', { name: /バリアント/ });
 
   it('names the element and the real game bases behind each row', () => {
     render(<BaseSelect bases={WANDS} value="Wands_cold" onChange={vi.fn()} />);
@@ -78,6 +78,6 @@ describe('BaseSelect — spell-element variants', () => {
 
   it('shows no variant menu for a category with one base', () => {
     render(<BaseSelect bases={[base('Amulets', 'Amulets')]} value="Amulets" onChange={vi.fn()} />);
-    expect(screen.queryByRole('combobox', { name: /Variant/i })).toBeNull();
+    expect(screen.queryByRole('combobox', { name: /バリアント/ })).toBeNull();
   });
 });

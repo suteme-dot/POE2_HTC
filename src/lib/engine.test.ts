@@ -114,7 +114,7 @@ describe('engine facade — existing-item currency actions (Option 1)', () => {
     expect(ex.feasible).toBe(true);
     expect(ex.prob).toBeGreaterThan(0);
     expect(ex.prob).toBeLessThanOrEqual(1);
-    expect(ex.detail).toMatch(/adds/);
+    expect(ex.detail).toMatch(/追加/);
   });
 
   it('a removeModId turns on the Chaos swap (removes the sacrifice, adds the target)', () => {
@@ -122,7 +122,7 @@ describe('engine facade — existing-item currency actions (Option 1)', () => {
     const chaos = acts.find((a) => a.currency === 'chaos')!;
     expect(chaos.feasible).toBe(true);
     expect(chaos.prob).toBeGreaterThan(0);
-    expect(chaos.detail).toMatch(/removes .* adds/);
+    expect(chaos.detail).toMatch(/除去し、.*追加/);
     expect(chaos.cost).toBeCloseTo(0.2, 12); // the single-orb price, not a total budget
   });
 
@@ -137,7 +137,7 @@ describe('engine facade — existing-item currency actions (Option 1)', () => {
     const acts = currencyActions(eng, rare([MANA], []), { removeModId: 'Wands/INTELLIGENCE' });
     const annul = acts.find((a) => a.currency === 'annul')!;
     expect(annul.feasible).toBe(false);
-    expect(annul.reason).toMatch(/isn.t on the item/);
+    expect(annul.reason).toMatch(/アイテムにありません/);
   });
 
   it('a magic item offers Augmentation + Regal (not Exalted — that is rare-only)', () => {
@@ -204,7 +204,7 @@ describe('engine facade — existing-item currency actions (Option 1)', () => {
     const acts = currencyActions(eng, rare([MANA], []), { addModId: PERFECT_ESS });
     const pe = acts.find((a) => a.currency === 'perfect-essence')!;
     expect(pe.feasible).toBe(false);
-    expect(pe.reason).toMatch(/name a mod to sacrifice/i);
+    expect(pe.reason).toMatch(/犠牲にする/);
   });
 
   it('offers a regular Essence on a Magic item, forced and certain', () => {
@@ -214,7 +214,7 @@ describe('engine facade — existing-item currency actions (Option 1)', () => {
     expect(ess.prob).toBe(1);
     expect(ess.cost).toBeGreaterThan(0); // a level was chosen, so a price was found
     // …and the orbs that cannot place it say so rather than going quiet.
-    expect(acts.find((a) => a.currency === 'augment')!.reason).toMatch(/only an Essence/i);
+    expect(acts.find((a) => a.currency === 'augment')!.reason).toMatch(/Essence でのみ/);
   });
 
   // A regular essence needs a Magic item — on a Rare there is no such move, and offering one would be
@@ -256,7 +256,7 @@ describe('engine facade — the Quick check’s Desecration rows', () => {
     const ex = acts.find((a) => a.currency === 'exalt')!;
     expect(ex.feasible).toBe(false);
     // Not the old catch-all "it can’t roll on this base" — it rolls here fine, just not from an Exalt.
-    expect(ex.reason).toMatch(/only a Desecration can add it/);
+    expect(ex.reason).toMatch(/Desecration でのみ付与/);
     expect(des(acts)[0]!.feasible).toBe(true);
   });
 
@@ -275,7 +275,7 @@ describe('engine facade — the Quick check’s Desecration rows', () => {
     expect(rows.find((a) => !/Omen/.test(a.label))!.feasible).toBe(true); // the plain bone still works
     const boss = rows.find((a) => /Omen of the/.test(a.label))!;
     expect(boss.feasible).toBe(false);
-    expect(boss.reason).toMatch(/Weapon or Jewellery/);
+    expect(boss.reason).toMatch(/Weapon または Jewellery/);
   });
 
   it('refuses the bone while a carved mod is still on the item', () => {
@@ -284,7 +284,7 @@ describe('engine facade — the Quick check’s Desecration rows', () => {
     expect(rows.length).toBeGreaterThan(0);
     for (const r of rows) {
       expect(r.feasible).toBe(false);
-      expect(r.reason).toMatch(/already holds a desecrated mod/);
+      expect(r.reason).toMatch(/すでに desecrated/);
     }
     // The Exalt is unaffected — the cap is on carved mods, not on the slot.
     expect(currencyActions(eng, held, { addModId: 'Wands/INTELLIGENCE' })
@@ -319,7 +319,7 @@ describe('engine facade — the Quick check prices what the routes charge', () =
     };
     const acts = currencyActions(shipped, held, { removeModId: carved });
     const plain = acts.find((a) => a.label === 'Orb of Annulment')!;
-    const light = acts.find((a) => /Omen of Light/.test(a.label))!;
+    const light = acts.find((a) => /光のお告げ/.test(a.label))!;
     // This sum used to be written out by hand here — a second copy of `stepCost`, which is the shape
     // the D8 mispricing hid in. Asserted relationally so the daily price refresh can't break it.
     expect(light.cost).toBeCloseTo(plain.cost + shipped.prices.omens['OmenofLight']!, 9);
@@ -337,7 +337,7 @@ describe('engine facade — the Quick check prices what the routes charge', () =
   it('offers each bone again with an Omen of Abyssal Echoes: six draws, the omen spent only on a miss', () => {
     const acts = currencyActions(shipped, wand, { addModId: 'Wands/Intelligence' });
     const plain = acts.find((a) => a.label === 'Desecration')!;
-    const echoed = acts.find((a) => a.label === 'Desecration + Omen of Abyssal Echoes')!;
+    const echoed = acts.find((a) => a.label === 'Desecration + アビスの反響のお告げ')!;
     const draw = desecrationProbability(shipped.data, buildItemState(shipped.data, wand), 'Wands/Intelligence');
     // Wanting one mod you reroll exactly when none of the three is it, so it is kept if it shows in
     // either set of three.
@@ -464,7 +464,7 @@ describe('engine facade — perfect essences in the from-item planner (0.5.0)', 
     expect(throwaway.target).toBe(`any ${side} — a throwaway for the next step to remove`);
     // …and the essence right after it names what it takes, by side, not by a placeholder id.
     expect(steps[i + 1]!.currency).toBe('perfect-essence');
-    expect(steps[i + 1]!.target).toBe(`+${pe.text}  −the throwaway ${side} (random)`);
+    expect(steps[i + 1]!.target).toBe(`+${pe.text}  −使い捨ての ${side} (random)`);
   });
 });
 
@@ -494,17 +494,17 @@ describe('engine facade — desecrated mods on an item (0.5.0)', () => {
   it('offers Annulment + Omen of Light (P=1) to remove a desecrated sacrifice, beside the random annul', () => {
     const acts = currencyActions(eng050, item(), { removeModId: D.id });
     const plain = acts.find((a) => a.currency === 'annul' && !/Light/.test(a.label))!;
-    const light = acts.find((a) => a.currency === 'annul' && /Light/.test(a.label))!;
+    const light = acts.find((a) => a.currency === 'annul' && /光のお告げ/.test(a.label))!;
     expect(plain.prob).toBeCloseTo(1 / 2, 9);          // 2 mods on the item → random annul is 1/2
     expect(light).toBeDefined();
     expect(light.prob).toBeCloseTo(1, 9);              // Omen of Light → the desecrated mod for certain
     expect(light.cost).toBeGreaterThan(plain.cost);    // the omen carries a surcharge
-    expect(light.detail).toMatch(/certain/i);
+    expect(light.detail).toMatch(/確実/);
   });
 
   it('does NOT offer Omen of Light when the sacrifice is a normal mod', () => {
     const acts = currencyActions(eng050, item(), { removeModId: N.id });
-    expect(acts.some((a) => /Light/.test(a.label))).toBe(false);
+    expect(acts.some((a) => /光のお告げ/.test(a.label))).toBe(false);
   });
 
   it('a plan KEEPS a desecrated mod already on the item (P=1, no steps)', () => {
