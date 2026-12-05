@@ -1,6 +1,7 @@
 import React from 'react';
 import type { EngineMarkovResult } from '../../lib/engine';
 import { exactExalts, formatIn, pickUnit, type Rates } from '../../lib/currency';
+import { t } from '../../i18n/index.ts';
 
 /**
  * What the item you are holding is actually worth to this craft.
@@ -44,20 +45,12 @@ export const ItemWorth: React.FC<{ markov: EngineMarkovResult; rates?: Rates }> 
       {worth > 0 ? (
         <>
           <strong className="text-foreground">
-            Your item has done {share < 0.001 ? 'under 0.1' : (share * 100).toFixed(1)}% of this craft
-          </strong>{' '}
-          — it saves <span title={exactExalts(worth)}>{formatIn(unit, worth)}</span> against the same
-          base carrying none of these mods. The rest is in what you still need: cost is back-loaded,
-          because every mod already on the item leaves fewer open slots for the next one to land in.
-          <strong> Counting mods overstates how far along you are.</strong>
+            {t('Your item has done')} {share < 0.001 ? t('under 0.1') : (share * 100).toFixed(1)}{t('% of this craft')}</strong>{' '}
+          {t('— it saves')} <span title={exactExalts(worth)}>{formatIn(unit, worth)}</span> {t('against the same base carrying none of these mods. The rest is in what you still need: cost is back-loaded, because every mod already on the item leaves fewer open slots for the next one to land in.')}<strong> {t('Counting mods overstates how far along you are.')}</strong>
         </>
       ) : (
         <>
-          <strong className="text-foreground">Your item is behind a clean start</strong> — finishing it
-          costs <span title={exactExalts(-worth)}>{formatIn(unit, -worth)}</span> more than the same
-          base carrying none of these mods, because what you do not want has to come off first, and an
-          Annulment takes a mod at random rather than the one you picked.
-        </>
+          <strong className="text-foreground">{t('Your item is behind a clean start')}</strong> {t('— finishing it costs')}<span title={exactExalts(-worth)}>{formatIn(unit, -worth)}</span> {t('more than the same base carrying none of these mods, because what you do not want has to come off first, and an Annulment takes a mod at random rather than the one you picked.')}</>
       )}
     </p>
   );

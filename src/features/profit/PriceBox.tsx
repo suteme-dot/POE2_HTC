@@ -3,6 +3,7 @@ import { parsePrice } from '../../lib/startingItem';
 import { daysOld, type PriceEntry, type TypedPrice } from '../../lib/typedPrices';
 import type { CostUnit } from '../../lib/currency';
 import { PriceInput } from './PriceInput';
+import { t } from '../../i18n/index.ts';
 
 /**
  * "What does this one go for?" — the answer the player brings back from the trade site, typed beside
@@ -40,13 +41,12 @@ export const PriceBox: React.FC<{
         onBlur={() => commit()}
         label={label}
         invalid={unreadable}
-        placeholder="price"
+        placeholder={t('price')}
       />
-      {unreadable && <span className="text-xs text-amber-400">not a number</span>}
+      {unreadable && <span className="text-xs text-amber-400">{t('not a number')}</span>}
       {!unreadable && price !== undefined && daysOld(price) > 0 && (
         <span className="text-xs text-muted-foreground">
-          typed {daysOld(price)} day{daysOld(price) === 1 ? '' : 's'} ago
-        </span>
+          {t('typed')} {daysOld(price)} {t('day')}{daysOld(price) === 1 ? '' : t('s')} {t('ago')}</span>
       )}
     </>
   );

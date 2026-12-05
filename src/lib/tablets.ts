@@ -16,6 +16,7 @@ import { FLAG_NONE, encodeState } from '../../packages/optimizer/src/markovState
 import morce from '../../data/tablets/morce-faster.json';
 import tradeStats from '../../data/tablets/trade-stats.json';
 import valuable from '../../data/tablets/valuable.json';
+import { t } from '../i18n/index.ts';
 
 /** Whose rolling data every number on this tab rests on. Shown wherever the odds are. */
 export const ODDS_CREDIT = {
@@ -283,7 +284,7 @@ export function spendBreakdown(
   const fill = plainCost + meanCost - counted;
   const exalt = priceOf('exalt');
   if (exalt && fill > exalt * 0.01) {
-    lines.push({ name: 'Exalted Orbs filling the finished tablet', count: fill / exalt, each: exalt, total: fill });
+    lines.push({ name: t('Exalted Orbs filling the finished tablet'), count: fill / exalt, each: exalt, total: fill });
   }
   return lines.filter((l) => l.count >= 0.005).sort((a, b) => b.total - a.total);
 }

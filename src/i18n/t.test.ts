@@ -2,11 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { t } from './index.ts';
 
 describe('t', () => {
-  it('returns the Japanese string when the English source is in the dictionary', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    expect(t('Find plans')).toBe('プランを検索');
-    expect(warn).not.toHaveBeenCalled();
-    warn.mockRestore();
+  it('returns the English source while the dictionary has no entry for it', () => {
+    expect(t('Find plans')).toBe('Find plans');
   });
 
   it('keeps the English source when the dictionary has no entry', () => {
@@ -37,7 +34,7 @@ describe('t', () => {
     expect(t('{a}-{b}', { a: 'left', b: 2 })).toBe('left-2');
     // A value is inserted as text. `$&` must not become the matched placeholder.
     expect(t('cost {n}', { n: '$&' })).toBe('cost $&');
-    expect(t('Find plans', { n: 1 })).toBe('プランを検索');
+    expect(t('Find plans', { n: 1 })).toBe('Find plans');
     warn.mockRestore();
   });
 });

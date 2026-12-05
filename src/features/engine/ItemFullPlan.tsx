@@ -14,6 +14,7 @@ import { GearTradeLink } from './GearTradeLink';
 import RuneHint from './RuneHint';
 import { FOCUS_RING, selectCls } from './ui';
 import type { ItemCraft } from './useItemCraft';
+import { t } from '../../i18n/index.ts';
 
 /**
  * Adding a FREE slot, from the same `<select>` the mods come from.
@@ -36,20 +37,16 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
   return (
     <Card className="p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-bold">What should the item end up as?</h3>
+        <h3 className="text-sm font-bold">{t('What should the item end up as?')}</h3>
         <Button variant="outline" size="sm" onClick={copyItemToTarget} disabled={itemMods.length === 0}>
-          Copy my current mods
-        </Button>
+          {t('Copy my current mods')}</Button>
       </div>
       <p className="text-[11px] text-muted-foreground">
-        Pick the <strong>final</strong> mods you want. Any mod on your item that isn’t in this list is treated
-        as junk and removed{freeSlots > 0 ? ' — except for the free slots below, which may keep one' : ''}.
-        The plan below keeps everything you already have that’s in the target.
-      </p>
+        {t('Pick the')} <strong>{t('final')}</strong> {t('mods you want. Any mod on your item that isn’t in this list is treated as junk and removed')}{freeSlots > 0 ? t(' — except for the free slots below, which may keep one') : ''}{t('. The plan below keeps everything you already have that’s in the target.')}</p>
 
       <div className="flex flex-wrap gap-3">
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Add a target mod</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('Add a target mod')}</span>
           <select
             className={`${selectCls} min-w-72`} value=""
             onChange={(e) => {
@@ -59,7 +56,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
               if (m) addTarget(m);
             }}
           >
-            <option value="">— choose —</option>
+            <option value="">{t('— choose —')}</option>
             {/* Offered only while starting a NEW slot: an alternative answers "which of these
                 would do?", and "anything" is not an answer to that but a different question about
                 the whole slot. */}
@@ -67,8 +64,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
               const why = spareBlock(side);
               return (
                 <option key={side} value={`any:${side}`} disabled={why !== null}>
-                  {side === 'prefix' ? 'P' : 'S'} · Any {side} — I don’t care what lands here
-                  {why ? ` — ${why}` : ''}
+                  {side === 'prefix' ? t('P') : t('S')} {t('· Any')} {side} {t('— I don’t care what lands here')}{why ? ` — ${why}` : ''}
                 </option>
               );
             })}
@@ -83,11 +79,11 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
               const why = blockFor(m);
               return (
                 <option key={m.id} value={m.id} disabled={why !== null}>
-                  {m.type === 'prefix' ? 'P' : 'S'} · {m.text}
+                  {m.type === 'prefix' ? t('P') : t('S')} · {m.text}
                   {modSourceLabel(m.source)}
                   {/* Which of these you already hold is the thing this panel was worst at
                       saying. The row it becomes says it too, but by then you have picked. */}
-                  {onItem.has(m.id) ? ' · on your item' : ''}
+                  {onItem.has(m.id) ? t(' · on your item') : ''}
                   {why ? ` — ${why}` : ''}
                 </option>
               );
@@ -97,8 +93,8 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
       </div>
       {addingTo !== null && (
         <p className="flex flex-wrap items-center gap-2 rounded-md border border-sky-500/50 bg-sky-500/10 px-2 py-1.5 text-[11px] text-sky-700 dark:text-sky-300">
-          <span>Choose a mod above to add as an <strong>alternative</strong> — the slot is filled by whichever one lands.</span>
-          <button onClick={() => setAddingTo(null)} className={`underline ${FOCUS_RING}`}>Cancel</button>
+          <span>{t('Choose a mod above to add as an')} <strong>{t('alternative')}</strong> {t('— the slot is filled by whichever one lands.')}</span>
+          <button onClick={() => setAddingTo(null)} className={`underline ${FOCUS_RING}`}>{t('Cancel')}</button>
         </p>
       )}
 
@@ -113,16 +109,16 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
         });
         const n = (k: string): number => per.filter((x) => x === k).length;
         const parts: React.ReactNode[] = [];
-        if (n('have') > 0) parts.push(<span key="h" className="text-emerald-600 dark:text-emerald-400"><strong>{n('have')}</strong> already on your item</span>);
-        if (n('reroll') > 0) parts.push(<span key="r" className="text-amber-700 dark:text-amber-300"><strong>{n('reroll')}</strong> to re-roll</span>);
-        if (n('add') > 0) parts.push(<span key="a" className="text-sky-700 dark:text-sky-300"><strong>{n('add')}</strong> to add</span>);
+        if (n('have') > 0) parts.push(<span key="h" className="text-emerald-600 dark:text-emerald-400"><strong>{n('have')}</strong> {t('already on your item')}</span>);
+        if (n('reroll') > 0) parts.push(<span key="r" className="text-amber-700 dark:text-amber-300"><strong>{n('reroll')}</strong> {t('to re-roll')}</span>);
+        if (n('add') > 0) parts.push(<span key="a" className="text-sky-700 dark:text-sky-300"><strong>{n('add')}</strong> {t('to add')}</span>);
         // A free slot is in none of the three states above: nothing has to be there, so it is
         // neither held, nor to re-roll, nor to add. Left out of them and counted here instead.
-        if (freeSlots > 0) parts.push(<span key="f" className="text-muted-foreground"><strong>{freeSlots}</strong> free</span>);
+        if (freeSlots > 0) parts.push(<span key="f" className="text-muted-foreground"><strong>{freeSlots}</strong> {t('free')}</span>);
         return (
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md border border-border bg-muted/40 px-3 py-2 text-xs">
             <span className="font-semibold text-foreground">
-              {targetSlots.length + freeSlots} slot{targetSlots.length + freeSlots === 1 ? '' : 's'}:
+              {targetSlots.length + freeSlots} {t('slot')}{targetSlots.length + freeSlots === 1 ? '' : t('s')}:
             </span>
             {parts.map((el, i) => (
               <React.Fragment key={i}>{i > 0 && <span className="text-muted-foreground">·</span>}{el}</React.Fragment>
@@ -134,8 +130,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
       {/* The target as it stands in the list, before any solve: what it goes for, ready made. */}
       {engine && target.length > 0 && (
         <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          The target item, already made:
-          <GearTradeLink
+          {t('The target item, already made:')}<GearTradeLink
             data={engine.data} league={priceBasis(engine).league} baseId={baseId}
             slots={slotsOfTargets(target)} rarity="nonunique" label="the target item"
           />
@@ -157,8 +152,8 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
           {targetSlots.map((slot) => {
             const key = slot.id === undefined ? `solo-${target[slot.members[0]!]!.modId}` : `slot-${slot.id}`;
             const rows = slot.members.map((memberIndex) => {
-            const t = target[memberIndex]!;
-            const mod = modById.get(t.modId);
+            const row = target[memberIndex]!;
+            const mod = modById.get(row.modId);
             if (!mod) return null;
             // Three states, not two. A target is a mod you already have AT A GOOD ENOUGH ROLL,
             // a mod you have but too low — which is worse than not having it, because the slot
@@ -167,8 +162,8 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
             // mod id alone, so the middle case rendered as the first: green, reassuring, and the
             // exact opposite of the truth. Lower display = better roll, so "good enough" is
             // `held <= wanted`, the same "this tier or better" the target selector means.
-            const held = heldTier.get(t.modId);
-            const state = targetState(t);
+            const held = heldTier.get(row.modId);
+            const state = targetState(row);
             const heldLabel = mod.tiers.find((ti) => ti.display === held)?.label ?? `T${held}`;
             // A 10px badge on the right edge was the whole signal, and it read as decoration.
             // The stripe puts the state where the eye lands first and makes the list scannable
@@ -180,54 +175,52 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
                 ? 'border-l-4 border-l-amber-500 bg-amber-500/[0.07]'
                 : 'border-l-4 border-l-sky-500 bg-sky-500/[0.07]';
             return (
-              <div key={t.modId} className={`flex flex-wrap items-center gap-2 rounded-md border border-border/60 px-2 py-1.5 ${stripe}`}>
-                <Badge variant={mod.type === 'prefix' ? 'default' : 'secondary'} className="text-[10px]">{mod.type === 'prefix' ? 'P' : 'S'}</Badge>
+              <div key={row.modId} className={`flex flex-wrap items-center gap-2 rounded-md border border-border/60 px-2 py-1.5 ${stripe}`}>
+                <Badge variant={mod.type === 'prefix' ? 'default' : 'secondary'} className="text-[10px]">{mod.type === 'prefix' ? t('P') : t('S')}</Badge>
                 {/* The sentence with the numbers this tier actually rolls. It read
                     "+# to Level of all Fire Spell Skills" — or worse, before the data fix,
                     "+1 …" from the WORST tier — beside a dropdown saying "T1 · of Inferno ·
                     ilvl 81 · 5–5", leaving the reader to join the two up. */}
-                <span className="flex-1 min-w-40 text-sm">{modTextAtTier(mod, t.tierDisplay)}</span>
-                {mod.source === 'desecrated' && <span className="text-[10px] rounded bg-rose-500/15 px-1 text-rose-600 dark:text-rose-300">desecrated</span>}
-                {mod.source === 'perfect' && <span className="text-[10px] rounded bg-purple-500/15 px-1 text-purple-600 dark:text-purple-300">perfect essence</span>}
-                {mod.source === 'alloy' && <span className="text-[10px] rounded bg-amber-500/15 px-1 text-amber-600 dark:text-amber-300">alloy</span>}
+                <span className="flex-1 min-w-40 text-sm">{modTextAtTier(mod, row.tierDisplay)}</span>
+                {mod.source === 'desecrated' && <span className="text-[10px] rounded bg-rose-500/15 px-1 text-rose-600 dark:text-rose-300">{t('desecrated')}</span>}
+                {mod.source === 'perfect' && <span className="text-[10px] rounded bg-purple-500/15 px-1 text-purple-600 dark:text-purple-300">{t('perfect essence')}</span>}
+                {mod.source === 'alloy' && <span className="text-[10px] rounded bg-amber-500/15 px-1 text-amber-600 dark:text-amber-300">{t('alloy')}</span>}
                 {state === 'have' && (
                   <span
                     className="shrink-0 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300"
-                    title={`Your item already has this at ${heldLabel} — the planner keeps it`}
+                    title={t('Your item already has this at {heldLabel} — the planner keeps it', { heldLabel: heldLabel })}
                   >
-                    ✓ on your item ({heldLabel})
+                    {t('✓ on your item (')}{heldLabel})
                   </span>
                 )}
                 {state === 'reroll' && (
                   <span
                     className="shrink-0 rounded bg-amber-500/15 px-1.5 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300"
-                    title={`Your item has this at ${heldLabel}, below the tier you want — the planner has to strip it and re-roll the slot, which costs more than an empty slot would`}
+                    title={t('Your item has this at {heldLabel}, below the tier you want — the planner has to strip it and re-roll the slot, which costs more than an empty slot would', { heldLabel: heldLabel })}
                   >
-                    ↻ yours is {heldLabel} — must re-roll
-                  </span>
+                    {t('↻ yours is')} {heldLabel} {t('— must re-roll')}</span>
                 )}
                 {state === 'add' && (
                   <span
                     className="shrink-0 rounded bg-sky-500/15 px-1.5 py-0.5 text-[11px] font-medium text-sky-700 dark:text-sky-300"
-                    title="Not on your item — the plan has to land this one"
+                    title={t('Not on your item — the plan has to land this one')}
                   >
-                    + to add
-                  </span>
+                    {t('+ to add')}</span>
                 )}
                 <select
                   className={selectCls}
-                  value={t.tierDisplay}
-                  onChange={(e) => patchTarget(t.modId, Number(e.target.value))}
-                  aria-label={`Target tier for ${mod.text}`}
-                  title="Target tier (or better)"
+                  value={row.tierDisplay}
+                  onChange={(e) => patchTarget(row.modId, Number(e.target.value))}
+                  aria-label={t('Target tier for {v0}', { v0: mod.text })}
+                  title={t('Target tier (or better)')}
                 >
                   {mod.tiers.map((ti) => <option key={ti.display} value={ti.display}>{ti.label}</option>)}
                 </select>
                 <button
-                  onClick={() => removeTargetMod(t.modId)}
+                  onClick={() => removeTargetMod(row.modId)}
                   className={`text-muted-foreground hover:text-destructive px-1 ${FOCUS_RING}`}
-                  aria-label={`Remove ${mod.text} from the target`}
-                  title="Remove from target"
+                  aria-label={t('Remove {v0} from the target', { v0: mod.text })}
+                  title={t('Remove from target')}
                 >
                   <span aria-hidden="true">✕</span>
                 </button>
@@ -238,10 +231,9 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
               <button
                 onClick={() => startAlternative(slot.members[0]!)}
                 className={`shrink-0 rounded border border-dashed border-border px-1.5 py-0.5 text-[11px] text-muted-foreground hover:text-foreground hover:border-foreground/50 ${FOCUS_RING}`}
-                title="Add an alternative: this slot is filled by whichever of its mods lands, so you don’t have to pick one"
+                title={t('Add an alternative: this slot is filled by whichever of its mods lands, so you don’t have to pick one')}
               >
-                <span aria-hidden="true">⊕ </span>or…
-              </button>
+                <span aria-hidden="true">⊕ </span>{t('or…')}</button>
             );
             if (slot.members.length === 1) {
               return (
@@ -255,8 +247,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
               <div key={key} className="rounded-md border border-sky-500/40 bg-sky-500/5 p-1.5 space-y-1.5">
                 <div className="flex items-center justify-between gap-2 px-0.5">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">
-                    Any one of
-                  </span>
+                    {t('Any one of')}</span>
                   {orButton}
                 </div>
                 {rows}
@@ -279,10 +270,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
       <FreeSlotNote spare={spare} fromWhite={false} />
       {targetSlots.some((sl) => sl.members.length > 1) && (
         <p className="text-[11px] text-muted-foreground">
-          ⊕ An alternative slot is filled by whichever of its mods lands, so it never costs you a
-          choice. It eases <strong>one</strong> slot, though — expect a bigger saving on a short
-          target than on a full six-mod one.
-        </p>
+          {t('⊕ An alternative slot is filled by whichever of its mods lands, so it never costs you a choice. It eases ')}<strong>{t('one')}</strong> {t('slot, though — expect a bigger saving on a short target than on a full six-mod one.')}</p>
       )}
 
       <CurrencyExclusions />
@@ -303,15 +291,14 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
                 button rather than an unmet precondition. */}
             <div className="flex flex-col items-start sm:items-end gap-1">
               <Button onClick={compute} disabled={blockedBy !== null} size="lg">
-                Compute plan
-              </Button>
+                {t('Compute plan')}</Button>
               {blockedBy && <span className="text-xs text-muted-foreground">{blockedBy}</span>}
             </div>
           </div>
           <SearchEffortHint />
           {tookMs !== null && (
             <p className="text-[11px] text-muted-foreground" role="status">
-              Last solve took <strong className="tabular-nums">{(tookMs / 1000).toFixed(1)}s</strong>.
+              {t('Last solve took')} <strong className="tabular-nums">{(tookMs / 1000).toFixed(1)}{t('s')}</strong>.
             </p>
           )}
         </>

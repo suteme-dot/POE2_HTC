@@ -7,6 +7,7 @@ import ItemFullPlan from './ItemFullPlan';
 import ItemResults from './ItemResults';
 import { FOCUS_RING } from './ui';
 import { useItemCraft } from './useItemCraft';
+import { t } from '../../i18n/index.ts';
 
 export { ItemWorth } from './ItemWorth';
 
@@ -18,7 +19,7 @@ const ItemActions: React.FC = () => {
   if (loadErr) {
     return (
       <Card className="p-6">
-        <p className="text-destructive font-medium">Failed to load engine data</p>
+        <p className="text-destructive font-medium">{t('Failed to load engine data')}</p>
         <p className="text-sm text-muted-foreground mt-1">{loadErr}</p>
       </Card>
     );
@@ -27,7 +28,7 @@ const ItemActions: React.FC = () => {
     // Same wrap, same reason as EngineLab's loading state — see the note there.
     return (
       <div className="flex items-center gap-3 p-8 text-muted-foreground">
-        <Spinner /><span>Loading patch data…</span>
+        <Spinner /><span>{t('Loading patch data…')}</span>
       </div>
     );
   }
@@ -46,15 +47,13 @@ const ItemActions: React.FC = () => {
           onClick={() => setSubMode('check')}
           aria-pressed={subMode === 'check'}
         >
-          Quick currency check
-        </button>
+          {t('Quick currency check')}</button>
         <button
           className={`${subTabCls(subMode === 'plan')} ${FOCUS_RING}`}
           onClick={() => setSubMode('plan')}
           aria-pressed={subMode === 'plan'}
         >
-          Full plan to a target
-        </button>
+          {t('Full plan to a target')}</button>
       </div>
 
       {subMode === 'check' ? (

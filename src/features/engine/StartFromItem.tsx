@@ -10,6 +10,7 @@ import { cn } from '../../lib/utils';
 import PolicyGraph from './PolicyGraph';
 import { GearTradeLink } from './GearTradeLink';
 import { slotsOfHolding } from '../../lib/gearTrade';
+import { t } from '../../i18n/index.ts';
 
 /**
  * "Which item should I buy to start from — and how do I finish it from there?"
@@ -113,7 +114,7 @@ const StartFromItem: React.FC<Props> = ({ markov, engine, rates, carved, ranAt, 
   const section = (body: React.ReactNode): React.ReactElement => (
     <Card className="p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-bold">Start from an item you buy instead</h3>
+        <h3 className="text-sm font-bold">{t('Start from an item you buy instead')}</h3>
         <button
           type="button"
           aria-expanded={!hidden}
@@ -121,7 +122,7 @@ const StartFromItem: React.FC<Props> = ({ markov, engine, rates, carved, ranAt, 
           onClick={() => setHidden(!hidden)}
           className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
         >
-          {hidden ? 'Show' : 'Hide'}
+          {hidden ? t('Show') : t('Hide')}
         </button>
       </div>
       {!hidden && <div id={bodyId} className="space-y-3">{body}</div>}
@@ -131,9 +132,7 @@ const StartFromItem: React.FC<Props> = ({ markov, engine, rates, carved, ranAt, 
   if (carved) {
     return section(
       <p className="text-xs text-muted-foreground">
-        Not available for a craft that starts from fractured modifiers: that item is already the start, so
-        there is no white base for a bought one to replace.
-      </p>,
+        {t('Not available for a craft that starts from fractured modifiers: that item is already the start, so there is no white base for a bought one to replace.')}</p>,
     );
   }
   /**
@@ -147,20 +146,17 @@ const StartFromItem: React.FC<Props> = ({ markov, engine, rates, carved, ranAt, 
     return section(
       <>
         <p className="text-xs text-muted-foreground">
-          Every row here is a cost from the solve above, and that solve stopped before its costs settled —
-          so there is no list to trust yet.
-        </p>
+          {t('Every row here is a cost from the solve above, and that solve stopped before its costs settled — so there is no list to trust yet.')}</p>
         {next ? (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Button size="sm" disabled={computing} onClick={() => { setEffort(next.id); recompute(next.id); }}>
-              {computing ? 'Computing…' : `Compute again at ${next.label}`}
+              {computing ? t('Computing…') : t('Compute again at {v0}', { v0: next.label })}
             </Button>
             <span className="text-[11px] text-muted-foreground">{next.hint}</span>
           </div>
         ) : (
           <p className="text-xs text-muted-foreground">
-            This is <strong>{TOP_EFFORT.label}</strong> already — the craft is beyond what the solver can settle.
-          </p>
+            {t('This is')} <strong>{TOP_EFFORT.label}</strong> {t('already — the craft is beyond what the solver can settle.')}</p>
         )}
       </>,
     );
@@ -171,8 +167,7 @@ const StartFromItem: React.FC<Props> = ({ markov, engine, rates, carved, ranAt, 
   if (sizes.length === 0) {
     return section(
       <p className="text-xs text-muted-foreground">
-        With a single target there is nothing to start from: an item already holding it is the finished item.
-      </p>,
+        {t('With a single target there is nothing to start from: an item already holding it is the finished item.')}</p>,
     );
   }
 
@@ -193,21 +188,19 @@ const StartFromItem: React.FC<Props> = ({ markov, engine, rates, carved, ranAt, 
   return section(
     <>
       <p className="text-xs text-muted-foreground">
-        Buy an item that already has some of the target modifiers, then finish the craft from it. Type what
-        the item costs on trade to see whether that beats crafting from scratch.
-      </p>
+        {t('Buy an item that already has some of the target modifiers, then finish the craft from it. Type what the item costs on trade to see whether that beats crafting from scratch.')}</p>
 
       <p className="flex flex-wrap items-baseline gap-x-2 text-xs">
-        <span className="text-muted-foreground">Crafting from scratch costs</span>
+        <span className="text-muted-foreground">{t('Crafting from scratch costs')}</span>
         <strong className="text-sm tabular-nums" title={exactExalts(scratch)}>{fmt(scratch)}</strong>
         {base > 0
-          ? <span className="text-muted-foreground">— a white base ({fmt(base)}) plus the craft</span>
-          : <span className="text-muted-foreground">— the white base counted as free; set <strong>Base cost</strong> if it is not</span>}
+          ? <span className="text-muted-foreground">{t('— a white base (')}{fmt(base)}{t(') plus the craft')}</span>
+          : <span className="text-muted-foreground">{t('— the white base counted as free; set')} <strong>{t('Base cost')}</strong> {t('if it is not')}</span>}
       </p>
 
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
-        <div role="group" aria-label="Target modifiers already on the item" className="flex items-center gap-1.5">
-          <span className="text-muted-foreground">Modifiers already on the item</span>
+        <div role="group" aria-label={t('Target modifiers already on the item')} className="flex items-center gap-1.5">
+          <span className="text-muted-foreground">{t('Modifiers already on the item')}</span>
           {sizes.map((s) => (
             <button
               key={s}
@@ -224,7 +217,7 @@ const StartFromItem: React.FC<Props> = ({ markov, engine, rates, carved, ranAt, 
           ))}
         </div>
         <label className="flex items-center gap-1.5">
-          <span className="text-muted-foreground">Trade prices in</span>
+          <span className="text-muted-foreground">{t('Trade prices in')}</span>
           <select
             value={priceUnit.key}
             onChange={(e) => setPriceUnitKey(e.target.value as CostUnit['key'])}
@@ -239,12 +232,12 @@ const StartFromItem: React.FC<Props> = ({ markov, engine, rates, carved, ranAt, 
         <table className="w-full text-xs">
           <thead>
             <tr className="text-left text-[11px] text-muted-foreground">
-              <th className={th}>Item to buy</th>
-              <th className={cn(th, 'text-right')} title="The true expected cost of finishing the craft from this item">Cost to finish</th>
-              <th className={cn(th, 'text-right')} title="Crafting from scratch minus the cost to finish: pay less than this and you come out ahead">Pay at most</th>
-              <th className={cn(th, 'text-right')}>Trade price</th>
-              <th className={cn(th, 'text-right')} title="Trade price plus the cost to finish">Total</th>
-              <th className="pb-1"><span className="sr-only">Route</span></th>
+              <th className={th}>{t('Item to buy')}</th>
+              <th className={cn(th, 'text-right')} title={t('The true expected cost of finishing the craft from this item')}>{t('Cost to finish')}</th>
+              <th className={cn(th, 'text-right')} title={t('Crafting from scratch minus the cost to finish: pay less than this and you come out ahead')}>{t('Pay at most')}</th>
+              <th className={cn(th, 'text-right')}>{t('Trade price')}</th>
+              <th className={cn(th, 'text-right')} title={t('Trade price plus the cost to finish')}>{t('Total')}</th>
+              <th className="pb-1"><span className="sr-only">{t('Route')}</span></th>
             </tr>
           </thead>
           <tbody>
@@ -257,21 +250,20 @@ const StartFromItem: React.FC<Props> = ({ markov, engine, rates, carved, ranAt, 
                   <td className="min-w-[14rem] py-1.5 pr-3">
                     <div className="flex items-start gap-1.5">
                       <span className={cn('mt-px shrink-0 rounded border px-1 text-[10px] font-semibold uppercase', RARITY_CLS[r.rarity])}>
-                        {r.rarity === 'magic' ? 'Magic' : 'Rare'}
+                        {r.rarity === 'magic' ? t('Magic') : t('Rare')}
                       </span>
                       <div>
                         {r.present.map((m) => <span key={m} className="block">{modText(m)}</span>)}
                         {isBest && (
                           <span className="mt-0.5 inline-block rounded bg-emerald-500/20 px-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
-                            best buy
-                          </span>
+                            {t('best buy')}</span>
                         )}
                       </div>
                     </div>
                   </td>
                   <td className="whitespace-nowrap py-1.5 pr-3 text-right tabular-nums" title={exactExalts(r.finish)}>{fmt(r.finish)}</td>
                   <td className={cn('whitespace-nowrap py-1.5 pr-3 text-right tabular-nums', worthNothing(r, scratch) && 'text-amber-600 dark:text-amber-300')}>
-                    {worthNothing(r, scratch) ? 'not worth buying' : fmt(r.worthUpTo)}
+                    {worthNothing(r, scratch) ? t('not worth buying') : fmt(r.worthUpTo)}
                   </td>
                   <td className="py-1.5 pr-3 text-right">
                     <div className="flex flex-col items-end gap-1">
@@ -280,9 +272,9 @@ const StartFromItem: React.FC<Props> = ({ markov, engine, rates, carved, ranAt, 
                         type="text" inputMode="decimal" autoComplete="off" placeholder="—"
                         value={text}
                         onChange={(e) => { const v = e.target.value; setTyped((t) => ({ ...t, [r.key]: v })); }}
-                        aria-label={`Trade price for ${nameOf(r)}, in ${priceUnit.label}`}
+                        aria-label={t('Trade price for {v0}, in {v1}', { v0: nameOf(r), v1: priceUnit.label })}
                         aria-invalid={unreadable || undefined}
-                        title={unreadable ? 'Not a price — type a number, like 12 or 0.5' : undefined}
+                        title={unreadable ? t('Not a price — type a number, like 12 or 0.5') : undefined}
                         className={cn(
                           'w-16 rounded border bg-background px-1.5 py-0.5 text-right tabular-nums',
                           unreadable ? 'border-red-500' : 'border-border',
@@ -305,7 +297,7 @@ const StartFromItem: React.FC<Props> = ({ markov, engine, rates, carved, ranAt, 
                         <span className="block">{fmt(r.total)}</span>
                         <span className={cn('block text-[10px]', r.total < scratch
                           ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-300')}>
-                          {r.total < scratch ? `saves ${fmt(scratch - r.total)}` : `${fmt(r.total - scratch)} more`}
+                          {r.total < scratch ? t('saves {v0}', { v0: fmt(scratch - r.total) }) : t('{v0} more', { v0: fmt(r.total - scratch) })}
                         </span>
                       </>
                     )}
@@ -314,11 +306,11 @@ const StartFromItem: React.FC<Props> = ({ markov, engine, rates, carved, ranAt, 
                     <button
                       type="button"
                       aria-pressed={chosen === r.key}
-                      aria-label={`Route from ${nameOf(r)}`}
+                      aria-label={t('Route from {v0}', { v0: nameOf(r) })}
                       onClick={() => setChosen(chosen === r.key ? null : r.key)}
                       className="whitespace-nowrap rounded border border-border px-1.5 py-0.5 text-[11px] text-muted-foreground hover:text-foreground"
                     >
-                      {chosen === r.key ? 'Hide route' : 'Route ▸'}
+                      {chosen === r.key ? t('Hide route') : t('Route ▸')}
                     </button>
                   </td>
                 </tr>
@@ -336,46 +328,36 @@ const StartFromItem: React.FC<Props> = ({ markov, engine, rates, carved, ranAt, 
         >
           {wins ? (
             <span>
-              Best of the items you priced: <strong>{nameOf(best)}</strong> — {fmt(best.total)} in total,{' '}
-              <strong>{fmt(scratch - best.total)} less</strong> than crafting from scratch.
-            </span>
+              {t('Best of the items you priced:')} <strong>{nameOf(best)}</strong> — {fmt(best.total)} {t('in total,')}{' '}
+              <strong>{fmt(scratch - best.total)} {t('less')}</strong> {t('than crafting from scratch.')}</span>
           ) : (
             <span>
-              None of the items you priced beats crafting from scratch: the cheapest,{' '}
-              <strong>{nameOf(best)}</strong>, comes to {fmt(best.total)}, {fmt(best.total - scratch)} more.
-            </span>
+              {t('None of the items you priced beats crafting from scratch: the cheapest,')}{' '}
+              <strong>{nameOf(best)}</strong>{t(', comes to')} {fmt(best.total)}, {fmt(best.total - scratch)} {t('more.')}</span>
           )}
         </p>
       )}
 
       <p className="text-[11px] text-muted-foreground">
-        The price sheet has no prices for items with specific modifiers, so type what you find on trade — a
-        dot or a comma both work (0.5 or 0,5). Each row assumes the <strong>rest of the item is empty</strong>:
-        a listing that also carries modifiers you do not want costs more to finish, because they have to come
-        off first. If a bought item goes badly, the plan may drop it and start over from a white base when
-        that is cheaper than fixing it — what you paid is spent either way.
-      </p>
+        {t('The price sheet has no prices for items with specific modifiers, so type what you find on trade — a dot or a comma both work (0.5 or 0,5). Each row assumes the')}<strong>{t('rest of the item is empty')}</strong>{t(': a listing that also carries modifiers you do not want costs more to finish, because they have to come off first. If a bought item goes badly, the plan may drop it and start over from a white base when that is cheaper than fixing it — what you paid is spent either way.')}</p>
 
       {picked && (
         <div className="space-y-2 border-t border-border pt-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
             <p>
-              <span className="text-muted-foreground">Route from </span>
+              <span className="text-muted-foreground">{t('Route from')} </span>
               <strong>{nameOf(picked)}</strong>
-              <span className="text-muted-foreground"> — finishing costs </span>
+              <span className="text-muted-foreground"> {t('— finishing costs')} </span>
               <span className="tabular-nums" title={exactExalts(picked.finish)}>{fmt(picked.finish)}</span>
             </p>
             <button type="button" onClick={() => setChosen(null)} className="text-muted-foreground underline underline-offset-2 hover:text-foreground">
-              Hide this route
-            </button>
+              {t('Hide this route')}</button>
           </div>
           {worthNothing(picked, scratch) ? (
             <p className="text-[11px] text-amber-700 dark:text-amber-300">
-              From this item the cheapest move is to start over from a white base — it saves nothing over
-              crafting from scratch.
-            </p>
+              {t('From this item the cheapest move is to start over from a white base — it saves nothing over crafting from scratch.')}</p>
           ) : graph === null || drawn !== chosen ? (
-            <p className="text-[11px] text-muted-foreground">Drawing the route…</p>
+            <p className="text-[11px] text-muted-foreground">{t('Drawing the route…')}</p>
           ) : graph}
         </div>
       )}

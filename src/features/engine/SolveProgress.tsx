@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Button } from '../../components/ui/button';
 import type { SolveProgress as Progress } from '../../lib/solve';
+import { t } from '../../i18n/index.ts';
 
 /**
  * What the app shows while a plan is being computed.
@@ -40,11 +41,10 @@ const SolveProgress: React.FC<{ progress: Progress | null; onCancel: () => void 
       <div className="flex-1 min-w-0">
         <div className="flex items-baseline justify-between gap-2 mb-1">
           <span className="text-sm text-muted-foreground truncate">
-            {progress ? PHASE_LABEL[progress.phase] : 'Working…'}
+            {progress ? PHASE_LABEL[progress.phase] : t('Working…')}
           </span>
           <span className="text-xs tabular-nums text-muted-foreground shrink-0">
-            {determinate ? `${pct}% · ` : ''}{elapsed.toFixed(1)}s
-          </span>
+            {determinate ? `${pct}% · ` : ''}{elapsed.toFixed(1)}{t('s')}</span>
         </div>
         <div
           className="h-1.5 rounded-full bg-muted overflow-hidden"
@@ -52,7 +52,7 @@ const SolveProgress: React.FC<{ progress: Progress | null; onCancel: () => void 
           {...(determinate ? { 'aria-valuenow': pct } : {})}
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-label="Computing plan"
+          aria-label={t('Computing plan')}
         >
           {determinate ? (
             <div className="h-full bg-primary transition-[width] duration-150" style={{ width: `${pct}%` }} />
@@ -61,7 +61,7 @@ const SolveProgress: React.FC<{ progress: Progress | null; onCancel: () => void 
           )}
         </div>
       </div>
-      <Button variant="outline" size="sm" onClick={onCancel}>Cancel</Button>
+      <Button variant="outline" size="sm" onClick={onCancel}>{t('Cancel')}</Button>
     </div>
   );
 };

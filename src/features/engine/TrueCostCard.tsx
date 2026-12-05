@@ -10,6 +10,7 @@ import CraftAlong from './CraftAlong';
 import CostSpread, { type PlayOut } from './CostSpread';
 import FoundUses from './FoundUses';
 import PriceBasisNote from './PriceBasisNote';
+import { t } from '../../i18n/index.ts';
 
 /**
  * The true expected cost of a craft and its policy route — the card both gear tabs draw.
@@ -55,7 +56,7 @@ const TrueCostCard: React.FC<{
   if (basis?.found) {
     return (
       <Card className="p-4 space-y-3">
-        <h3 className="text-sm font-bold">What you’ll use</h3>
+        <h3 className="text-sm font-bold">{t('What you’ll use')}</h3>
         <FoundUses markov={markov} />
         <PriceBasisNote basis={basis} />
         <p className="text-sm font-medium">{STOP_LINE}</p>
@@ -67,7 +68,7 @@ const TrueCostCard: React.FC<{
   return (
     <Card className="p-4 space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-sm font-bold">True expected cost</h3>
+        <h3 className="text-sm font-bold">{t('True expected cost')}</h3>
         {/* An unconverged solve is a BOUND, not an estimate, and `bound` says which way it leans — a
             floor from an item you hold, which never restarts, so value iteration starts at 0 and climbs;
             a ceiling from white. Rendering it as a bare number would be the most precise-looking wrong

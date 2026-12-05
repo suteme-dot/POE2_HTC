@@ -3,6 +3,7 @@ import {
   ALL_GROUPS, describeGroup, setExclusions, toExcludedKeys, useExclusions,
   type CurrencyGroup,
 } from '../../lib/currencyPrefs';
+import { t } from '../../i18n/index.ts';
 
 /**
  * "Which currencies don't you have?" — so the planners stop recommending routes you can't run.
@@ -42,10 +43,9 @@ const CurrencyExclusions: React.FC = () => {
         aria-expanded={open}
       >
         <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Currency I don’t have
-        </span>
+          {t('Currency I don’t have')}</span>
         <span className="text-xs text-muted-foreground">
-          {excludedCount === 0 ? 'nothing excluded' : `${excludedCount} excluded`}{' '}
+          {excludedCount === 0 ? t('nothing excluded') : t('{excludedCount} excluded', { excludedCount: excludedCount })}{' '}
           <span aria-hidden="true">{open ? '▾' : '▸'}</span>
         </span>
       </button>
@@ -53,9 +53,7 @@ const CurrencyExclusions: React.FC = () => {
       {open && (
         <div className="px-3 pb-3 space-y-2 border-t border-border pt-2">
           <p className="text-[11px] text-muted-foreground">
-            Plans will never use anything you tick here. If that makes a craft impossible, you’ll be told
-            rather than shown a plan you can’t run.
-          </p>
+            {t('Plans will never use anything you tick here. If that makes a craft impossible, you’ll be told rather than shown a plan you can’t run.')}</p>
           {ALL_GROUPS.map((g) => {
             const entry = exclusions[g.id];
             const on = entry !== undefined;
@@ -97,8 +95,7 @@ const CurrencyExclusions: React.FC = () => {
               onClick={() => setExclusions({})}
               className="text-xs underline text-muted-foreground hover:text-foreground"
             >
-              Clear all — I have everything
-            </button>
+              {t('Clear all — I have everything')}</button>
           )}
         </div>
       )}

@@ -9,6 +9,7 @@ import BaseSelect from './BaseSelect';
 import ModColumn from './ModColumn';
 import { selectCls } from './ui';
 import type { LabCraft } from './useLabCraft';
+import { t } from '../../i18n/index.ts';
 
 /** The Plan tab's first card: the base, what the craft may spend, the Compute button, and the mod picker. */
 const LabSetup: React.FC<{ lab: LabCraft }> = ({ lab }) => {
@@ -23,7 +24,7 @@ const LabSetup: React.FC<{ lab: LabCraft }> = ({ lab }) => {
       <div className="flex flex-wrap items-end gap-4">
         <BaseSelect bases={bases} value={baseId} onChange={changeBase} />
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Item level</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('Item level')}</span>
           <input
             type="number" min={1} max={100} value={level}
             onChange={(e) => setLevel(Math.max(1, Math.min(100, Number(e.target.value) || 1)))}
@@ -35,13 +36,13 @@ const LabSetup: React.FC<{ lab: LabCraft }> = ({ lab }) => {
         {!craftFound && (
           <label className="flex flex-col gap-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Budget <span className="font-normal normal-case opacity-70">(exalts, optional)</span>
+              {t('Budget')} <span className="font-normal normal-case opacity-70">{t('(exalts, optional)')}</span>
             </span>
             <input
               type="number" min={0} step="any" value={budget} placeholder="ex"
               onChange={(e) => setBudget(e.target.value)}
               className={`${selectCls} w-28`}
-              title="What you're willing to spend, in Exalted-Orb equivalents. Adds a panel showing the closest items this much money can actually finish."
+              title={t('What you\'re willing to spend, in Exalted-Orb equivalents. Adds a panel showing the closest items this much money can actually finish.')}
             />
           </label>
         )}
@@ -50,28 +51,25 @@ const LabSetup: React.FC<{ lab: LabCraft }> = ({ lab }) => {
         {fractured.size === 0 && !craftFound && (
           <label className="flex flex-col gap-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Base cost <span className="font-normal normal-case opacity-70">(exalts, optional)</span>
+              {t('Base cost')} <span className="font-normal normal-case opacity-70">{t('(exalts, optional)')}</span>
             </span>
             <input
               type="number" min={0} step="any" value={baseCost} placeholder="0"
               onChange={(e) => setBaseCost(e.target.value)}
               className={`${selectCls} w-28`}
-              title="What another white base costs you. At 0 the planner will bin a nearly-finished item rather than pay to fix it — right if bases are free, wrong if they aren't."
+              title={t('What another white base costs you. At 0 the planner will bin a nearly-finished item rather than pay to fix it — right if bases are free, wrong if they aren\'t.')}
             />
           </label>
         )}
         <RunePicker category={category} value={runes} onChange={setRunes} />
         <SearchEffort />
         <div className="flex-1" />
-        <Button variant="outline" onClick={() => void share()} disabled={targets.length === 0} size="lg" title="Copy a link that reproduces this workspace">
-          Copy link
-        </Button>
+        <Button variant="outline" onClick={() => void share()} disabled={targets.length === 0} size="lg" title={t('Copy a link that reproduces this workspace')}>
+          {t('Copy link')}</Button>
         <Button variant="outline" onClick={reset} disabled={targets.length === 0 && !result} size="lg">
-          Reset
-        </Button>
+          {t('Reset')}</Button>
         <Button onClick={() => compute()} disabled={!canCompute} size="lg">
-          Find plans
-        </Button>
+          {t('Find plans')}</Button>
       </div>
 
       <SearchEffortHint />
@@ -84,30 +82,30 @@ const LabSetup: React.FC<{ lab: LabCraft }> = ({ lab }) => {
           interrupting, and it lives outside the conditional above so the region exists before the
           text lands — a live region inserted together with its content is often not announced. */}
       <p className="sr-only" role="status" aria-live="polite">
-        {computing ? '' : runErr ? `Could not compute: ${runErr}` : outcome}
+        {computing ? '' : runErr ? t('Could not compute: {runErr}', { runErr: runErr }) : outcome}
       </p>
 
       {/* Mod picker */}
       <div>
-        <label htmlFor="lab-mod-search" className="sr-only">Search modifiers to add as targets</label>
+        <label htmlFor="lab-mod-search" className="sr-only">{t('Search modifiers to add as targets')}</label>
         <input
           id="lab-mod-search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search modifiers to add as targets…"
+          placeholder={t('Search modifiers to add as targets…')}
           className={`${selectCls} w-full mb-2`}
         />
         {/* Stacks on a phone. A bare `flex` kept both columns side by side at every width, so
             on a narrow screen each got half of it and the mod text was crushed to nothing. */}
         <div className="flex flex-col sm:flex-row gap-4">
           <ModColumn
-            title="Prefixes" side="prefix" list={filtered.prefixes}
+            title={t('Prefixes')} side="prefix" list={filtered.prefixes}
             count={counts.prefix + spare.prefixes} cap={limits.prefixes}
             {...(offerSpare ? { spare: { block: spareBlock('prefix'), onAdd: () => addSpare('prefix') } } : {})}
             blockFor={blockFor} pickTier={pickTier} onPickTier={onPickTier} onAdd={addTarget}
           />
           <ModColumn
-            title="Suffixes" side="suffix" list={filtered.suffixes}
+            title={t('Suffixes')} side="suffix" list={filtered.suffixes}
             count={counts.suffix + spare.suffixes} cap={limits.suffixes}
             {...(offerSpare ? { spare: { block: spareBlock('suffix'), onAdd: () => addSpare('suffix') } } : {})}
             blockFor={blockFor} pickTier={pickTier} onPickTier={onPickTier} onAdd={addTarget}

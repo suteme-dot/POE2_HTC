@@ -4,6 +4,7 @@ import { Button } from '../../components/ui/button';
 import { toast } from 'sonner';
 import { shareUrl } from '../../lib/workspace';
 import { loadEngine, priceBasis } from '../../lib/engine';
+import { t } from '../../i18n/index.ts';
 
 export const DISCORD_URL = 'https://discord.gg/RvxCWyFF3D';
 export const ISSUES_URL = 'https://github.com/Dboire9/POE2_HTC/issues/new';
@@ -85,52 +86,46 @@ const ReportProblem: React.FC<{ version: string; open: boolean; onClose: () => v
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(body);
-      toast.success('Report copied', { description: 'Paste it into Discord or a GitHub issue.' });
+      toast.success(t('Report copied'), { description: t('Paste it into Discord or a GitHub issue.') });
     } catch {
       // Clipboard is permission-gated and unavailable over plain http on some browsers. The text is
       // already on screen and selectable, so say that rather than failing silently.
-      toast.message('Copy it from the box', { description: 'Your browser blocked clipboard access.' });
+      toast.message(t('Copy it from the box'), { description: t('Your browser blocked clipboard access.') });
     }
   };
 
   return (
     <Card id={PANEL_ID} className="p-4 space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-sm font-bold">Report a problem</h2>
+        <h2 className="text-sm font-bold">{t('Report a problem')}</h2>
         <button
           onClick={onClose}
           className="text-xs text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
         >
-          Close
-        </button>
+          {t('Close')}</button>
       </div>
       <p className="text-[11px] text-muted-foreground">
-        Fill in the two lines, copy, and paste it wherever suits you. The <strong>Workspace</strong> link
-        reproduces the exact base, mods and tiers you are looking at, which is usually the whole
-        difference between a bug that gets fixed and one that doesn’t. Nothing is sent from here.
-      </p>
+        {t('Fill in the two lines, copy, and paste it wherever suits you. The')} <strong>{t('Workspace')}</strong> {t('link reproduces the exact base, mods and tiers you are looking at, which is usually the whole difference between a bug that gets fixed and one that doesn’t. Nothing is sent from here.')}</p>
       <textarea
         readOnly
         value={body}
         rows={9}
-        aria-label="Problem report — copy this and paste it into Discord or GitHub"
+        aria-label={t('Problem report — copy this and paste it into Discord or GitHub')}
         className="w-full rounded-md border border-input bg-background p-2 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-ring"
       />
       <div className="flex flex-wrap items-center gap-2">
-        <Button onClick={() => void copy()} size="sm">Copy report</Button>
+        <Button onClick={() => void copy()} size="sm">{t('Copy report')}</Button>
         <a
           href={DISCORD_URL} target="_blank" rel="noopener noreferrer"
           className="text-xs underline text-muted-foreground hover:text-foreground"
         >
-          Paste in Discord
-        </a>
+          {t('Paste in Discord')}</a>
         <a
           href={ISSUES_URL} target="_blank" rel="noopener noreferrer"
           className="text-xs underline text-muted-foreground hover:text-foreground"
         >
-          Open a GitHub issue
-        </a>
-        <span className="text-[11px] text-muted-foreground">— Discord needs no account.</span>
+          {t('Open a GitHub issue')}</a>
+        <span className="text-[11px] text-muted-foreground">{t('— Discord needs no account.')}</span>
       </div>
     </Card>
   );

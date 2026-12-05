@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import nodes from 'virtual:user-guide';
 import type { GuideNode, GuideList, Inline } from '../../lib/guide/guideTypes.ts';
 import { closeGuide } from '../../lib/guideRoute.ts';
+import { t } from '../../i18n/index.ts';
 
 /**
  * The user guide, rendered at poe2htc.com from `docs/USER_GUIDE.md`.
@@ -125,8 +126,7 @@ const GuidePage: React.FC = () => {
         onClick={closeGuide}
         className="text-xs text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
       >
-        ← Back to the app
-      </button>
+        {t('← Back to the app')}</button>
       {nodes.map(renderNode)}
     </div>
   );

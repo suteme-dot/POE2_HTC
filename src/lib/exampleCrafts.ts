@@ -14,16 +14,17 @@
 // Only a category that holds a craft gets a chip.
 
 import type { CraftGoal } from './engineTypes';
+import { t } from '../i18n/index.ts';
 
 /** The build types the card files its crafts under. */
 export type ExampleCategory = 'caster' | 'attack' | 'minion' | 'defence';
 
 /** The categories, in the order their chips are shown; the first is the one the card opens on. */
 export const EXAMPLE_CATEGORIES: readonly { readonly id: ExampleCategory; readonly label: string }[] = [
-  { id: 'caster', label: 'Caster' },
-  { id: 'attack', label: 'Attack' },
-  { id: 'minion', label: 'Minion' },
-  { id: 'defence', label: 'Defence' },
+  { id: 'caster', label: t('Caster') },
+  { id: 'attack', label: t('Attack') },
+  { id: 'minion', label: t('Minion') },
+  { id: 'defence', label: t('Defence') },
 ];
 
 export interface ExampleCraft {
@@ -45,14 +46,14 @@ const goal = (baseId: string, targets: readonly (readonly [string, number])[]): 
 export const EXAMPLE_CRAFTS: readonly ExampleCraft[] = [
   // ---- Caster ----
   {
-    name: 'A caster Wand',
+    name: t('A caster Wand'),
     mods: 'Spell Damage and Mana, +Level of all Cold Spell Skills, Intelligence',
     category: 'caster',
     build: 'Invoker',
     goal: goal('Wands', [['Wands/WeaponSpellDamageAndMana', 3], ['Wands/GlobalIncreaseColdSpellSkillGemLevelWeapon', 1], ['Wands/Intelligence', 2]]),
   },
   {
-    name: 'A caster Amulet',
+    name: t('A caster Amulet'),
     mods: '+Level of all Spell Skills, Mana, Intelligence, Strength',
     category: 'caster',
     build: 'Invoker',
@@ -61,7 +62,7 @@ export const EXAMPLE_CRAFTS: readonly ExampleCraft[] = [
     ]),
   },
   {
-    name: 'An Energy Shield caster Helmet',
+    name: t('An Energy Shield caster Helmet'),
     mods: 'Energy Shield, Mana, Critical Hit Chance, Lightning Resistance',
     category: 'caster',
     build: 'Invoker',
@@ -71,7 +72,7 @@ export const EXAMPLE_CRAFTS: readonly ExampleCraft[] = [
     ]),
   },
   {
-    name: 'A mana regeneration Ring',
+    name: t('A mana regeneration Ring'),
     mods: 'Mana Regeneration Rate, Cold and Lightning Resistance',
     category: 'caster',
     build: 'Invoker',
@@ -79,7 +80,7 @@ export const EXAMPLE_CRAFTS: readonly ExampleCraft[] = [
   },
   // ---- Attack ----
   {
-    name: 'A Quarterstaff',
+    name: t('A Quarterstaff'),
     mods: 'Attack Speed, Mana Leech, Lightning Damage, Physical Damage',
     category: 'attack',
     build: 'Martial Artist',
@@ -89,7 +90,7 @@ export const EXAMPLE_CRAFTS: readonly ExampleCraft[] = [
     ]),
   },
   {
-    name: 'A projectile Crossbow',
+    name: t('A projectile Crossbow'),
     mods: '+Level of all Projectile Skills, Attack Speed, Physical Damage and Accuracy, Cold Damage',
     category: 'attack',
     build: 'Gemling Legionnaire',
@@ -99,7 +100,7 @@ export const EXAMPLE_CRAFTS: readonly ExampleCraft[] = [
     ]),
   },
   {
-    name: 'Elemental attack Gloves',
+    name: t('Elemental attack Gloves'),
     mods: 'Fire and Lightning damage to Attacks, Dexterity, Fire Resistance',
     category: 'attack',
     build: 'Gemling Legionnaire',
@@ -108,7 +109,7 @@ export const EXAMPLE_CRAFTS: readonly ExampleCraft[] = [
     ]),
   },
   {
-    name: 'An attack Ring',
+    name: t('An attack Ring'),
     mods: 'Cold and Physical damage to Attacks, Fire Resistance',
     category: 'attack',
     build: 'Gemling Legionnaire',
@@ -116,21 +117,21 @@ export const EXAMPLE_CRAFTS: readonly ExampleCraft[] = [
   },
   // ---- Minion ----
   {
-    name: 'A minion Amulet',
+    name: t('A minion Amulet'),
     mods: '+Level of all Minion Skills, maximum Energy Shield',
     category: 'minion',
     build: 'Spirit Walker',
     goal: goal('Amulets', [['Amulets/GlobalIncreaseMinionSpellSkillGemLevel', 1], ['Amulets/GlobalEnergyShieldPercent', 1]]),
   },
   {
-    name: 'A minion Helmet',
+    name: t('A minion Helmet'),
     mods: '+Level of all Minion Skills, Intelligence, Life',
     category: 'minion',
     build: 'Spirit Walker',
     goal: goal('Helmets_int', [['Helmets_int/GlobalIncreaseMinionSpellSkillGemLevel', 1], ['Helmets_int/Intelligence', 3], ['Helmets_int/IncreasedLife', 2]]),
   },
   {
-    name: 'A Spirit Sceptre',
+    name: t('A Spirit Sceptre'),
     mods: 'Spirit, Spirit and Mana, Attack Speed for Allies in your Presence, Intelligence',
     category: 'minion',
     build: 'Invoker',
@@ -141,14 +142,14 @@ export const EXAMPLE_CRAFTS: readonly ExampleCraft[] = [
   },
   // ---- Defence ----
   {
-    name: 'A life and resistances Ring',
+    name: t('A life and resistances Ring'),
     mods: 'Life, all Elemental Resistances, Chaos Resistance',
     category: 'defence',
     build: 'Gemling Legionnaire',
     goal: goal('Rings', [['Rings/IncreasedLife', 3], ['Rings/AllResistances', 3], ['Rings/ChaosResistance', 3]]),
   },
   {
-    name: 'An armour Body Armour',
+    name: t('An armour Body Armour'),
     mods: 'Armour, Armour also applies to Elemental Damage, Cold and Lightning Resistance',
     category: 'defence',
     build: 'Gemling Legionnaire',
@@ -158,7 +159,7 @@ export const EXAMPLE_CRAFTS: readonly ExampleCraft[] = [
     ]),
   },
   {
-    name: 'Armour Boots',
+    name: t('Armour Boots'),
     mods: 'Movement Speed, increased Armour, +Armour',
     category: 'defence',
     build: 'Gemling Legionnaire',
@@ -168,7 +169,7 @@ export const EXAMPLE_CRAFTS: readonly ExampleCraft[] = [
     ]),
   },
   {
-    name: 'A life and mana Belt',
+    name: t('A life and mana Belt'),
     mods: 'Life, Mana, Lightning Resistance',
     category: 'defence',
     build: 'Invoker',

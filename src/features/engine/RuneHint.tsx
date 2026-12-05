@@ -3,6 +3,7 @@ import type { PatchData } from '../../../packages/engine/src/types.ts';
 import { runeHint } from '../../lib/engine';
 import { formatCost, type Rates } from '../../lib/currency';
 import type { TargetInput } from '../../lib/engineTypes';
+import { t } from '../../i18n/index.ts';
 
 /**
  * "These three become one modifier, three times over."
@@ -42,9 +43,8 @@ const RuneHint: React.FC<{
   return (
     <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 rounded-md border border-sky-500/50 bg-sky-500/10 px-2 py-1.5 text-[11px] text-sky-700 dark:text-sky-300">
       <span>
-        <strong>{o.count}× {o.element}</strong> is reachable: these {o.count} are
-        different families, so they can all sit on one item. Socket{' '}
-        <strong>{o.rune}</strong>{cost ? ` (${cost})` : ''} afterwards and every one of them becomes{' '}
+        <strong>{o.count}× {o.element}</strong> {t('is reachable: these')} {o.count} {t('are different families, so they can all sit on one item. Socket')}{' '}
+        <strong>{o.rune}</strong>{cost ? ` (${cost})` : ''} {t('afterwards and every one of them becomes')}{' '}
         {o.element}.
       </span>
       <span className="opacity-80">{o.caveat}</span>

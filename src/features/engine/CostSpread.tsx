@@ -4,6 +4,7 @@ import type { EngineMarkovResult } from '../../lib/engine';
 import { formatIn, pickUnit, type Rates } from '../../lib/currency';
 import { shareWithin } from '../../lib/profit';
 import { RiskChart } from '../profit/RiskChart';
+import { t } from '../../i18n/index.ts';
 
 /** "Play it out" — solve the craft on screen again and play its plan out on real items. */
 export interface PlayOut {
@@ -51,39 +52,32 @@ const CostSpread: React.FC<{
   const fmt = (ex: number): string => formatIn(unit, ex);
 
   return (
-    <section aria-label="What a craft can cost" className="space-y-2 rounded-md border border-border/60 bg-muted/30 p-3 text-sm">
-      <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">What a craft can cost</h4>
+    <section aria-label={t('What a craft can cost')} className="space-y-2 rounded-md border border-border/60 bg-muted/30 p-3 text-sm">
+      <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('What a craft can cost')}</h4>
       {replay && spread ? (
         <>
           <p>
-            Half the crafts cost less than <strong className="tabular-nums">{fmt(spread[50]!)}</strong>. The luckiest
-            1 in 10 costs under <span className="tabular-nums">{fmt(spread[10]!)}</span>; the unluckiest 1 in 10
-            more than <strong className="tabular-nums">{fmt(spread[90]!)}</strong>.
+            {t('Half the crafts cost less than')} <strong className="tabular-nums">{fmt(spread[50]!)}</strong>{t('. The luckiest 1 in 10 costs under ')}<span className="tabular-nums">{fmt(spread[10]!)}</span>{t('; the unluckiest 1 in 10 more than ')}<strong className="tabular-nums">{fmt(spread[90]!)}</strong>.
           </p>
           {budget !== undefined && budget > 0 && (
             <p>
-              Your budget of <span className="tabular-nums">{fmt(budget)}</span> covers{' '}
-              <strong className="tabular-nums">{Math.round(shareWithin(spread, budget) * 100)}%</strong> of crafts.
-            </p>
+              {t('Your budget of')} <span className="tabular-nums">{fmt(budget)}</span> {t('covers')}{' '}
+              <strong className="tabular-nums">{Math.round(shareWithin(spread, budget) * 100)}%</strong> {t('of crafts.')}</p>
           )}
           <RiskChart percentiles={spread} mean={mean} salePrice={sale} fmt={fmt} />
           <p className="text-[11px] text-muted-foreground">
-            {replay.runs.toLocaleString('en')} crafts played out, following the plan below
-            {replay.runs < 500 ? ' — a long craft, so a rough read' : ''}
-            {first > 0 ? `; each counts the ${fmt(first)} base it starts from` : ''}.
+            {replay.runs.toLocaleString('en')} {t('crafts played out, following the plan below')}{replay.runs < 500 ? t(' — a long craft, so a rough read') : ''}
+            {first > 0 ? t('; each counts the {v0} base it starts from', { v0: fmt(first) }) : ''}.
           </p>
         </>
       ) : markov.replayReason ? (
         <p className="text-xs text-muted-foreground">
-          Not played out: {markov.replayReason}. The average above stands on its own.
-        </p>
+          {t('Not played out:')} {markov.replayReason}{t('. The average above stands on its own.')}</p>
       ) : playOut && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Button size="sm" variant="outline" onClick={playOut.run} disabled={playOut.busy}>Play it out</Button>
+          <Button size="sm" variant="outline" onClick={playOut.run} disabled={playOut.busy}>{t('Play it out')}</Button>
           <span className="text-xs text-muted-foreground">
-            The average hides how far one craft can run past it. Play this plan out on real items — a few
-            seconds more — and see the spread.
-          </span>
+            {t('The average hides how far one craft can run past it. Play this plan out on real items — a few seconds more — and see the spread.')}</span>
         </div>
       )}
     </section>

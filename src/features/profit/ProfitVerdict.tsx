@@ -1,5 +1,6 @@
 import React from 'react';
 import { cn } from '../../lib/utils';
+import { t } from '../../i18n/index.ts';
 
 /**
  * Is it worth crafting — at a glance. Two bars on one scale, what you SPEND against what you
@@ -29,8 +30,8 @@ export const ProfitVerdict: React.FC<{
       className="space-y-2 rounded-lg border border-border/70 bg-background/40 p-3"
       role="img"
       aria-label={profit === undefined
-        ? `You spend about ${fmt(spend)} a craft. Type what it sells for to see if it pays.`
-        : `You spend about ${fmt(spend)} and get about ${fmt(get)}: a ${profit >= 0 ? 'profit' : 'loss'} of ${fmt(Math.abs(profit))} per ${noun}.`}
+        ? t('You spend about {v0} a craft. Type what it sells for to see if it pays.', { v0: fmt(spend) })
+        : t('You spend about {v0} and get about {v1}: a {v2} of {v3} per {noun}.', { v0: fmt(spend), v1: fmt(get), v2: profit >= 0 ? 'profit' : 'loss', v3: fmt(Math.abs(profit)), noun: noun })}
     >
       <p
         key={`verdict-${key}`}
@@ -40,12 +41,12 @@ export const ProfitVerdict: React.FC<{
         )}
       >
         {profit === undefined
-          ? 'Type what it sells for below to see if it pays'
+          ? t('Type what it sells for below to see if it pays')
           : profit >= 0
-            ? `▲ Profit per ${noun}: about ${fmt(profit)} on average`
-            : `▼ Loss per ${noun}: about ${fmt(-profit)} on average — buying one is cheaper`}
+            ? t('▲ Profit per {noun}: about {v1} on average', { noun: noun, v1: fmt(profit) })
+            : t('▼ Loss per {noun}: about {v1} on average — buying one is cheaper', { noun: noun, v1: fmt(-profit) })}
         {profit !== undefined && salesOnWay > 0 && (
-          <span className="text-sm font-normal text-muted-foreground"> — counting what you sell on the way</span>
+          <span className="text-sm font-normal text-muted-foreground"> {t('— counting what you sell on the way')}</span>
         )}
       </p>
 
@@ -61,15 +62,13 @@ export const ProfitVerdict: React.FC<{
             key={`w-${key}`}
             width={pct(salesOnWay)}
             className="bg-emerald-300/60 [background-image:repeating-linear-gradient(45deg,transparent_0_4px,rgb(255_255_255/0.18)_4px_8px)]"
-            title="What you sell on the way"
+            title={t('What you sell on the way')}
           />
         )}
       </Bar>
       {salesOnWay > 0 && (
         <p className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="inline-block h-2 w-4 rounded-sm bg-emerald-500" /> the {noun} you asked for
-          <span className="inline-block h-2 w-4 rounded-sm bg-emerald-300/60" /> what you sell on the way
-        </p>
+          <span className="inline-block h-2 w-4 rounded-sm bg-emerald-500" /> {t('the')} {noun} {t('you asked for')}<span className="inline-block h-2 w-4 rounded-sm bg-emerald-300/60" /> {t('what you sell on the way')}</p>
       )}
     </div>
   );

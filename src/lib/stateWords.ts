@@ -5,9 +5,30 @@
 
 import type { EnginePolicyEdge, EnginePolicyNode } from './engineTypes';
 import { changesBetween } from './policyPath';
+import { t } from '../i18n/index.ts';
 
 const WORDS = ['no', 'one', 'two', 'three'];
-const count = (n: number, one: string): string => `${WORDS[n] ?? n} ${one}${n > 1 ? 'es' : ''}`;
+/** "one prefix", "two suffixes". `prefix`/`suffix` + "es" is the English plural both words take. */
+function countPhrase(n: number, side: 'prefix' | 'suffix'): string {
+  const word = WORDS[n] ?? String(n);
+  if (side === 'prefix') return n > 1 ? t('{n} prefixes', { n: word }) : t('{n} prefix', { n: word });
+  return n > 1 ? t('{n} suffixes', { n: word }) : t('{n} suffix', { n: word });
+}
+/** "a prefix" for one, otherwise the counted form. */
+function somePhrase(n: number, side: 'prefix' | 'suffix'): string {
+  if (n === 1) return side === 'prefix' ? t('a prefix') : t('a suffix');
+  return countPhrase(n, side);
+}
+function joinWith(parts: readonly string[], glue: 'and' | 'plus' | 'dot' | 'semi'): string {
+  const head = parts[0];
+  if (head === undefined) return '';
+  return parts.slice(1).reduce((list, next) => {
+    if (glue === 'and') return t('{list} and {next}', { list, next });
+    if (glue === 'plus') return t('{list} + {next}', { list, next });
+    if (glue === 'dot') return t('{list} · {next}', { list, next });
+    return t('{list}; {more}', { list, more: next });
+  }, head);
+}
 
 /** The label of the move that bins the item for a fresh base (engineMap's `actionLabel`). */
 export const START_OVER = 'Start over with a new base';
@@ -21,25 +42,24 @@ export const START_OVER = 'Start over with a new base';
  */
 export function describeItem(n: EnginePolicyNode, plain: string, blockers = true): string {
   if (n.isStart && n.rarity === 'normal') return plain;
-  const kind = n.rarity === 'magic' ? 'Magic' : n.rarity === 'rare' ? 'Rare' : 'Normal';
+  const kind = n.rarity === 'magic' ? t('Magic') : n.rarity === 'rare' ? t('Rare') : t('Normal');
   const junk = n.junkPrefixes + n.junkSuffixes === 0 ? ''
-    : [n.junkPrefixes ? count(n.junkPrefixes, 'prefix') : '', n.junkSuffixes ? count(n.junkSuffixes, 'suffix') : ''].filter(Boolean).join(' + ');
-  const held = n.present.map((m) => m.text).join(' + ');
-  const parts = [held, junk && (held ? `${junk} you did not ask for` : `${junk}, none of them wanted`)].filter(Boolean);
-  const item = `${kind} · ${parts.join(', and ') || 'nothing on it'}`;
+    : joinWith([n.junkPrefixes ? countPhrase(n.junkPrefixes, 'prefix') : '', n.junkSuffixes ? countPhrase(n.junkSuffixes, 'suffix') : ''].filter(Boolean), 'plus');
+  const held = joinWith(n.present.map((m) => m.text), 'plus');
+  const item = !held && !junk ? t('{kind} · nothing on it', { kind })
+    : held && junk ? t('{kind} · {mods}, and {junk} you did not ask for', { kind, mods: held, junk })
+    : junk ? t('{kind} · {junk}, none of them wanted', { kind, junk })
+    : t('{kind} · {mods}', { kind, mods: held });
   if (!blockers) return item;
   const stuck = [
-    ...n.blocked.map((m) => `${m.text} is below the tier you asked`),
-    ...(n.obstacles ?? []).map((m) => `${m.text} blocks a mod you want`),
+    ...n.blocked.map((m) => t('{mod} is below the tier you asked', { mod: m.text })),
+    ...(n.obstacles ?? []).map((m) => t('{mod} blocks a mod you want', { mod: m.text })),
   ];
-  const carved = n.desecratedTarget ? `${n.desecratedTarget} came from a Desecration`
-    : n.desecratedJunk ? `the unwanted ${n.desecratedJunk} came from a Desecration` : '';
-  return [item, ...stuck, carved].filter(Boolean).join('; ');
+  const carved = n.desecratedTarget ? t('{mod} came from a Desecration', { mod: n.desecratedTarget })
+    : n.desecratedJunk ? t('the unwanted {mod} came from a Desecration', { mod: n.desecratedJunk }) : '';
+  return joinWith([item, ...stuck, carved].filter(Boolean), 'semi');
 }
 
-/** "a prefix", "two suffixes". */
-const some = (n: number, side: 'prefix' | 'suffix'): string => (n === 1 ? `a ${side}` : count(n, side));
-const verb = (n: number, one: string, many: string): string => (n === 1 ? one : many);
 /** A button reads as a sentence, and "a prefix you did not ask for lands" starts one. */
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -50,21 +70,39 @@ const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
  * mod for another on the same side.
  */
 export function outcomeWords(node: EnginePolicyNode, next: EnginePolicyNode | undefined, edge: EnginePolicyEdge): string {
-  if (!next || next.key === node.key) return 'Nothing that helps — the item counts the same as before';
+  if (!next || next.key === node.key) return t('Nothing that helps — the item counts the same as before');
   const c = changesBetween(node, next, edge);
   const parts: string[] = [];
-  if (c.gained.length > 0) parts.push(`${c.gained.join(' and ')} ${verb(c.gained.length, 'lands', 'land')}`);
-  if (c.blocked.length > 0) parts.push(`${c.blocked.join(' and ')} ${verb(c.blocked.length, 'lands', 'land')} below the tier you asked`);
-  if (c.lost.length > 0) parts.push(`${c.lost.join(' and ')} ${verb(c.lost.length, 'is', 'are')} removed`);
+  if (c.gained.length > 0) {
+    const mods = joinWith(c.gained, 'and');
+    parts.push(c.gained.length === 1 ? t('{mods} lands', { mods }) : t('{mods} land', { mods }));
+  }
+  if (c.blocked.length > 0) {
+    const mods = joinWith(c.blocked, 'and');
+    parts.push(c.blocked.length === 1
+      ? t('{mods} lands below the tier you asked', { mods })
+      : t('{mods} land below the tier you asked', { mods }));
+  }
+  if (c.lost.length > 0) {
+    const mods = joinWith(c.lost, 'and');
+    parts.push(c.lost.length === 1 ? t('{mods} is removed', { mods }) : t('{mods} are removed', { mods }));
+  }
   // Into the goal the junk counts say nothing (the goal is drawn clean), and a finished item is finished
   // whatever else sits on it, so only the way there is worth a word.
   if (!next.isGoal) {
     for (const side of ['prefix', 'suffix'] as const) {
       const d = side === 'prefix' ? c.junk.prefixes : c.junk.suffixes;
-      if (d > 0) parts.push(`${some(d, side)} you did not ask for ${verb(d, 'lands', 'land')}`);
-      if (d < 0) parts.push(`${some(-d, side)} you did not want ${verb(-d, 'is', 'are')} removed`);
+      if (d > 0) {
+        const thing = somePhrase(d, side);
+        parts.push(d === 1 ? t('{thing} you did not ask for lands', { thing }) : t('{thing} you did not ask for land', { thing }));
+      }
+      if (d < 0) {
+        const thing = somePhrase(-d, side);
+        parts.push(-d === 1 ? t('{thing} you did not want is removed', { thing }) : t('{thing} you did not want are removed', { thing }));
+      }
     }
   }
-  if (next.isGoal) return parts.length > 0 ? cap(`${parts.join(' · ')} — finished`) : 'Finished';
-  return parts.length > 0 ? cap(parts.join(' · ')) : 'Nothing that helps — the item counts the same as before';
+  if (parts.length === 0) return next.isGoal ? t('Finished') : t('Nothing that helps — the item counts the same as before');
+  const body = cap(joinWith(parts, 'dot'));
+  return next.isGoal ? t('{what} — finished', { what: body }) : body;
 }

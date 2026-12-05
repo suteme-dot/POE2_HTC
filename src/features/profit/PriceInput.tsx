@@ -1,6 +1,7 @@
 import React from 'react';
 import { cn } from '../../lib/utils';
 import type { CostUnit } from '../../lib/currency';
+import { t } from '../../i18n/index.ts';
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
@@ -41,7 +42,7 @@ export const PriceInput: React.FC<{
         )}
       />
       <select
-        aria-label={`${label}: unit`}
+        aria-label={t('{label}: unit', { label: label })}
         value={unit.key}
         onChange={(e) => onUnit(units.find((u) => u.key === e.target.value) ?? unit)}
         className={cn('rounded-r border border-l-0 border-border bg-muted text-muted-foreground', box, FOCUS)}

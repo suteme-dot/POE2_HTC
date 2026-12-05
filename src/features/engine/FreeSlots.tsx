@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Spare } from '../../../packages/optimizer/src/slots.ts';
+import { t } from '../../i18n/index.ts';
 
 /**
  * "Any prefix / any suffix" — a position on the finished item whose contents the player doesn't care
@@ -45,18 +46,18 @@ export const AnyModRow: React.FC<{
   return (
     <div
       className={`flex items-center gap-1.5 border-b border-border/50 bg-sky-500/5 px-2 py-1 ${block ? 'opacity-40' : ''}`}
-      title={block ?? `Finish the craft whatever lands in one ${SIDE_WORD[side]}, or leave it empty.`}
+      title={block ?? t('Finish the craft whatever lands in one {v0}, or leave it empty.', { v0: SIDE_WORD[side] })}
     >
       <span className="flex-1 min-w-0 truncate text-sm">
-        <span className="font-medium">Any {SIDE_WORD[side]}</span>
-        <span className="text-muted-foreground"> — I don’t care what lands here</span>
+        <span className="font-medium">{t('Any')} {SIDE_WORD[side]}</span>
+        <span className="text-muted-foreground"> {t('— I don’t care what lands here')}</span>
       </span>
       {reasonId && <span id={reasonId} className="sr-only">{block}</span>}
       <button
         onClick={onAdd}
         disabled={block !== null}
         className="shrink-0 grid h-7 w-7 place-items-center rounded-md border border-border text-lg leading-none hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed"
-        aria-label={`Leave one ${SIDE_WORD[side]} free — anything can land in it`}
+        aria-label={t('Leave one {v0} free — anything can land in it', { v0: SIDE_WORD[side] })}
         {...(reasonId ? { 'aria-describedby': reasonId } : {})}
       >
         <span aria-hidden="true">+</span>
@@ -84,17 +85,15 @@ export const FreeSlotRows: React.FC<{
           className="flex flex-wrap items-center gap-2 rounded-md border border-dashed border-sky-500/50 bg-sky-500/5 px-2 py-1.5"
         >
           <span className="rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-sky-700 dark:text-sky-300">
-            {side === 'prefix' ? 'P' : 'S'}
+            {side === 'prefix' ? t('P') : t('S')}
           </span>
           <span className="flex-1 min-w-40 text-sm text-muted-foreground">
-            <strong className="text-foreground">Any {SIDE_WORD[side]}</strong> — whatever lands here is
-            fine, and so is leaving it empty
-          </span>
+            <strong className="text-foreground">{t('Any')} {SIDE_WORD[side]}</strong> {t('— whatever lands here is fine, and so is leaving it empty')}</span>
           <button
             onClick={() => onRemove(side)}
             className="grid h-7 w-7 place-items-center rounded-md border border-border text-sm leading-none hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label={`Stop leaving a ${SIDE_WORD[side]} free`}
-            title="Remove this free slot"
+            aria-label={t('Stop leaving a {v0} free', { v0: SIDE_WORD[side] })}
+            title={t('Remove this free slot')}
           >
             <span aria-hidden="true">✕</span>
           </button>
@@ -117,15 +116,9 @@ export const FreeSlotNote: React.FC<{ readonly spare: Spare; readonly fromWhite:
   if (n === 0) return null;
   return (
     <p className="text-[11px] text-muted-foreground">
-      ✦ A <strong>free slot</strong> is one the craft may finish with anything in — or with nothing:
-      you can always <strong>Exalt</strong> (or <strong>Desecrate</strong>) afterwards to fill it, and
-      whatever lands counts.
-      {fromWhite && (
+      {t('✦ A')} <strong>{t('free slot')}</strong> {t('is one the craft may finish with anything in — or with nothing: you can always')}<strong>{t('Exalt')}</strong> {t('(or')} <strong>{t('Desecrate')}</strong>{t(') afterwards to fill it, and whatever lands counts.')}{fromWhite && (
         <>
-          {' '}The <strong>step-by-step plans</strong> below don’t use it — every step in a route has to
-          name the mod it’s aiming at, so a route can’t decide after the fact which roll was the spare.
-          The <strong>true expected cost</strong> can, and does.
-        </>
+          {' '}{t('The')} <strong>{t('step-by-step plans')}</strong> {t('below don’t use it — every step in a route has to name the mod it’s aiming at, so a route can’t decide after the fact which roll was the spare. The')}<strong>{t('true expected cost')}</strong> {t('can, and does.')}</>
       )}
     </p>
   );

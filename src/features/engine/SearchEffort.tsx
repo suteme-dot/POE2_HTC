@@ -1,5 +1,6 @@
 import React from 'react';
 import { EFFORT_PRESETS, isTopEffort, setEffort, useEffort } from '../../lib/searchEffort';
+import { t } from '../../i18n/index.ts';
 
 // "How hard should I look?" — the one control for the solver's three caps.
 //
@@ -24,8 +25,7 @@ export const SearchEffort: React.FC = () => {
   return (
     <label className="flex flex-col gap-1">
       <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        Search effort
-      </span>
+        {t('Search effort')}</span>
       {/* The three solver caps were hard-coded guesses about someone else's patience. They stay
           honest either way — the badges say when a cap bit — but now the user can pay for more.
 
@@ -38,7 +38,7 @@ export const SearchEffort: React.FC = () => {
         value={effort}
         onChange={(e) => setEffort(e.target.value)}
         title={EFFORT_PRESETS.find((p) => p.id === effort)?.hint}
-        aria-label="Search effort — how hard the solver should look before giving up"
+        aria-label={t('Search effort — how hard the solver should look before giving up')}
       >
         {EFFORT_PRESETS.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
       </select>
@@ -51,10 +51,10 @@ export const SearchEffortHint: React.FC = () => {
   const effort = useEffort();
   return (
     <p className="text-[11px] text-muted-foreground">
-      <strong>Search effort:</strong> {EFFORT_PRESETS.find((p) => p.id === effort)?.hint}{' '}
+      <strong>{t('Search effort:')}</strong> {EFFORT_PRESETS.find((p) => p.id === effort)?.hint}{' '}
       {isTopEffort(effort)
-        ? 'This is the highest setting — a result that still stops early has nothing left to raise.'
-        : 'Raise it if a result says the search stopped early.'}
+        ? t('This is the highest setting — a result that still stops early has nothing left to raise.')
+        : t('Raise it if a result says the search stopped early.')}
     </p>
   );
 };

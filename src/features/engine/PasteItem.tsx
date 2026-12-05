@@ -6,6 +6,7 @@ import {
   type PasteChoices, type PasteReading, type PasteRow,
 } from '../../lib/pasteItem';
 import type { ImportedItem } from '../../lib/engineTypes';
+import { t as i18nT } from '../../i18n/index.ts';
 
 /**
  * "Paste your item" — read a Ctrl+C block instead of rebuilding the item by hand.
@@ -45,59 +46,58 @@ const Row: React.FC<{
     <li className={`rounded border px-2 py-1.5 ${settled ? 'border-border/60' : 'border-amber-500/60 bg-amber-500/5'}`}>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <span className="font-mono text-[11px]">{row.lines.join(' / ')}</span>
-        {row.fractured && <span className="text-[10px] text-amber-300">🔒 fractured</span>}
-        {row.desecrated && <span className="text-[10px] text-purple-300">💀 desecrated</span>}
+        {row.fractured && <span className="text-[10px] text-amber-300">{i18nT('🔒 fractured')}</span>}
+        {row.desecrated && <span className="text-[10px] text-purple-300">{i18nT('💀 desecrated')}</span>}
         {/* Above anything the mod can roll. Saying so is the difference between "your best mod" and
             a line the app appears not to understand. */}
         {row.sanctified && (
           <span
             className="text-[10px] text-sky-300"
-            title="Sanctified — this rolled higher than the modifier can normally reach, so it is read as the best tier."
+            title={i18nT('Sanctified — this rolled higher than the modifier can normally reach, so it is read as the best tier.')}
           >
-            ✨ sanctified · reads as best tier
-          </span>
+            {i18nT('✨ sanctified · reads as best tier')}</span>
         )}
       </div>
 
       <div className="mt-1 flex flex-wrap items-center gap-2">
         {row.modIds.length > 1 ? (
           <label className="flex items-center gap-1 text-[11px] text-amber-200">
-            <span>Which mod?</span>
+            <span>{i18nT('Which mod?')}</span>
             <select
               className={selectCls}
               value={row.modId ?? ''}
               onChange={(e) => onChoose((p) => ({ ...p, modId: withEntry(p.modId, row.key, e.target.value) }))}
             >
-              <option value="">— pick one —</option>
+              <option value="">{i18nT('— pick one —')}</option>
               {row.modIds.map((id) => (
                 <option key={id} value={id}>
-                  {data.mods.get(id)?.type === 'prefix' ? 'prefix' : 'suffix'} · {id.split('/').at(-1)}
+                  {data.mods.get(id)?.type === 'prefix' ? i18nT('prefix') : i18nT('suffix')} · {id.split('/').at(-1)}
                 </option>
               ))}
             </select>
           </label>
         ) : (
           <span className="text-[11px] text-muted-foreground">
-            {row.side ?? '—'} · {row.modId?.split('/').at(-1) ?? 'not in this base’s pools'}
+            {row.side ?? '—'} · {row.modId?.split('/').at(-1) ?? i18nT('not in this base’s pools')}
           </span>
         )}
 
         {row.tiers.length > 1 ? (
           <label className="flex items-center gap-1 text-[11px] text-amber-200">
-            <span>Which tier?</span>
+            <span>{i18nT('Which tier?')}</span>
             <select
               className={selectCls}
               value={row.tierDisplay ?? ''}
               onChange={(e) => onChoose((p) => ({ ...p, tier: withEntry(p.tier, row.key, Number(e.target.value)) }))}
             >
-              <option value="">— pick one —</option>
+              <option value="">{i18nT('— pick one —')}</option>
               {row.tiers.map((t) => (
-                <option key={t.display} value={t.display}>T{t.display} · {t.name}</option>
+                <option key={t.display} value={t.display}>{i18nT('T')}{t.display} · {t.name}</option>
               ))}
             </select>
           </label>
         ) : row.tierDisplay !== undefined && (
-          <span className="text-[11px] text-muted-foreground">T{row.tierDisplay}</span>
+          <span className="text-[11px] text-muted-foreground">{i18nT('T')}{row.tierDisplay}</span>
         )}
 
         {row.canSplit && (
@@ -106,8 +106,7 @@ const Row: React.FC<{
             onClick={() => onChoose((p) => withSplit(p, row.key))}
             className="text-[11px] underline text-amber-200 hover:text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
           >
-            these are two separate mods
-          </button>
+            {i18nT('these are two separate mods')}</button>
         )}
       </div>
     </li>
@@ -168,45 +167,40 @@ const PasteItem: React.FC<{
         aria-expanded={open}
       >
         <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          📋 Paste your item
-        </span>
+          {i18nT('📋 Paste your item')}</span>
         <span className="text-xs text-muted-foreground">
-          copy it in game <span aria-hidden="true">{open ? '▾' : '▸'}</span>
+          {i18nT('copy it in game')} <span aria-hidden="true">{open ? '▾' : '▸'}</span>
         </span>
       </button>
 
       {open && (
         <div className="px-3 pb-3 space-y-2 border-t border-border pt-2">
           <p className="text-[11px] text-muted-foreground">
-            Hover the item in game and press <strong>Ctrl+C</strong>, then paste it below.{' '}
-            <strong>Ctrl+Alt+C</strong> is better if you can: it includes each modifier’s tier and
-            whether it’s a prefix or a suffix, which saves you answering that here.
-          </p>
-          <label htmlFor={inputId} className="sr-only">Paste your item’s text from the game</label>
+            {i18nT('Hover the item in game and press')} <strong>{i18nT('Ctrl+C')}</strong>{i18nT(', then paste it below.')}{' '}
+            <strong>{i18nT('Ctrl+Alt+C')}</strong> {i18nT('is better if you can: it includes each modifier’s tier and whether it’s a prefix or a suffix, which saves you answering that here.')}</p>
+          <label htmlFor={inputId} className="sr-only">{i18nT('Paste your item’s text from the game')}</label>
           <textarea
             id={inputId}
             value={text}
             onChange={(e) => { setText(e.target.value); setChoices(NO_CHOICES); }}
             rows={5}
-            placeholder={'Item Class: Helmets\nRarity: Rare\n…'}
+            placeholder={i18nT('Item Class: Helmets\nRarity: Rare\n…')}
             className="w-full rounded-md border border-input bg-background p-2 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-ring"
           />
 
           {text.trim() !== '' && reading === null && (
             <p className="text-[11px] text-amber-300">
-              That doesn’t look like an item. Copy it from the game with Ctrl+C — the block starts with
-              “Item Class:”.
-            </p>
+              {i18nT('That doesn’t look like an item. Copy it from the game with Ctrl+C — the block starts with “Item Class:”.')}</p>
           )}
 
           {reading && (
             <>
               <p className="text-xs">
-                <strong>{reading.baseName || '(no name)'}</strong>
+                <strong>{reading.baseName || i18nT('(no name)')}</strong>
                 {reading.baseId && <span className="text-muted-foreground"> · {reading.baseId}</span>}
-                {reading.level !== undefined && <span className="text-muted-foreground"> · ilvl {reading.level}</span>}
+                {reading.level !== undefined && <span className="text-muted-foreground"> {i18nT('· ilvl')} {reading.level}</span>}
                 {reading.rarity && <span className="text-muted-foreground"> · {reading.rarity}</span>}
-                {reading.advanced && <span className="text-emerald-300"> · tiers included</span>}
+                {reading.advanced && <span className="text-emerald-300"> {i18nT('· tiers included')}</span>}
               </p>
 
               {reading.problems.map((p) => (
@@ -223,20 +217,19 @@ const PasteItem: React.FC<{
 
               {reading.unresolved.length > 0 && (
                 <p className="text-[11px] text-muted-foreground">
-                  Not a craftable modifier on this base, so left off:{' '}
+                  {i18nT('Not a craftable modifier on this base, so left off:')}{' '}
                   {reading.unresolved.map((u) => `“${u}”`).join(', ')}
                 </p>
               )}
               {reading.skipped.length > 0 && (
                 <p className="text-[11px] text-muted-foreground">
-                  Ignored, because no currency can produce them:{' '}
+                  {i18nT('Ignored, because no currency can produce them:')}{' '}
                   {reading.skipped.map((s) => `${s.lines.length} ${s.kind}`).join(', ')}.
                 </p>
               )}
               {mods && mods.dropped > 0 && (
                 <p className="text-[11px] text-amber-300">
-                  {mods.dropped} more than an item can hold were left off — check the grouping above.
-                </p>
+                  {mods.dropped} {i18nT('more than an item can hold were left off — check the grouping above.')}</p>
               )}
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -245,12 +238,12 @@ const PasteItem: React.FC<{
                 </Button>
                 <span className="text-[11px] text-muted-foreground">
                   {!canApply ? (requireSettled && reading.problems.length === 0 && unsettled > 0
-                    ? 'Answer the questions above first — a line left off would put the item in the wrong place.'
-                    : 'Can’t use this one — see above.')
+                    ? i18nT('Answer the questions above first — a line left off would put the item in the wrong place.')
+                    : i18nT('Can’t use this one — see above.'))
                     : applyNote !== undefined ? applyNote
                     : unsettled > 0
-                      ? `${mods!.prefixes.length + mods!.suffixes.length} mods ready · ${unsettled} still need an answer and will be left off`
-                      : `${mods!.prefixes.length} prefixes, ${mods!.suffixes.length} suffixes — this replaces what’s on the tab.`}
+                      ? i18nT('{v0} mods ready · {unsettled} still need an answer and will be left off', { v0: mods!.prefixes.length + mods!.suffixes.length, unsettled: unsettled })
+                      : i18nT('{v0} prefixes, {v1} suffixes — this replaces what’s on the tab.', { v0: mods!.prefixes.length, v1: mods!.suffixes.length })}
                 </span>
               </div>
             </>

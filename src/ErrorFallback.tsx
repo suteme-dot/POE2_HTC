@@ -1,5 +1,6 @@
 import React from 'react';
 import { DISCORD_URL } from './features/engine/ReportProblem';
+import { t } from './i18n/index.ts';
 
 /**
  * The last line of defence, so it depends on nothing: no Tailwind classes, no app modules, no
@@ -34,22 +35,20 @@ export function ErrorFallback() {
         borderRadius: '0.75rem', padding: '2rem', textAlign: 'center',
       }}>
         <h1 style={{ fontSize: '1.35rem', fontWeight: 600, margin: '0 0 0.75rem' }}>
-          Something went wrong
-        </h1>
+          {t('Something went wrong')}</h1>
         <p style={{ margin: '0 0 1.5rem', lineHeight: 1.6, color: '#b9bcc4' }}>
           {fromLink
-            ? 'This can happen with a shared link that has been altered or truncated. Reloading would just try the same link again — start fresh instead.'
-            : 'The app hit an error it could not recover from. Reloading usually clears it.'}
+            ? t('This can happen with a shared link that has been altered or truncated. Reloading would just try the same link again — start fresh instead.')
+            : t('The app hit an error it could not recover from. Reloading usually clears it.')}
         </p>
         <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-          {fromLink && <button onClick={clean} style={button(true)}>Start fresh</button>}
-          <button onClick={() => window.location.reload()} style={button(!fromLink)}>Reload</button>
+          {fromLink && <button onClick={clean} style={button(true)}>{t('Start fresh')}</button>}
+          <button onClick={() => window.location.reload()} style={button(!fromLink)}>{t('Reload')}</button>
         </div>
         <p style={{ margin: '1.5rem 0 0', fontSize: '0.85rem', color: '#8f939c' }}>
-          Keeps happening?{' '}
+          {t('Keeps happening?')}{' '}
           <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" style={{ color: '#98849a' }}>
-            Tell us on Discord
-          </a>
+            {t('Tell us on Discord')}</a>
         </p>
       </div>
     </div>

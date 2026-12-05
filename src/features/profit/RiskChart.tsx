@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { shareWithin } from '../../lib/profit';
+import { t } from '../../i18n/index.ts';
 
 const H = 200;
 const PAD = { l: 40, r: 14, t: 16, b: 30 };
@@ -53,8 +54,7 @@ export const RiskChart: React.FC<{
   return (
     <figure className="space-y-1">
       <figcaption className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        How often a craft finishes within a budget
-      </figcaption>
+        {t('How often a craft finishes within a budget')}</figcaption>
       <div ref={box} className="w-full">
       <svg
         viewBox={`0 0 ${W} ${H}`}
@@ -63,8 +63,8 @@ export const RiskChart: React.FC<{
         className="block max-w-full"
         role="img"
         aria-label={share === undefined
-          ? `Half the crafts finish within ${fmt(pct[50]!)}, nine in ten within ${fmt(pct[90]!)}.`
-          : `${Math.round(share * 100)}% of crafts finish within the ${fmt(salePrice!)} it sells for.`}
+          ? t('Half the crafts finish within {v0}, nine in ten within {v1}.', { v0: fmt(pct[50]!), v1: fmt(pct[90]!) })
+          : t('{v0}% of crafts finish within the {v1} it sells for.', { v0: Math.round(share * 100), v1: fmt(salePrice!) })}
       >
         <defs>
           <linearGradient id="risk-fill" x1="0" y1="0" x2="0" y2="1">
@@ -95,7 +95,7 @@ export const RiskChart: React.FC<{
 
         {/* the average */}
         <line x1={x(mean)} x2={x(mean)} y1={PAD.t} y2={y(0)} strokeDasharray="4 4" className="stroke-amber-400/80" strokeWidth={1.5} />
-        <text x={x(mean) + 4} y={PAD.t + 10} className="fill-amber-300 text-[11px]">average {fmt(mean)}</text>
+        <text x={x(mean) + 4} y={PAD.t + 10} className="fill-amber-300 text-[11px]">{t('average')} {fmt(mean)}</text>
 
         {/* what it sells for, and how often a craft comes in under it */}
         {salePrice !== undefined && share !== undefined && (
@@ -105,7 +105,7 @@ export const RiskChart: React.FC<{
             {/* Below the dot when it sits high, above it otherwise — never on the line itself. */}
             <text x={x(salePrice) > W * 0.5 ? x(salePrice) - 10 : x(salePrice) + 10} y={share > 0.6 ? y(share) + 20 : y(share) - 10}
               textAnchor={x(salePrice) > W * 0.5 ? 'end' : 'start'} className="fill-emerald-300 text-[12px] font-semibold">
-              {Math.round(share * 100)}% finish within {fmt(salePrice)}
+              {Math.round(share * 100)}{t('% finish within')} {fmt(salePrice)}
             </text>
           </g>
         )}

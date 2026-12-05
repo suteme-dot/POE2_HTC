@@ -12,6 +12,7 @@
 // needs to remember *which* narrowing you chose even while the group is toggled off.
 
 import { useSyncExternalStore } from 'react';
+import { t } from '../i18n/index.ts';
 
 /** One thing inside a group. `keys` are price-sheet keys — the vocabulary the planners exclude by. */
 export interface GroupMember {
@@ -33,9 +34,9 @@ export interface CurrencyGroup {
 }
 
 const strengths = (base: string): GroupMember[] => [
-  { id: 'base', label: 'Basic', keys: [base] },
-  { id: 'greater', label: 'Greater', keys: [`${base}_greater`] },
-  { id: 'perfect', label: 'Perfect', keys: [`${base}_perfect`] },
+  { id: 'base', label: t('Basic'), keys: [base] },
+  { id: 'greater', label: t('Greater'), keys: [`${base}_greater`] },
+  { id: 'perfect', label: t('Perfect'), keys: [`${base}_perfect`] },
 ];
 
 /**
@@ -48,31 +49,31 @@ const strengths = (base: string): GroupMember[] => [
  * STRENGTH_GROUP below, so name them to match when adding a family.
  */
 export const CURRENCY_GROUPS: readonly CurrencyGroup[] = [
-  { id: 'chaos', label: 'Chaos Orbs', members: strengths('chaos') },
-  { id: 'exalt', label: 'Exalted Orbs', members: strengths('exalt') },
-  { id: 'annul', label: 'Orbs of Annulment', members: [], keys: ['annul'] },
-  { id: 'alchemy', label: 'Orbs of Alchemy', members: [], keys: ['alchemy'] },
-  { id: 'regal', label: 'Regal Orbs', members: strengths('regal') },
-  { id: 'transmute', label: 'Orbs of Transmutation', members: strengths('transmute') },
-  { id: 'augment', label: 'Orbs of Augmentation', members: strengths('augment') },
+  { id: 'chaos', label: t('Chaos Orbs'), members: strengths('chaos') },
+  { id: 'exalt', label: t('Exalted Orbs'), members: strengths('exalt') },
+  { id: 'annul', label: t('Orbs of Annulment'), members: [], keys: ['annul'] },
+  { id: 'alchemy', label: t('Orbs of Alchemy'), members: [], keys: ['alchemy'] },
+  { id: 'regal', label: t('Regal Orbs'), members: strengths('regal') },
+  { id: 'transmute', label: t('Orbs of Transmutation'), members: strengths('transmute') },
+  { id: 'augment', label: t('Orbs of Augmentation'), members: strengths('augment') },
   {
     id: 'essence',
-    label: 'Essences',
+    label: t('Essences'),
     members: [
-      { id: 'lesser', label: 'Lesser', keys: ['essence_lesser'] },
-      { id: 'normal', label: 'Normal', keys: ['essence'] },
-      { id: 'greater', label: 'Greater', keys: ['essence_greater'] },
-      { id: 'perfect', label: 'Perfect', keys: ['perfect_essence'] },
+      { id: 'lesser', label: t('Lesser'), keys: ['essence_lesser'] },
+      { id: 'normal', label: t('Normal'), keys: ['essence'] },
+      { id: 'greater', label: t('Greater'), keys: ['essence_greater'] },
+      { id: 'perfect', label: t('Perfect'), keys: ['perfect_essence'] },
     ],
   },
   {
     id: 'desecrate',
-    label: 'Desecration (bones)',
+    label: t('Desecration (bones)'),
     // Two grades priced apart: Preserved, and Ancient ("Minimum Modifier Level: 40"). Neither id is
     // `greater`/`perfect`, so the strength shortcut rightly leaves bones alone.
     members: [
-      { id: 'preserved', label: 'Preserved', keys: ['desecrate'] },
-      { id: 'ancient', label: 'Ancient', keys: ['desecrate_ancient'] },
+      { id: 'preserved', label: t('Preserved'), keys: ['desecrate'] },
+      { id: 'ancient', label: t('Ancient'), keys: ['desecrate_ancient'] },
     ],
   },
 ];
@@ -94,11 +95,11 @@ const everyKeyFor = (memberId: string): string[] =>
 
 export const STRENGTH_GROUP: CurrencyGroup = {
   id: 'strengths',
-  label: 'Greater and Perfect orbs and essences',
-  hint: 'Shortcut: ticking Greater here is the same as ticking Greater under every orb and essence below. Omens are separate.',
+  label: t('Greater and Perfect orbs and essences'),
+  hint: t('Shortcut: ticking Greater here is the same as ticking Greater under every orb and essence below. Omens are separate.'),
   members: [
-    { id: 'greater', label: 'Greater', keys: everyKeyFor('greater') },
-    { id: 'perfect', label: 'Perfect', keys: everyKeyFor('perfect') },
+    { id: 'greater', label: t('Greater'), keys: everyKeyFor('greater') },
+    { id: 'perfect', label: t('Perfect'), keys: everyKeyFor('perfect') },
   ],
 };
 
@@ -107,23 +108,23 @@ export const WHITTLING_MEMBER = 'whittling';
 
 export const OMEN_GROUP: CurrencyGroup = {
   id: 'omens',
-  label: 'Omens',
+  label: t('Omens'),
   members: [
-    { id: 'sinAnnul', label: 'Sinistral Annulment', keys: ['OmenofSinistralAnnulment'] },
-    { id: 'dexAnnul', label: 'Dextral Annulment', keys: ['OmenofDextralAnnulment'] },
-    { id: 'light', label: 'Light', keys: ['OmenofLight'] },
-    { id: 'sinExalt', label: 'Sinistral Exaltation', keys: ['OmenofSinistralExaltation'] },
-    { id: 'dexExalt', label: 'Dextral Exaltation', keys: ['OmenofDextralExaltation'] },
-    { id: 'greaterExalt', label: 'Greater Exaltation', keys: ['OmenofGreaterExaltation'] },
-    { id: 'sinCryst', label: 'Sinistral Crystallisation', keys: ['OmenofSinistralCrystallisation'] },
-    { id: 'dexCryst', label: 'Dextral Crystallisation', keys: ['OmenofDextralCrystallisation'] },
-    { id: WHITTLING_MEMBER, label: 'Whittling', keys: ['OmenofWhittling'] },
-    { id: 'sinNecro', label: 'Sinistral Necromancy', keys: ['OmenofSinistralNecromancy'] },
-    { id: 'dexNecro', label: 'Dextral Necromancy', keys: ['OmenofDextralNecromancy'] },
-    { id: 'echoes', label: 'Abyssal Echoes', keys: ['OmenofAbyssalEchoes'] },
-    { id: 'blackblooded', label: 'the Blackblooded', keys: ['OmenoftheBlackblooded'] },
-    { id: 'liege', label: 'the Liege', keys: ['OmenoftheLiege'] },
-    { id: 'sovereign', label: 'the Sovereign', keys: ['OmenoftheSovereign'] },
+    { id: 'sinAnnul', label: t('Sinistral Annulment'), keys: ['OmenofSinistralAnnulment'] },
+    { id: 'dexAnnul', label: t('Dextral Annulment'), keys: ['OmenofDextralAnnulment'] },
+    { id: 'light', label: t('Light'), keys: ['OmenofLight'] },
+    { id: 'sinExalt', label: t('Sinistral Exaltation'), keys: ['OmenofSinistralExaltation'] },
+    { id: 'dexExalt', label: t('Dextral Exaltation'), keys: ['OmenofDextralExaltation'] },
+    { id: 'greaterExalt', label: t('Greater Exaltation'), keys: ['OmenofGreaterExaltation'] },
+    { id: 'sinCryst', label: t('Sinistral Crystallisation'), keys: ['OmenofSinistralCrystallisation'] },
+    { id: 'dexCryst', label: t('Dextral Crystallisation'), keys: ['OmenofDextralCrystallisation'] },
+    { id: WHITTLING_MEMBER, label: t('Whittling'), keys: ['OmenofWhittling'] },
+    { id: 'sinNecro', label: t('Sinistral Necromancy'), keys: ['OmenofSinistralNecromancy'] },
+    { id: 'dexNecro', label: t('Dextral Necromancy'), keys: ['OmenofDextralNecromancy'] },
+    { id: 'echoes', label: t('Abyssal Echoes'), keys: ['OmenofAbyssalEchoes'] },
+    { id: 'blackblooded', label: t('the Blackblooded'), keys: ['OmenoftheBlackblooded'] },
+    { id: 'liege', label: t('the Liege'), keys: ['OmenoftheLiege'] },
+    { id: 'sovereign', label: t('the Sovereign'), keys: ['OmenoftheSovereign'] },
   ],
 };
 
@@ -154,9 +155,9 @@ export function toExcludedKeys(ex: Exclusions): string[] {
 
 /** Plain-language description of what a group's current setting actually excludes. */
 export function describeGroup(group: CurrencyGroup, only: readonly string[]): string {
-  if (group.members.length === 0 || only.length === 0) return `excluding all ${group.label.toLowerCase()}`;
+  if (group.members.length === 0 || only.length === 0) return t('excluding all {group}', { group: group.label.toLowerCase() });
   const names = group.members.filter((m) => only.includes(m.id)).map((m) => m.label);
-  return `excluding only ${names.join(', ')}`;
+  return t('excluding only {names}', { names: names.join(', ') });
 }
 
 // ── Store ─────────────────────────────────────────────────────────────────────

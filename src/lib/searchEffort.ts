@@ -14,6 +14,7 @@
 
 import { useSyncExternalStore } from 'react';
 import { PREFS_PREFIX } from './currencyPrefs.ts';
+import { t } from '../i18n/index.ts';
 
 /** The limits one preset applies. Plain numbers: this crosses to the worker by structured clone. */
 export interface EffortLimits {
@@ -131,20 +132,20 @@ export interface EffortPreset {
 export const EFFORT_PRESETS: readonly EffortPreset[] = [
   {
     id: 'quick',
-    label: 'Quick',
-    hint: 'A couple of seconds. Likeliest to come back asking for longer instead of an answer.',
+    label: t('Quick'),
+    hint: t('A couple of seconds. Likeliest to come back asking for longer instead of an answer.'),
     limits: { maxMillis: 2_000, maxNodes: 100, maxSweeps: 25_000, solver: 'policy' },
   },
   {
     id: 'standard',
-    label: 'Standard',
-    hint: 'The default — around 25s on a big budgeted craft.',
+    label: t('Standard'),
+    hint: t('The default — around 25s on a big budgeted craft.'),
     limits: { maxMillis: 15_000, maxNodes: 200, maxSweeps: 100_000, solver: 'policy' },
   },
   {
     id: 'exhaustive',
-    label: 'Exhaustive',
-    hint: 'Minutes. For the crafts nothing shorter can finish — every one measured settled inside five.',
+    label: t('Exhaustive'),
+    hint: t('Minutes. For the crafts nothing shorter can finish — every one measured settled inside five.'),
     limits: {
       maxMillis: 900_000, maxNodes: 4_000, maxSweeps: 20_000_000, solver: 'policy',
     },

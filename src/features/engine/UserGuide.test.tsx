@@ -78,9 +78,9 @@ describe('every string the panel quotes is still on screen somewhere', () => {
     'what one run costs': { file: 'features/engine/FrontierView.tsx' },
     'True expected cost': { file: 'features/engine/TrueCostCard.tsx' },
     'Search effort': { file: 'features/engine/SearchEffort.tsx' },
-    'Quick': { file: 'lib/searchEffort.ts', find: "label: 'Quick'" },
-    'Standard': { file: 'lib/searchEffort.ts', find: "label: 'Standard'" },
-    'Exhaustive': { file: 'lib/searchEffort.ts', find: "label: 'Exhaustive'" },
+    'Quick': { file: 'lib/searchEffort.ts', find: "t('Quick')" },
+    'Standard': { file: 'lib/searchEffort.ts', find: "t('Standard')" },
+    'Exhaustive': { file: 'lib/searchEffort.ts', find: "t('Exhaustive')" },
   };
 
   it.each(QUOTED_UI)('"%s" still appears in the component that renders it', (label) => {

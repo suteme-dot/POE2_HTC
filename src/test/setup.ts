@@ -2,6 +2,14 @@ import '@testing-library/jest-dom';
 import { afterEach } from 'vitest';
 import { cleanup } from '@testing-library/react';
 
+// Every still-English string warns once in dev. The suite renders the whole app, so that warning
+// would bury the console. The helper's own test spies on console.warn after this and still sees it.
+const warn = console.warn.bind(console);
+console.warn = (...args: unknown[]) => {
+  if (typeof args[0] === 'string' && args[0].startsWith('[i18n] untranslated:')) return;
+  warn(...args);
+};
+
 // Cleanup after each test
 afterEach(async () => {
   cleanup();

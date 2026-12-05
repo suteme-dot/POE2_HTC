@@ -14,7 +14,7 @@ import { ja } from './ja.ts';
  */
 const warned = new Set<string>();
 
-export function t(en: string, vars?: Record<string, string | number>): string {
+export function t(en: string, vars?: Record<string, string | number | undefined | null>): string {
   const translated = ja[en];
   if (translated === undefined && import.meta.env.DEV && !warned.has(en)) {
     warned.add(en);

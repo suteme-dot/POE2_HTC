@@ -9,6 +9,7 @@ import { advance, holdsEverySlot, jump, movesMade, readSession, startSession, un
 import { START_OVER, describeItem, outcomeWords } from '../../lib/stateWords';
 import { FOCUS_RING } from './ui';
 import PasteItem from './PasteItem';
+import { t } from '../../i18n/index.ts';
 
 /** One outcome as a button: what it did, and how often it happens. */
 const Outcome: React.FC<{
@@ -61,15 +62,15 @@ const CraftAlong: React.FC<{
   plain: string;
   found?: boolean | undefined;
 }> = ({ engine, markov, tab, sig, rates, plain, found = false }) => {
-  const t = markov.routes;
+  const routes = markov.routes;
   const [session, setSession] = useState<CraftSession | null>(null);
   const [resumed, setResumed] = useState(false);
   // What the last paste did: moved the session, or why it could not. Cleared by the next move.
   const [pasted, setPasted] = useState<{ readonly ok: boolean; readonly text: string } | null>(null);
   const step = useMemo(() => (session ? stepFor(engine, markov, session.key) : null), [engine, markov, session]);
-  if (!t) return null;
+  if (!routes) return null;
   // The craft's start — read only once the panel is open, which is when the table is first needed.
-  const startOf = (): string => t.keys[t.restartIdx]!;
+  const startOf = (): string => routes.keys[routes.restartIdx]!;
 
   // Never on the found sheet: its numbers are weights, and no unit may be picked for them.
   const unit = found ? null : pickUnit(markov.expectedCost, rates);
@@ -82,7 +83,7 @@ const CraftAlong: React.FC<{
   const open = (): void => {
     const saved = readSession(tab, sig);
     // A saved place in a craft whose states have since changed (new game data) cannot be found again.
-    const usable = saved && t.keys.includes(saved.key as (typeof t.keys)[number]) ? saved : undefined;
+    const usable = saved && routes.keys.includes(saved.key as (typeof routes.keys)[number]) ? saved : undefined;
     setResumed(usable !== undefined && usable.history.length > 0);
     save(usable ?? startSession(sig, startOf()));
   };
@@ -94,11 +95,11 @@ const CraftAlong: React.FC<{
         onClick={open}
         className={cn('w-full rounded-md border border-primary/40 bg-primary/5 px-3 py-2 text-left hover:bg-primary/10', FOCUS_RING)}
       >
-        <span className="text-sm font-medium text-primary">Craft along</span>
+        <span className="text-sm font-medium text-primary">{t('Craft along')}</span>
         <span className="block text-[11px] text-muted-foreground">
           {found
-            ? 'Follow this plan move by move with the game open: it shows what to use next, and you pick what happened.'
-            : 'Follow this plan move by move with the game open: it shows the next orb, you pick what happened, and it keeps count of what you have spent.'}
+            ? t('Follow this plan move by move with the game open: it shows what to use next, and you pick what happened.')
+            : t('Follow this plan move by move with the game open: it shows the next orb, you pick what happened, and it keeps count of what you have spent.')}
         </span>
       </button>
     );
@@ -127,33 +128,31 @@ const CraftAlong: React.FC<{
   const anything = session.history.length > 0;
   const startOver = node.action === START_OVER;
   // What a move costs, beside its name — never on the found sheet, whose numbers are weights.
-  const price = (ex: number): React.ReactNode => (found ? null : <span className="text-muted-foreground"> (about {fmt(ex)})</span>);
+  const price = (ex: number): React.ReactNode => (found ? null : <span className="text-muted-foreground"> {t('(about')} {fmt(ex)})</span>);
 
   let body: React.ReactNode;
-  if (found && (node.isGoal || holdsEverySlot(t, node.key))) {
+  if (found && (node.isGoal || holdsEverySlot(routes, node.key))) {
     body = (
       <p className="rounded-md border border-emerald-500/50 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700 dark:text-emerald-300">
-        ✓ <strong>Your weapon is done.</strong> It has the modifiers you asked for; the others can be anything.
-      </p>
+        ✓ <strong>{t('Your weapon is done.')}</strong> {t('It has the modifiers you asked for; the others can be anything.')}</p>
     );
   } else if (node.isGoal) {
     body = (
       <p className="rounded-md border border-emerald-500/50 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700 dark:text-emerald-300">
-        ✓ <strong>Finished.</strong> You spent about {fmt(session.spent)}; the plan put this craft at{' '}
-        {toFinish(markov.expectedCost)} on average.
-      </p>
+        ✓ <strong>{t('Finished.')}</strong> {t('You spent about')} {fmt(session.spent)}{t('; the plan put this craft at')}{' '}
+        {toFinish(markov.expectedCost)} {t('on average.')}</p>
     );
   } else if (startOver) {
     body = (
       <>
         <p>
-          Next: <strong>bin this item and start again on a new base</strong>
+          {t('Next:')} <strong>{t('bin this item and start again on a new base')}</strong>
           {found
-            ? <> — with what drops, that is a better bet than finishing this one.</>
-            : <>{price(cost)} — finishing this one would cost more than starting over.</>}
+            ? <> {t('— with what drops, that is a better bet than finishing this one.')}</>
+            : <>{price(cost)} {t('— finishing this one would cost more than starting over.')}</>}
         </p>
         {step.edges[0] && (
-          <Button size="sm" onClick={pick(step.edges[0])}>Done — I have a new base</Button>
+          <Button size="sm" onClick={pick(step.edges[0])}>{t('Done — I have a new base')}</Button>
         )}
       </>
     );
@@ -165,20 +164,16 @@ const CraftAlong: React.FC<{
     body = (
       <>
         <p>
-          Next: <strong>{node.action}</strong>{price(cost)}
+          {t('Next:')} <strong>{node.action}</strong>{price(cost)}
         </p>
         <p className="text-xs text-muted-foreground">
-          It offers three modifiers and you keep one. Keep the <strong>first of these that is on offer</strong>,
-          then pick it here:
-        </p>
+          {t('It offers three modifiers and you keep one. Keep the')} <strong>{t('first of these that is on offer')}</strong>{t(', then pick it here:')}</p>
         <div className="flex flex-col gap-1.5">
           {ranked.map((e, i) => (
             <React.Fragment key={e.to}>
               {i === firstBelow && (
                 <p className="rounded-md border border-dashed border-sky-500/60 px-3 py-1.5 text-[11px] text-sky-700 dark:text-sky-300">
-                  ↻ All three below this line? Throw them back with the <strong>Omen of Abyssal Echoes</strong>, then
-                  keep the best of the new three.
-                </p>
+                  {t('↻ All three below this line? Throw them back with the')} <strong>Omen of Abyssal Echoes</strong>{t(', then keep the best of the new three.')}</p>
               )}
               <Outcome node={node} next={nextOf(e)} edge={e} odds={`kept ${formatChance(e.prob)}`} onPick={pick(e)} />
             </React.Fragment>
@@ -191,9 +186,9 @@ const CraftAlong: React.FC<{
     body = (
       <>
         <p>
-          Next: <strong>{node.action}</strong>{price(cost)}
+          {t('Next:')} <strong>{node.action}</strong>{price(cost)}
         </p>
-        <p className="text-xs text-muted-foreground">Use it in game, then pick what happened:</p>
+        <p className="text-xs text-muted-foreground">{t('Use it in game, then pick what happened:')}</p>
         <div className="flex flex-col gap-1.5">
           {likeliest.map((e) => (
             <Outcome key={e.to} node={node} next={nextOf(e)} edge={e} odds={formatChance(e.prob)} onPick={pick(e)} />
@@ -204,48 +199,42 @@ const CraftAlong: React.FC<{
   }
 
   return (
-    <section aria-label="Craft along" className="space-y-2 rounded-md border border-primary/40 bg-primary/5 p-3 text-sm">
+    <section aria-label={t('Craft along')} className="space-y-2 rounded-md border border-primary/40 bg-primary/5 p-3 text-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">Craft along</h4>
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">{t('Craft along')}</h4>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" onClick={() => { setResumed(false); setPasted(null); save(undo(session)); }} disabled={!anything}>
-            Undo
-          </Button>
+            {t('Undo')}</Button>
           <Button variant="outline" size="sm" onClick={() => { setResumed(false); setPasted(null); save(startSession(sig, startOf())); }} disabled={!anything}>
-            Start again
-          </Button>
-          <Button variant="ghost" size="sm" onClick={() => setSession(null)}>Hide</Button>
+            {t('Start again')}</Button>
+          <Button variant="ghost" size="sm" onClick={() => setSession(null)}>{t('Hide')}</Button>
         </div>
       </div>
       {bounded && (
         <p className="text-[11px] text-amber-700 dark:text-amber-300">
           {found
-            ? <>The app stopped before it was sure this is the best plan. It is a plan that finishes.</>
+            ? <>{t('The app stopped before it was sure this is the best plan. It is a plan that finishes.')}</>
             : markov.withoutBones
-            ? <>This is the plan <strong>without Desecration</strong>: the solver ran out of time before the craft settled
-              with bones, which could only make it cheaper. Every cost to finish here is a ceiling.</>
-            : <>The solver stopped before proving this plan the cheapest. It is a plan that finishes, and every cost to
-              finish here is a ceiling.</>}
+            ? <>{t('This is the plan')} <strong>{t('without Desecration')}</strong>{t(': the solver ran out of time before the craft settled with bones, which could only make it cheaper. Every cost to finish here is a ceiling.')}</>
+            : <>{t('The solver stopped before proving this plan the cheapest. It is a plan that finishes, and every cost to finish here is a ceiling.')}</>}
         </p>
       )}
       {found ? (
         <p className="text-xs text-muted-foreground" role="status">
-          {resumed && <>Picked up where you left off. </>}
-          {moves} move{moves === 1 ? '' : 's'} so far.
-        </p>
+          {resumed && <>{t('Picked up where you left off.')} </>}
+          {moves} {t('move')}{moves === 1 ? '' : t('s')} {t('so far.')}</p>
       ) : (
       <p className="text-xs text-muted-foreground" role="status">
-        {resumed && <>Picked up where you left off. </>}
-        Spent so far <strong className="tabular-nums text-foreground">{fmt(session.spent)}</strong> over {moves}{' '}
-        move{moves === 1 ? '' : 's'}
-        {!node.isGoal && <> · still to spend <strong className="tabular-nums text-foreground">{toFinish(node.expectedCost)}</strong> on average</>}
-        {' '}— each move counted at the plan’s average price for it.
-      </p>
+        {resumed && <>{t('Picked up where you left off.')} </>}
+        {t('Spent so far')} <strong className="tabular-nums text-foreground">{fmt(session.spent)}</strong> {t('over')} {moves}{' '}
+        {t('move')}{moves === 1 ? '' : t('s')}
+        {!node.isGoal && <> {t('· still to spend')} <strong className="tabular-nums text-foreground">{toFinish(node.expectedCost)}</strong> {t('on average')}</>}
+        {' '}{t('— each move counted at the plan’s average price for it.')}</p>
       )}
       {/* Not at the finish of a plan counted in what drops: every finished state is drawn as ONE goal (the
           fold in `routeFrom`), named after one member of each slot — an easy Bow finished with Fire read
           "increased Physical Damage". The done line says what holds instead. */}
-      {!(found && node.isGoal) && <p>Your item: <strong>{describeItem(node, plain)}</strong></p>}
+      {!(found && node.isGoal) && <p>{t('Your item:')} <strong>{describeItem(node, plain)}</strong></p>}
       {pasted && (
         <p className={cn('text-xs', pasted.ok ? 'text-muted-foreground' : 'text-amber-600 dark:text-amber-300')} role="status">
           {pasted.text}
@@ -258,8 +247,7 @@ const CraftAlong: React.FC<{
         applyNote="Craft along picks up from this item." requireSettled
       />
       <p className="text-[11px] text-muted-foreground">
-        Lost your place? Paste the item from the game and Craft along picks up from it. To go back to where
-        the plan began, use <strong>Start again</strong>.
+        {t('Lost your place? Paste the item from the game and Craft along picks up from it. To go back to where the plan began, use ')}<strong>{t('Start again')}</strong>.
       </p>
     </section>
   );

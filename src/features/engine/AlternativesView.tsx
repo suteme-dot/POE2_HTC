@@ -3,6 +3,7 @@ import { Card } from '../../components/ui/card';
 import { Badge } from '../../components/ui/badge';
 import type { EngineAlternative, EngineAlternatives, EngineSlot } from '../../lib/engine';
 import { exactExalts, formatChance, formatIn, formatOdds, pickUnit, type CostUnit, type Rates } from '../../lib/currency';
+import { t } from '../../i18n/index.ts';
 
 /**
  * Odds of FINISHING inside the budget. Small values still matter here (row 0 is often ~0.1%).
@@ -28,7 +29,7 @@ const Slot: React.FC<{ slot: EngineSlot }> = ({ slot }) => {
     return (
       <span
         className="inline-flex items-center gap-1 rounded border border-destructive/40 bg-destructive/10 px-1.5 py-0.5 text-xs"
-        title={`Dropped: you give up “${slot.text}” entirely`}
+        title={t('Dropped: you give up “{v0}” entirely', { v0: slot.text })}
       >
         <span className="text-destructive">✗</span>
         <span className="line-through text-muted-foreground">{slot.text}</span>
@@ -39,7 +40,7 @@ const Slot: React.FC<{ slot: EngineSlot }> = ({ slot }) => {
     return (
       <span
         className="inline-flex items-center gap-1 rounded border border-amber-500/50 bg-amber-500/10 px-1.5 py-0.5 text-xs"
-        title={`Swapped: “${slot.fromText}” → “${slot.text}” (same family — a far commoner roll)`}
+        title={t('Swapped: “{v0}” → “{v1}” (same family — a far commoner roll)', { v0: slot.fromText, v1: slot.text })}
       >
         <span className="text-amber-600 dark:text-amber-400">⇄</span>
         <span>{slot.text}</span>
@@ -66,7 +67,7 @@ const Row: React.FC<{ alt: EngineAlternative; budget: number; best: boolean; uni
             {/* Incommensurable prices leave a bracket rather than a point — say so instead of picking one. */}
             {alt.exact ? fmtPct(alt.inBudget) : `${fmtPct(alt.inBudget)}–${fmtPct(alt.inBudgetMax)}`}
           </div>
-          <div className="text-[10px] uppercase tracking-wider text-muted-foreground">in budget</div>
+          <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{t('in budget')}</div>
         </div>
         {/* Bar is the odds, so the eye can scan for where the craft becomes realistic. */}
         <div className="hidden sm:block w-24 shrink-0">
@@ -74,23 +75,22 @@ const Row: React.FC<{ alt: EngineAlternative; budget: number; best: boolean; uni
             <div className="h-full rounded-full bg-primary" style={{ width: `${Math.max(1, alt.inBudget * 100)}%` }} />
           </div>
           <div className="mt-1 text-[10px] text-muted-foreground tabular-nums">
-            {(alt.valueRetained * 100).toFixed(0)}% of the value
-          </div>
+            {(alt.valueRetained * 100).toFixed(0)}{t('% of the value')}</div>
         </div>
         <div className="flex flex-1 flex-wrap items-center gap-1 min-w-0">
           {alt.slots.map((s, i) => <Slot key={i} slot={s} />)}
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          {alt.isTarget && <Badge variant="outline">your target</Badge>}
-          {best && !alt.isTarget && <Badge>best fit</Badge>}
-          {!alt.isTarget && changed === 0 && <Badge variant="secondary">lower tiers</Badge>}
+          {alt.isTarget && <Badge variant="outline">{t('your target')}</Badge>}
+          {best && !alt.isTarget && <Badge>{t('best fit')}</Badge>}
+          {!alt.isTarget && changed === 0 && <Badge variant="secondary">{t('lower tiers')}</Badge>}
           <button
             onClick={() => setOpen((o) => !o)}
             className="rounded border border-border px-1.5 py-0.5 text-[11px] text-muted-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-expanded={open}
-            title="Show the cheapest way to reach this item"
+            title={t('Show the cheapest way to reach this item')}
           >
-            {open ? 'hide plan' : 'plan'}
+            {open ? t('hide plan') : t('plan')}
           </button>
         </div>
       </div>
@@ -112,9 +112,9 @@ const Row: React.FC<{ alt: EngineAlternative; budget: number; best: boolean; uni
               of this sequence does, next to the in-budget odds that are this panel's whole point. */}
           <li className="pt-1 text-[11px] text-muted-foreground">
             {alt.plan.probability > 0 && (
-              <>One clean run lands {formatChance(alt.plan.probability)} and costs{' '}
+              <>{t('One clean run lands')} {formatChance(alt.plan.probability)} {t('and costs')}{' '}
                 <span title={exactExalts(alt.plan.perAttempt)}>{formatIn(unit, alt.plan.perAttempt)}</span>
-                {' '}— that’s a {fmtPct(alt.inBudget)} chance of getting there for ≤ {formatIn(unit, budget)}.</>
+                {' '}{t('— that’s a')} {fmtPct(alt.inBudget)} {t('chance of getting there for ≤')} {formatIn(unit, budget)}.</>
             )}
           </li>
         </ol>
@@ -148,13 +148,9 @@ const AlternativesView: React.FC<{ alts: EngineAlternatives; budget: number; rat
   if (alts.rows.length === 0) {
     return (
       <Card className="p-6 text-center text-sm text-muted-foreground space-y-1">
-        <p className="font-medium text-foreground">No craftable alternative found.</p>
+        <p className="font-medium text-foreground">{t('No craftable alternative found.')}</p>
         <p>
-          This isn’t about the {formatIn(unit, budget)} — the closest item is always listed, however long the odds.
-          Nothing in this target’s neighbourhood could be planned at all, which usually means a target
-          tier gated above the item level, or a mod that can’t roll on this base. If neither applies, the
-          craft may still be reachable by a route the planner doesn’t explore.
-        </p>
+          {t('This isn’t about the')} {formatIn(unit, budget)} {t('— the closest item is always listed, however long the odds. Nothing in this target’s neighbourhood could be planned at all, which usually means a target tier gated above the item level, or a mod that can’t roll on this base. If neither applies, the craft may still be reachable by a route the planner doesn’t explore.')}</p>
       </Card>
     );
   }
@@ -163,21 +159,17 @@ const AlternativesView: React.FC<{ alts: EngineAlternatives; budget: number; rat
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-bold">Closest crafts for {formatIn(unit, budget)}</h2>
+        <h2 className="text-lg font-bold">{t('Closest crafts for')} {formatIn(unit, budget)}</h2>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           {alts.truncated && (
-            <Badge variant="outline" title="The node cap stopped the search early — farther alternatives may exist. The ends of this list are solid; the middle is sampled.">
-              stopped early
-            </Badge>
+            <Badge variant="outline" title={t('The node cap stopped the search early — farther alternatives may exist. The ends of this list are solid; the middle is sampled.')}>
+              {t('stopped early')}</Badge>
           )}
-          <span>checked {alts.nodesEvaluated.toLocaleString()} items</span>
+          <span>{t('checked')} {alts.nodesEvaluated.toLocaleString()} {t('items')}</span>
         </div>
       </div>
       <p className="text-xs text-muted-foreground">
-        Each row is a real item and your chance of <strong>finishing it</strong> for ≤ {formatIn(unit, budget)} — not an
-        average cost, which busts about half the time. Ranked closest to what you asked for first, so the
-        odds rise as you read down.
-      </p>
+        {t('Each row is a real item and your chance of')} <strong>{t('finishing it')}</strong> {t('for ≤')} {formatIn(unit, budget)} {t('— not an average cost, which busts about half the time. Ranked closest to what you asked for first, so the odds rise as you read down.')}</p>
       <div className="space-y-2">
         {alts.rows.map((a, i) => <Row key={i} alt={a} budget={budget} best={i === bestIdx} unit={unit} />)}
       </div>

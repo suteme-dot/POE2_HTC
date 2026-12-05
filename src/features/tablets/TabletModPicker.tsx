@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Badge } from '../../components/ui/badge';
 import { cn } from '../../lib/utils';
 import { PER_SIDE, THIN_EVIDENCE, type TabletBase, type TabletMod } from '../../lib/tablets';
+import { t } from '../../i18n/index.ts';
 
 /** "1 in 7" — the rolls it takes, on average, for one roll on that side to be this modifier. */
 export const oneIn = (share: number): string => `1 in ${share > 0 ? Math.round(1 / share).toLocaleString() : '—'}`;
@@ -27,9 +28,9 @@ const Row: React.FC<{ mod: TabletMod; picked: boolean; reason: string | undefine
       type="button"
       onClick={onToggle}
       disabled={reason !== undefined}
-      title={reason ?? (picked ? 'Click to remove' : 'Click to add')}
+      title={reason ?? (picked ? t('Click to remove') : t('Click to add'))}
       aria-pressed={picked}
-      aria-label={picked ? `Remove ${mod.text} from the tablet` : `Add ${mod.text}`}
+      aria-label={picked ? t('Remove {v0} from the tablet', { v0: mod.text }) : t('Add {v0}', { v0: mod.text })}
       {...(reasonId ? { 'aria-describedby': reasonId } : {})}
       className={cn(
         'flex w-full items-start gap-2 border-l-2 px-2 py-1.5 text-left text-sm transition-colors',
@@ -50,9 +51,8 @@ const Row: React.FC<{ mod: TabletMod; picked: boolean; reason: string | undefine
       <span className="min-w-0 flex-1">
         <span className={cn('block', picked && 'font-medium')}>{mod.text}</span>
         <span className="block text-xs text-muted-foreground">
-          <span className="tabular-nums">{oneIn(mod.share)}</span> rolls on this side
-          {mod.seen < THIN_EVIDENCE && (
-            <span title="Read from few sightings, so the odds are rough"> · seen {mod.seen} times</span>
+          <span className="tabular-nums">{oneIn(mod.share)}</span> {t('rolls on this side')}{mod.seen < THIN_EVIDENCE && (
+            <span title={t('Read from few sightings, so the odds are rough')}> {t('· seen')} {mod.seen} {t('times')}</span>
           )}
           {reasonId && <span id={reasonId}> · {reason}</span>}
         </span>
@@ -74,11 +74,11 @@ const Column: React.FC<{
     <div className="mb-1 flex items-center justify-between">
       <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{title}</h4>
       <span className={cn('text-xs tabular-nums', count >= PER_SIDE ? 'text-primary' : 'text-muted-foreground')}>
-        {count} of {PER_SIDE} picked{count >= PER_SIDE ? ' — full' : ''}
+        {count} {t('of')} {PER_SIDE} {t('picked')}{count >= PER_SIDE ? t(' — full') : ''}
       </span>
     </div>
     <div className="max-h-80 divide-y divide-border/50 overflow-y-auto rounded-md border border-border">
-      {mods.length === 0 && <p className="px-2 py-3 text-xs text-muted-foreground">No matches</p>}
+      {mods.length === 0 && <p className="px-2 py-3 text-xs text-muted-foreground">{t('No matches')}</p>}
       {mods.map((m) => (
         <Row key={m.id} mod={m} picked={picked.has(m.id)} reason={blockFor(m)} onToggle={() => onToggle(m.id)} />
       ))}
@@ -113,9 +113,9 @@ export const TabletModPicker: React.FC<{
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Your tablet</span>
+        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('Your tablet')}</span>
         {chosen.length === 0 ? (
-          <span className="text-muted-foreground">Click a modifier below to add it — click it again to remove it.</span>
+          <span className="text-muted-foreground">{t('Click a modifier below to add it — click it again to remove it.')}</span>
         ) : (
           chosen.map((id) => {
             const m = all.find((x) => x.id === id);
@@ -123,15 +123,15 @@ export const TabletModPicker: React.FC<{
             return (
               <span key={id} className="inline-flex max-w-full items-center gap-1 rounded-full border border-primary/40 bg-primary/10 py-0.5 pl-1.5 pr-1">
                 <Badge variant={m.side === 'prefix' ? 'default' : 'secondary'} className="px-1 text-[10px]">
-                  {m.side === 'prefix' ? 'P' : 'S'}
+                  {m.side === 'prefix' ? t('P') : t('S')}
                 </Badge>
                 <span className="truncate">{m.text}</span>
                 <button
                   type="button"
                   onClick={() => onToggle(id)}
                   className={cn('px-1 text-muted-foreground hover:text-destructive', FOCUS_RING)}
-                  aria-label={`Remove ${m.text}`}
-                  title="Remove"
+                  aria-label={t('Remove {v0}', { v0: m.text })}
+                  title={t('Remove')}
                 >
                   <span aria-hidden="true">✕</span>
                 </button>
@@ -142,17 +142,17 @@ export const TabletModPicker: React.FC<{
       </div>
 
       <div>
-        <label htmlFor="tablet-mod-search" className="sr-only">Search tablet modifiers</label>
+        <label htmlFor="tablet-mod-search" className="sr-only">{t('Search tablet modifiers')}</label>
         <input
           id="tablet-mod-search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search modifiers…"
+          placeholder={t('Search modifiers…')}
           className={cn(inputCls, 'mb-2')}
         />
         <div className="flex flex-col gap-4 sm:flex-row">
-          <Column title="Prefixes" mods={shown(tablet.prefixes)} picked={picked} count={count(tablet.prefixes)} blockFor={blockFor(tablet.prefixes)} onToggle={onToggle} />
-          <Column title="Suffixes" mods={shown(tablet.suffixes)} picked={picked} count={count(tablet.suffixes)} blockFor={blockFor(tablet.suffixes)} onToggle={onToggle} />
+          <Column title={t('Prefixes')} mods={shown(tablet.prefixes)} picked={picked} count={count(tablet.prefixes)} blockFor={blockFor(tablet.prefixes)} onToggle={onToggle} />
+          <Column title={t('Suffixes')} mods={shown(tablet.suffixes)} picked={picked} count={count(tablet.suffixes)} blockFor={blockFor(tablet.suffixes)} onToggle={onToggle} />
         </div>
       </div>
     </div>

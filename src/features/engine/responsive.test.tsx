@@ -65,7 +65,7 @@ describe('the header actions survive a narrow screen', () => {
     for (const label of [
       'Rate the app', 'What do you want next?', 'Report a problem', 'Join the Discord community', 'Support the project',
     ]) {
-      expect(app).toContain(`aria-label="${label}"`);
+      expect(app).toContain(`aria-label={t('${label}')}`);
     }
     expect(app).toContain('aria-hidden="true"');
   });
