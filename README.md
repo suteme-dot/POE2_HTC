@@ -1,5 +1,10 @@
 # POE2 How To Craft
 
+> **Japanese localization fork.** This public repository is a Japanese localization of
+> [POE2 How To Craft](https://github.com/Dboire9/POE2_HTC).
+> Japanese localization © RO_POE. Licensed under [AGPL-3.0](LICENSE); the source stays public.
+> See [NOTICE](NOTICE).
+
 <div align="center">
 
 ![CI](https://github.com/Dboire9/POE2_HTC/actions/workflows/ci.yml/badge.svg)
@@ -309,6 +314,8 @@ See the [Issues](https://github.com/Dboire9/POE2_HTC/issues) page for reported b
 ## 📄 License
 
 This project is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0) - see the [LICENSE](LICENSE) file for details.
+
+This repository is a Japanese localization fork of [Dboire9/POE2_HTC](https://github.com/Dboire9/POE2_HTC). The original copyright notices are unchanged. Japanese localization © RO_POE. See [NOTICE](NOTICE).
 
 ## 🙏 Acknowledgments
 
