@@ -2,6 +2,7 @@ import React from 'react';
 import { cn } from '../../lib/utils';
 import type { EngineMarkovResult, EnginePolicyNode } from '../../lib/engineTypes';
 import { START_OVER, describeItem } from '../../lib/stateWords';
+import { t } from '../../i18n/index.ts';
 
 const RANK = { normal: 0, magic: 1, rare: 2 } as const;
 
@@ -33,19 +34,16 @@ export const TabletMoves: React.FC<{
   return (
     <details open className="rounded-md border border-border/60 bg-muted/20 p-3 text-sm">
       <summary className="cursor-pointer select-none text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        What to do with each tablet
-      </summary>
+        {t('What to do with each tablet')}</summary>
       <p className="mt-2 text-xs text-muted-foreground">
-        Whatever a roll leaves you holding, the plan’s next move for it. <strong>Stop</strong> means the plan starts a fresh
-        tablet instead — this one can still be run or sold; the plan simply counts it at nothing.
-      </p>
+        {t('Whatever a roll leaves you holding, the plan’s next move for it.')} <strong>{t('Stop')}</strong> {t('means the plan starts a fresh tablet instead — this one can still be run or sold; the plan simply counts it at nothing.')}</p>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full text-xs">
           <thead>
             <tr className="text-left text-muted-foreground">
-              <th className="pb-1 font-normal">You hold</th>
-              <th className="pb-1 font-normal">Next</th>
-              <th className="pb-1 text-right font-normal" title="What finishing from here still costs, on average">Still to spend</th>
+              <th className="pb-1 font-normal">{t('You hold')}</th>
+              <th className="pb-1 font-normal">{t('Next')}</th>
+              <th className="pb-1 text-right font-normal" title={t('What finishing from here still costs, on average')}>{t('Still to spend')}</th>
             </tr>
           </thead>
           <tbody>
@@ -55,7 +53,7 @@ export const TabletMoves: React.FC<{
                 <tr key={n.key} className="border-t border-border/60">
                   <td className="py-1 pr-3">{tablet}</td>
                   <td className={cn('py-1 pr-3 font-medium', stop ? 'text-amber-300' : 'text-primary')}>
-                    {stop ? `Stop — run or sell it, start a new ${startName.toLowerCase()}` : n.action}
+                    {stop ? t('Stop — run or sell it, start a new {v0}', { v0: startName.toLowerCase() }) : n.action}
                   </td>
                   <td className="py-1 text-right tabular-nums text-muted-foreground">{stop ? '—' : fmt(n.expectedCost)}</td>
                 </tr>

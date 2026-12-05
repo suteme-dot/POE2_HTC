@@ -1,5 +1,6 @@
 import React from 'react';
 import { DISCORD_URL } from './ReportProblem';
+import { t } from '../../i18n/index.ts';
 
 // What "Rate the app" and "What do you want next?" share: the one server route they post to, the
 // invisible bot check that route demands, the hidden field a bot fills in, and what a refusal says.
@@ -55,8 +56,7 @@ export async function sendFeedback(body: Readonly<Record<string, unknown>>): Pro
 export const BotTrap: React.FC<{ value: string; onChange: (v: string) => void }> = ({ value, onChange }) => (
   <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
     <label>
-      Leave this empty
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" value={value} onChange={(e) => onChange(e.target.value)} />
+      {t('Leave this empty')}<input type="text" name="website" tabIndex={-1} autoComplete="off" value={value} onChange={(e) => onChange(e.target.value)} />
     </label>
   </div>
 );
@@ -66,7 +66,6 @@ export const SendFailed: React.FC<{ why: string }> = ({ why }) => (
   <p role="alert" className="text-xs text-red-700 dark:text-red-300">
     <span>{why}</span>{' '}
     <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="underline">
-      Open Discord
-    </a>
+      {t('Open Discord')}</a>
   </p>
 );

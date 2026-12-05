@@ -59,6 +59,7 @@ import {
 import modsUrl from '../../data/patches/0.5.0/mods.json?url';
 import basesUrl from '../../data/patches/0.5.0/base_items.json?url';
 import pricesUrl from '../../data/patches/0.5.0/prices.json?url';
+import { t } from '../i18n/index.ts';
 
 // Re-export the UI-shaped types so components keep importing them from '../../lib/engine'.
 export { modFamilies, isRollable } from './engineTypes.ts';
@@ -101,7 +102,10 @@ let cache: Promise<Engine> | null = null;
  * player to reload; this makes sure every OTHER case at least says what failed.
  */
 async function jsonOf<T>(res: Response, what: string): Promise<T> {
-  if (!res.ok) throw new Error(`couldn't load ${what} (HTTP ${res.status} ${res.statusText || ''}`.trimEnd() + ')');
+  if (!res.ok) {
+    const detail = `${res.status} ${res.statusText || ''}`.trimEnd();
+    throw new Error(t("couldn't load {what} (HTTP {detail})", { what, detail }));
+  }
   return res.json() as Promise<T>;
 }
 
@@ -220,14 +224,14 @@ export function listPerfectEssences(data: PatchData, baseId: string): EngineMod[
     ids.flatMap((id): EngineMod[] => {
       const mod = data.mods.get(id);
       if (!mod || mod.source !== 'perfect_essence' || mod.tiers.length === 0) return [];
-      const t = mod.tiers[0]!;
-      const values = (t.ranges ?? []).map(rollLabel).filter((v) => v !== '');
+      const tier = mod.tiers[0]!;
+      const values = (tier.ranges ?? []).map(rollLabel).filter((v) => v !== '');
       const range = values[0] ?? '';
       return [{
         id: mod.id, text: mod.text ?? mod.id, type, family: mod.family,
         ...(mod.families && mod.families.length > 1 ? { families: mod.families } : {}),
         source: mod.alloy === true ? 'alloy' : 'perfect',
-        tiers: [{ display: 1, name: t.name, ilvl: t.ilvl, label: `${t.name} · ilvl ${t.ilvl}${range ? ` · ${range}` : ''}`, range, values }],
+        tiers: [{ display: 1, name: tier.name, ilvl: tier.ilvl, label: t('{v0} · ilvl {v1}{v2}', { v0: tier.name, v1: tier.ilvl, v2: range ? ` · ${range}` : '' }), range, values }],
       }];
     });
   return [...build(base.pools.essence.prefixes, 'prefix'), ...build(base.pools.essence.suffixes, 'suffix')]
@@ -247,14 +251,14 @@ export function listDesecrated(data: PatchData, baseId: string): EngineMod[] {
     ids.flatMap((id): EngineMod[] => {
       const mod = data.mods.get(id);
       if (!mod || mod.source !== 'desecrated' || mod.tiers.length === 0) return [];
-      const t = mod.tiers[0]!;
-      const values = (t.ranges ?? []).map(rollLabel).filter((v) => v !== '');
+      const tier = mod.tiers[0]!;
+      const values = (tier.ranges ?? []).map(rollLabel).filter((v) => v !== '');
       const range = values[0] ?? '';
       return [{
         id: mod.id, text: mod.text ?? mod.id, type, family: mod.family,
         ...(mod.families && mod.families.length > 1 ? { families: mod.families } : {}),
         source: 'desecrated',
-        tiers: [{ display: 1, name: t.name, ilvl: t.ilvl, label: `desecrated · ilvl ${t.ilvl}${range ? ` · ${range}` : ''}`, range, values }],
+        tiers: [{ display: 1, name: tier.name, ilvl: tier.ilvl, label: t('desecrated · ilvl {v0}{v1}', { v0: tier.ilvl, v1: range ? ` · ${range}` : '' }), range, values }],
       }];
     });
   return [...build(base.pools.desecrated.prefixes, 'prefix'), ...build(base.pools.desecrated.suffixes, 'suffix')]
@@ -276,7 +280,7 @@ export function optimize(
 ): EngineResult {
   const { data, prices } = eng;
   const raw = data.bases.get(baseId);
-  if (!raw) throw new Error(`Unknown base: ${baseId}`);
+  if (!raw) throw new Error(t('Unknown base: {baseId}', { baseId: baseId }));
   // A from-white craft has no item to carry its runes, so they ride in on the options.
   const base = withRunes(raw, opts.runes ?? []);
   // A white base passes through Magic, so a rolled target may be forced by its Essence (essenceTwins.ts).
@@ -461,7 +465,7 @@ interface ActionRow {
 function desecrationRows(data: PatchData, state: ItemState, add: Mod, sheet: Prices): ActionRow[] {
   const rows: ActionRow[] = [];
   const carried = state.desecrated === true;
-  const held = carried ? 'the item already holds a desecrated mod — remove it first' : null;
+  const held = carried ? t('the item already holds a desecrated mod — remove it first') : null;
   const why = (): string => held ?? addBlockedReason(data, state, add);
   const row = (step: PricedStep, label: string, detail: string, draw: number): ActionRow => {
     const prob = desecrationOffered(draw, step.echoes ? 1 : 0);
@@ -475,8 +479,8 @@ function desecrationRows(data: PatchData, state: ItemState, add: Mod, sheet: Pri
     for (const e of echoesPrice === undefined ? [false] : [false, true]) {
       const r: ActionRow = e
         ? {
-          ...row({ ...step, echoes: true }, `${label} + Omen of Abyssal Echoes`,
-            `${detail} — if none is, the omen rerolls all 3 (spent only then)`, draw),
+          ...row({ ...step, echoes: true }, t('{label} + Omen of Abyssal Echoes', { label }),
+            t('{detail} — if none is, the omen rerolls all 3 (spent only then)', { detail }), draw),
           extraCost: echoesPrice! * (1 - desecrationOffered(draw)),
         }
         : row(step, label, detail, draw);
@@ -487,13 +491,13 @@ function desecrationRows(data: PatchData, state: ItemState, add: Mod, sheet: Pri
   // The plain bone draws by weight from the COMBINED normal ∪ desecrated pool, so it can land an
   // ordinary mod as well as a carved one — which is why this row belongs on every add, not only on
   // desecrated ones.
-  offer({ currency: 'desecrate' }, 'Desecration', `offers 3 mods — the odds one of them is ${add.text}`,
+  offer({ currency: 'desecrate' }, 'Desecration', t('offers 3 mods — the odds one of them is {v0}', { v0: add.text }),
     carried ? 0 : desecrationProbability(data, state, add.id));
   // An Ancient bone reads "Minimum Modifier Level: 40": the same draw with every normal tier below ilvl
   // 40 taken out — better odds for a high tier, at a much dearer bone.
   if (sheet.currency.desecrate_ancient !== undefined) {
-    offer({ currency: 'desecrate', ancient: true }, 'Desecration (Ancient bone)',
-      `offers 3 mods of modifier level 40+ — the odds one of them is ${add.text}`,
+    offer({ currency: 'desecrate', ancient: true }, t('Desecration (Ancient bone)'),
+      t('offers 3 mods of modifier level 40+ — the odds one of them is {v0}', { v0: add.text }),
       carried ? 0 : desecrationProbability(data, state, add.id, { floor: ANCIENT_BONE_FLOOR }));
   }
 
@@ -502,9 +506,9 @@ function desecrationRows(data: PatchData, state: ItemState, add: Mod, sheet: Pri
   const allowed = bossOmenAllowed(state.base.category);
   const name = bossOmenLabel(boss);
   const draw = carried || !allowed ? 0 : desecrationBossAnySideProbability(data, state, add.id, { omen: boss });
-  offer({ currency: 'desecrate', boss }, `Desecration + Omen of the ${name}`,
-    `draws only from the ${name}’s carved pool, then offers 3`, draw,
-    allowed ? undefined : 'the boss omens only work on a Weapon or Jewellery');
+  offer({ currency: 'desecrate', boss }, t('Desecration + Omen of the {name}', { name: name }),
+    t('draws only from the {name}’s carved pool, then offers 3', { name: name }), draw,
+    allowed ? undefined : t('the boss omens only work on a Weapon or Jewellery'));
   return rows;
 }
 
@@ -566,7 +570,7 @@ export function currencyActions(
       if (at === undefined || sheet.currency[currencyKey(at)] === undefined) continue;
       const prob = stepProbability(data, state, at);
       if (!(prob > 0)) continue;
-      push(at, `${adjective} ${name}`, `${detail} — ${adjective.toLowerCase()} orbs only roll the better tiers`, prob);
+      push(at, t('{grade} {name}', { grade: adjective, name }), t('{detail} — {v1} orbs only roll the better tiers', { detail: detail, v1: adjective.toLowerCase() }), prob);
     }
   };
 
@@ -577,14 +581,14 @@ export function currencyActions(
     const onItem = (id: string): boolean => state.prefixes.concat(state.suffixes).some((m) => m.modId === id);
     if (state.rarity === 'rare') {
       const p = exaltProbability(data, state, addModId);
-      const exalt = `adds ${text(addModId)} to an open ${add.type}`;
+      const exalt = t('adds {v0} to an open {v1}', { v0: text(addModId), v1: add.type });
       push({ currency: 'exalt' }, 'Exalted Orb', exalt, p, p > 0 ? undefined : reason());
       pushStrengths({ currency: 'exalt', add: addModId }, 'Exalted Orb', exalt);
       if (removeModId) {
         const c = chaosProbability(data, state, removeModId, addModId);
-        const swap = `removes ${text(removeModId)}, adds ${text(addModId)}`;
+        const swap = t('removes {v0}, adds {v1}', { v0: text(removeModId), v1: text(addModId) });
         push({ currency: 'chaos' }, 'Chaos Orb', swap, c,
-          c > 0 ? undefined : (!onItem(removeModId) ? `${text(removeModId)} isn’t on the item` : `can’t add ${text(addModId)} even after the swap`));
+          c > 0 ? undefined : (!onItem(removeModId) ? t('{v0} isn’t on the item', { v0: text(removeModId) }) : t('can’t add {v0} even after the swap', { v0: text(addModId) })));
         pushStrengths({ currency: 'chaos', add: addModId, remove: removeModId }, 'Chaos Orb', swap);
       }
       for (const row of desecrationRows(data, state, add, sheet)) push(row.step, row.label, row.detail, row.prob, row.reason, row.extraCost);
@@ -593,10 +597,10 @@ export function currencyActions(
       // mandatory to the question, not optional to it: `PlanStep`'s perfect-essence variant requires
       // `remove`, and without one there is no probability to state, only the trade to explain.
       if (add.source === 'perfect_essence') {
-        const essence = `adds ${text(addModId)} for certain, in exchange for one mod at random`;
+        const essence = t('adds {v0} for certain, in exchange for one mod at random', { v0: text(addModId) });
         if (removeModId === undefined) {
           push({ currency: 'perfect-essence', add: addModId }, 'Perfect Essence', essence, 0,
-            'name a mod to sacrifice above and this shows the odds it takes that one');
+            t('name a mod to sacrifice above and this shows the odds it takes that one'));
         } else {
           for (const [omen, label, note] of [
             [undefined, 'Perfect Essence', 'it takes any mod'],
@@ -606,19 +610,19 @@ export function currencyActions(
             const step: PlanStep = { currency: 'perfect-essence', add: addModId, remove: removeModId, ...(omen ? { omen } : {}) };
             const prob = stepProbability(data, state, step);
             if (omen !== undefined && !(prob > 0)) continue; // an omen for the side the mod isn't on
-            push(step, label, `${essence} — odds it’s ${text(removeModId)}, ${note}`, prob,
-              prob > 0 ? undefined : (!onItem(removeModId) ? `${text(removeModId)} isn’t on the item` : reason()));
+            push(step, label, t('{essence} — odds it’s {v1}, {note}', { essence: essence, v1: text(removeModId), note: note }), prob,
+              prob > 0 ? undefined : (!onItem(removeModId) ? t('{v0} isn’t on the item', { v0: text(removeModId) }) : reason()));
           }
         }
       }
     }
     if (state.rarity === 'magic') {
       const a = augmentationProbability(data, state, addModId);
-      const augment = `adds ${text(addModId)} to the open ${add.type}`;
+      const augment = t('adds {v0} to the open {v1}', { v0: text(addModId), v1: add.type });
       push({ currency: 'augment' }, 'Orb of Augmentation', augment, a, a > 0 ? undefined : reason());
       pushStrengths({ currency: 'augment', add: addModId }, 'Orb of Augmentation', augment);
       const rg = regalProbability(data, state, addModId);
-      const regal = `upgrades to Rare, adds ${text(addModId)}`;
+      const regal = t('upgrades to Rare, adds {v0}', { v0: text(addModId) });
       push({ currency: 'regal' }, 'Regal Orb', regal, rg, rg > 0 ? undefined : reason());
       pushStrengths({ currency: 'regal', add: addModId }, 'Regal Orb', regal);
       // A regular Essence is the Magic-only branch: it forces its mod and turns the item Rare, P=1.
@@ -630,7 +634,7 @@ export function currencyActions(
         const level = essenceLevelOf(add.tiers[essenceTier]?.name ?? '');
         const step: PlanStep = { currency: 'essence', add: addModId, essenceTier, ...(level ? { essenceLevel: level } : {}) };
         const prob = stepProbability(data, state, step);
-        push(step, 'Essence', `forces ${text(addModId)} onto the open ${add.type} and makes the item Rare`, prob,
+        push(step, 'Essence', t('forces {v0} onto the open {v1} and makes the item Rare', { v0: text(addModId), v1: add.type }), prob,
           prob > 0 ? undefined : reason());
       }
     }
@@ -638,14 +642,14 @@ export function currencyActions(
   if (removeModId) {
     const p = annulProbability(data, state, removeModId);
     const onItem = state.prefixes.concat(state.suffixes).some((m) => m.modId === removeModId);
-    push({ currency: 'annul' }, 'Orb of Annulment', `removes one random mod — odds it’s ${text(removeModId)}`, p,
-      p > 0 ? undefined : (onItem ? undefined : `${text(removeModId)} isn’t on the item`));
+    push({ currency: 'annul' }, 'Orb of Annulment', t('removes one random mod — odds it’s {v0}', { v0: text(removeModId) }), p,
+      p > 0 ? undefined : (onItem ? undefined : t('{v0} isn’t on the item', { v0: text(removeModId) })));
     // Omen of Light makes the Annulment remove the DESECRATED mod for certain (P=1) — the targeted-
     // removal lever. Only meaningful when the sacrifice is itself a desecrated mod on a desecrated item.
     if (onItem && data.mods.get(removeModId)?.source === 'desecrated' && state.desecrated) {
       const lp = annulProbability(data, state, removeModId, { omen: 'light' });
-      push({ currency: 'annul', omen: 'light' }, 'Orb of Annulment + Omen of Light',
-        `removes the desecrated ${text(removeModId)} for certain`, lp);
+      push({ currency: 'annul', omen: 'light' }, t('Orb of Annulment + Omen of Light'),
+        t('removes the desecrated {v0} for certain', { v0: text(removeModId) }), lp);
     }
   }
   return actions;
@@ -667,7 +671,7 @@ export function alternatives(
 ): EngineAlternatives {
   const { data, prices } = eng;
   const raw = data.bases.get(baseId);
-  if (!raw) throw new Error(`Unknown base: ${baseId}`);
+  if (!raw) throw new Error(t('Unknown base: {baseId}', { baseId: baseId }));
   const base = withRunes(raw, opts.runes ?? []);
   return mapAlternatives(data, alternativesFromWhite(data, prices, base, toAltTargets(data, targets), budget, { ...opts, level }));
 }

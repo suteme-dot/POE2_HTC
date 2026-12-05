@@ -8,6 +8,7 @@
 
 import sheet from '../../data/found/prices.json';
 import type { EngineUse } from './engineTypes.ts';
+import { t } from '../i18n/index.ts';
 
 /**
  * The found sheet's own names for its orbs ("Orb of Transmutation"), by sheet key. Its Essence entries
@@ -26,9 +27,9 @@ export const currencyName = (u: Pick<EngineUse, 'key' | 'label'>): string =>
  */
 export function countWords(n: number): string {
   const every = Math.round(1 / n);
-  if (n >= 1 || every <= 1) return `about ${Math.max(1, Math.round(n))}`;
-  return `about 1 for every ${every} crafts`;
+  if (n >= 1 || every <= 1) return t('about {n}', { n: Math.max(1, Math.round(n)) });
+  return t('about 1 for every {n} crafts', { n: every });
 }
 
 /** A starter recipe's rule for when the weapon is done, said wherever it matters (starterRecipes.ts). */
-export const STOP_LINE = 'The weapon is done when it has these modifiers — the others can be anything.';
+export const STOP_LINE = t('The weapon is done when it has these modifiers — the others can be anything.');

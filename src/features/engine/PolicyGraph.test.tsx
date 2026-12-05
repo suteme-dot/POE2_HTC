@@ -28,7 +28,7 @@ const fmt = (x: number): string => x.toPrecision(3);
 
 
 const expand = async () => {
-  await userEvent.setup().click(screen.getByRole('button', { name: /Full graph · \d+ states/i }));
+  await userEvent.setup().click(screen.getByRole('button', { name: /全グラフ · \d+ 状態/ }));
 };
 
 /**
@@ -41,7 +41,7 @@ const expand = async () => {
  * default cut happens to fall on a fixture.
  */
 const showEveryState = async () => {
-  const btn = screen.queryByRole('button', { name: /Every state/i });
+  const btn = screen.queryByRole('button', { name: /すべての状態/ });
   if (btn) await userEvent.setup().click(btn);
 };
 
@@ -52,7 +52,7 @@ describe('PolicyGraph — the route', () => {
   it('leads with the route rather than the state graph', () => {
     const { container } = render(<PolicyGraph result={result} />);
     expect(container.querySelector('svg')).toBeNull();
-    expect(screen.getByRole('button', { name: /Full graph · \d+ states/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /全グラフ · \d+ 状態/ })).toBeInTheDocument();
   });
 
   it('names the currency to use at each step, and ends at the target', () => {
@@ -60,19 +60,19 @@ describe('PolicyGraph — the route', () => {
     const route = screen.getAllByRole('list')[0]!;
     const items = within(route).getAllByRole('listitem');
     expect(items.length).toBeGreaterThan(1);
-    // Every step but the closing "✓ target" names an action the player can act on.
+    // Every step but the closing "✓ 目標" names an action the player can act on.
     expect(items[0]!.textContent).toMatch(/Exalt|Annul|Chaos|Desecrate|Essence/);
-    expect(items[items.length - 1]!.textContent).toContain('✓ target');
+    expect(items[items.length - 1]!.textContent).toContain('✓ 目標');
   });
 
   it('states the chance each step moves you onward', () => {
     render(<PolicyGraph result={result} />);
-    expect(within(screen.getAllByRole('list')[0]!).getAllByText(/onward/).length).toBeGreaterThan(0);
+    expect(within(screen.getAllByRole('list')[0]!).getAllByText(/以降/).length).toBeGreaterThan(0);
   });
 
   it('the route is strictly shorter than the full state list', () => {
     render(<PolicyGraph result={result} />);
-    const steps = within(screen.getAllByRole('list')[0]!).getAllByRole('listitem').length - 1; // less "✓ target"
+    const steps = within(screen.getAllByRole('list')[0]!).getAllByRole('listitem').length - 1; // less "✓ 目標"
     expect(steps).toBeLessThan(result.nodes.length);
   });
 });
@@ -94,15 +94,15 @@ describe('PolicyGraph — the full graph, on demand', () => {
   it('labels the goal and the start', async () => {
     render(<PolicyGraph result={result} />);
     await expand();
-    const svg = screen.getByRole('img', { name: /policy graph/i });
-    expect(within(svg).getByText('✓ target')).toBeInTheDocument();
-    expect(within(svg).getAllByText('start').length).toBeGreaterThan(0);
+    const svg = screen.getByRole('img', { name: /最適クラフトポリシーのグラフ/ });
+    expect(within(svg).getByText('✓ 目標')).toBeInTheDocument();
+    expect(within(svg).getAllByText('開始').length).toBeGreaterThan(0);
   });
 
   it('collapses back to the route', async () => {
     const { container } = render(<PolicyGraph result={result} />);
     await expand();
-    await userEvent.setup().click(screen.getByRole('button', { name: /^The route$/i }));
+    await userEvent.setup().click(screen.getByRole('button', { name: /^ルート$/ }));
     expect(container.querySelector('svg')).toBeNull();
   });
 
@@ -124,7 +124,7 @@ describe('PolicyGraph — the full graph, on demand', () => {
     // default coverage cut can legitimately leave them out. The claim here is that the graph can show
     // them, not that it always does, so ask for every state.
     await showEveryState();
-    const svg = screen.getByRole('img', { name: /policy graph/i });
+    const svg = screen.getByRole('img', { name: /最適クラフトポリシーのグラフ/ });
     expect(within(svg).getAllByText(/\d blocked/).length).toBeGreaterThan(0);
   });
 });
@@ -151,12 +151,12 @@ describe('PolicyGraph — degenerate input', () => {
       edges: [{ from: 'a', to: 'b', action: 'Annul', prob: 1, regress: false }],
     };
     render(<PolicyGraph result={deadEnd} />);
-    expect(screen.getByText(/No route to show yet/i)).toBeInTheDocument();
+    expect(screen.getByText(/表示できるルートはまだありません/)).toBeInTheDocument();
     // Both the visible notice and the screen-reader copy must say what to do about it.
-    expect(screen.getAllByText(/search effort/i).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText(/探索の強度/).length).toBeGreaterThanOrEqual(2);
     // No route list is offered, and the toggle is gone — there is nothing to toggle between.
-    expect(screen.queryByText(/onward/)).toBeNull();
-    expect(screen.queryByRole('button', { name: /Full graph/i })).toBeNull();
+    expect(screen.queryByText(/以降/)).toBeNull();
+    expect(screen.queryByRole('button', { name: /全グラフ/ })).toBeNull();
   });
 
   it('falls back to the full graph when no route can be walked', () => {
@@ -173,7 +173,7 @@ describe('PolicyGraph — degenerate input', () => {
     };
     const { container } = render(<PolicyGraph result={stalled} />);
     expect(container.querySelector('svg')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /Full graph/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /全グラフ/ })).toBeNull();
   });
 });
 
@@ -203,7 +203,7 @@ describe('PolicyGraph — the full graph groups boxes that look identical', () =
   it('shows the count on a merged box so ×20 reads as information', async () => {
     render(<PolicyGraph result={result} />);
     await expand();
-    const svg = screen.getByRole('img', { name: /policy graph/i });
+    const svg = screen.getByRole('img', { name: /最適クラフトポリシーのグラフ/ });
     expect(within(svg).getAllByText(/^×\d+$/).length).toBeGreaterThan(0);
   });
 
@@ -211,7 +211,7 @@ describe('PolicyGraph — the full graph groups boxes that look identical', () =
     const { container } = render(<PolicyGraph result={result} />);
     await expand();
     const titles = [...container.querySelectorAll('title')].map((t) => t.textContent ?? '');
-    expect(titles.some((t) => /states that look identical here/.test(t))).toBe(true);
+    expect(titles.some((t) => /states that look identical here|ここでは似て見える状態/.test(t))).toBe(true);
     expect(titles.some((t) => /differ in WHICH mods/.test(t))).toBe(true);
   });
 });
@@ -263,7 +263,7 @@ describe('a step into the goal', () => {
     });
     render(<PolicyGraph result={r} />);
     expect(screen.getAllByText(/adds a junk suffix \(51%\) or a junk prefix \(49%\)/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/100% onward|100% chance this moves you onward/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/100% 以降|次に進める確率は 100%/).length).toBeGreaterThan(0);
   });
 });
 
@@ -348,10 +348,10 @@ describe('PolicyGraph — highlighting the route through a state', () => {
   it('says the boxes are clickable, and what happened when one is clicked', async () => {
     render(<PolicyGraph result={result} />);
     await expand();
-    expect(screen.getByText(/Click any state to highlight/i)).toBeInTheDocument();
-    const boxes = screen.getAllByRole('button', { name: /Highlight the route through this state/i });
+    expect(screen.getByText(/いずれかの状態をクリックすると/)).toBeInTheDocument();
+    const boxes = screen.getAllByRole('button', { name: /この状態を通るルートを強調表示/ });
     await userEvent.setup().click(boxes[0]!);
-    expect(screen.getByText(/Highlighting \d+ of \d+ states/i)).toBeInTheDocument();
+    expect(screen.getByText(/個の状態のうち/)).toBeInTheDocument();
   });
 
   /**
@@ -371,9 +371,9 @@ describe('PolicyGraph — highlighting the route through a state', () => {
     expect(status).toBeEmptyDOMElement();
     expect(status).not.toHaveTextContent(/Click any state/i);
 
-    const boxes = screen.getAllByRole('button', { name: /Highlight the route through this state/i });
+    const boxes = screen.getAllByRole('button', { name: /この状態を通るルートを強調表示/ });
     await userEvent.setup().click(boxes[0]!);
-    expect(screen.getByRole('status')).toHaveTextContent(/Highlighting \d+ of \d+ states/i);
+    expect(screen.getByRole('status')).toHaveTextContent(/個の状態のうち/);
     expect(within(screen.getByRole('status')).queryByRole('button')).toBeNull();
   });
 
@@ -381,12 +381,12 @@ describe('PolicyGraph — highlighting the route through a state', () => {
     const { container } = render(<PolicyGraph result={result} />);
     await expand();
     const user = userEvent.setup();
-    const boxes = screen.getAllByRole('button', { name: /Highlight the route through this state/i });
+    const boxes = screen.getAllByRole('button', { name: /この状態を通るルートを強調表示/ });
     await user.click(boxes[0]!);
     const dimmed = [...container.querySelectorAll('g[role="button"]')]
       .filter((g) => g.getAttribute('opacity') === '0.12');
     expect(dimmed.length).toBeGreaterThan(0);
-    await user.click(screen.getByRole('button', { name: /^Clear$/ }));
+    await user.click(screen.getByRole('button', { name: /^クリア$/ }));
     expect([...container.querySelectorAll('g[role="button"]')]
       .every((g) => g.getAttribute('opacity') === '1')).toBe(true);
   });
@@ -394,11 +394,11 @@ describe('PolicyGraph — highlighting the route through a state', () => {
   it('is operable from the keyboard, not click-only', async () => {
     render(<PolicyGraph result={result} />);
     await expand();
-    const box = screen.getAllByRole('button', { name: /Highlight the route through this state/i })[0]!;
+    const box = screen.getAllByRole('button', { name: /この状態を通るルートを強調表示/ })[0]!;
     box.focus();
     await userEvent.setup().keyboard('{Enter}');
     expect(box).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/Highlighting \d+ of \d+ states/i)).toBeInTheDocument();
+    expect(screen.getByText(/個の状態のうち/)).toBeInTheDocument();
   });
 });
 
@@ -425,16 +425,16 @@ describe('PolicyGraph — the full description of a clicked state', () => {
   const openFirst = async () => {
     render(<PolicyGraph result={detailed} />);
     await expand(); // the route walk succeeds on this fixture, so the graph is behind the toggle
-    const boxes = screen.getAllByRole('button', { name: /Highlight the route through this state/i });
+    const boxes = screen.getAllByRole('button', { name: /この状態を通るルートを強調表示/ });
     const start = boxes.find((b) => /Exalt \(Dextral, Perfect\)/.test(b.getAttribute('aria-label') ?? ''));
     await userEvent.setup().click(start ?? boxes[0]!);
   };
 
   it('lists the target mods held and the ones blocked', async () => {
     await openFirst();
-    expect(screen.getByText(/Target mods held/i)).toBeInTheDocument();
-    expect(screen.getByText(/^Blocked$/)).toBeInTheDocument();
-    expect(screen.getByText(/another roll holds its family .* annul before re-adding/i)).toBeInTheDocument();
+    expect(screen.getByText(/保持中の目標 Mod/)).toBeInTheDocument();
+    expect(screen.getByText(/^不可$/)).toBeInTheDocument();
+    expect(screen.getByText(/別のロールが同じ family を占めています/)).toBeInTheDocument();
   });
 
   /**
@@ -458,10 +458,10 @@ describe('PolicyGraph — the full description of a clicked state', () => {
     });
     render(<PolicyGraph result={withTiers} />);
     await expand();
-    await userEvent.setup().click(screen.getAllByRole('button', { name: /Highlight the route through this state/i })[0]!);
+    await userEvent.setup().click(screen.getAllByRole('button', { name: /この状態を通るルートを強調表示/ })[0]!);
 
     // The <dd> beside the label, not the whole <dl> — the blocked row below it is a list too.
-    const held = screen.getByText(/Target mods held/i).nextElementSibling as HTMLElement;
+    const held = screen.getByText(/保持中の目標 Mod/).nextElementSibling as HTMLElement;
     // One list item per position, not one line holding all of them.
     expect(within(held).getAllByRole('listitem')).toHaveLength(2);
     // Side, so a reader can tell which half of the item is filling up…
@@ -487,8 +487,8 @@ describe('PolicyGraph — the full description of a clicked state', () => {
     });
     render(<PolicyGraph result={noTiers} />);
     await expand();
-    await userEvent.setup().click(screen.getAllByRole('button', { name: /Highlight the route through this state/i })[0]!);
-    const held = screen.getByText(/Target mods held/i).nextElementSibling as HTMLElement;
+    await userEvent.setup().click(screen.getAllByRole('button', { name: /この状態を通るルートを強調表示/ })[0]!);
+    const held = screen.getByText(/保持中の目標 Mod/).nextElementSibling as HTMLElement;
     expect(within(held).getByText('P')).toBeInTheDocument();
     expect(within(held).queryByText(/^T\d+\+$/)).toBeNull();
   });
@@ -511,43 +511,43 @@ describe('PolicyGraph — the full description of a clicked state', () => {
     });
     render(<PolicyGraph result={inTheWay} />);
     await expand();
-    const box = screen.getAllByRole('button', { name: /Highlight the route through this state/i })[0]!;
+    const box = screen.getAllByRole('button', { name: /この状態を通るルートを強調表示/ })[0]!;
     expect(box.textContent).toMatch(/\+2 junk/);
     await userEvent.setup().click(box);
-    const row = screen.getByText(/^In the way$/).nextElementSibling as HTMLElement;
+    const row = screen.getByText(/^邪魔になっている$/).nextElementSibling as HTMLElement;
     expect(within(row).getByText(/Crystallised/)).toBeInTheDocument();
-    expect(within(row).getByText(/holds a target’s family — annul it/)).toBeInTheDocument();
+    expect(within(row).getByText(/目標と同じファミリーを占めています/)).toBeInTheDocument();
   });
 
   it('breaks the junk down by side, which the box label cannot', async () => {
     await openFirst();
-    expect(screen.getByText(/3 \(1 prefix, 2 suffix\)/)).toBeInTheDocument();
+    expect(screen.getByText(/3（プレフィックス 1、サフィックス 2）/)).toBeInTheDocument();
   });
 
   it('says what the recommended orb actually does, outcome by outcome', async () => {
     await openFirst();
-    expect(screen.getByText(/What .*does from here/i)).toBeInTheDocument();
+    expect(screen.getByText(/ここから先に行うこと/)).toBeInTheDocument();
     // Also present in the sr-only route list, so scope to the panel rather than the document.
-    const panel = screen.getByText(/What .*does from here/i).closest('div')!;
+    const panel = screen.getByText(/ここから先に行うこと/).closest('div')!;
     expect(within(panel).getByText(/aims for Mana Regeneration Rate/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/a step backwards/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/一歩後退/).length).toBeGreaterThan(0);
   });
 
   it('closes again', async () => {
     await openFirst();
-    await userEvent.setup().click(screen.getByRole('button', { name: /^Close$/ }));
-    expect(screen.queryByText(/Target mods held/i)).toBeNull();
+    await userEvent.setup().click(screen.getByRole('button', { name: /^閉じる$/ }));
+    expect(screen.queryByText(/保持中の目標 Mod/)).toBeNull();
   });
 
   it('admits when the box stands for several states, rather than describing them as one', async () => {
     // The outcomes are the representative's own edges — exact for it, not necessarily for its twins.
     render(<PolicyGraph result={result} />);
     await expand();
-    const boxes = screen.getAllByRole('button', { name: /Highlight the route through this state/i });
+    const boxes = screen.getAllByRole('button', { name: /この状態を通るルートを強調表示/ });
     const merged = boxes.find((b) => /×\d+/.test(b.textContent ?? ''));
     if (!merged) return; // this fixture may collapse nothing; the big-craft case is covered in docs
     await userEvent.setup().click(merged);
-    expect(screen.getByText(/states that look alike here/i)).toBeInTheDocument();
+    expect(screen.getByText(/ここでは似て見える状態/)).toBeInTheDocument();
   });
 });
 
@@ -576,9 +576,9 @@ describe('PolicyGraph — starting over is described as what it is', () => {
   const openRestarter = async (): Promise<HTMLElement> => {
     render(<PolicyGraph result={withRestart} />);
     await expand();
-    const boxes = screen.getAllByRole('button', { name: /Highlight the route through this state/i });
+    const boxes = screen.getAllByRole('button', { name: /この状態を通るルートを強調表示/ });
     await userEvent.setup().click(boxes.find((b) => /Start over/.test(b.textContent ?? ''))!);
-    return screen.getByText(/What .*does from here/i).closest('div')!;
+    return screen.getByText(/ここから先に行うこと/).closest('div')!;
   };
 
   /**
@@ -594,7 +594,7 @@ describe('PolicyGraph — starting over is described as what it is', () => {
 
   it('says you are back at the base you started from', async () => {
     const panel = await openRestarter();
-    expect(within(panel).getByText(/back to the base you started from/i)).toBeInTheDocument();
+    expect(within(panel).getByText(/開始時のベースに戻る/)).toBeInTheDocument();
   });
 });
 
@@ -631,19 +631,19 @@ describe('PolicyGraph — a state that only knows how to start over is still dra
   const selectOrphan = async () => {
     render(<PolicyGraph result={orphaned} />);
     await expand();
-    const boxes = screen.getAllByRole('button', { name: /Highlight the route through this state/i });
+    const boxes = screen.getAllByRole('button', { name: /この状態を通るルートを強調表示/ });
     await userEvent.setup().click(boxes.find((b) => /Start over/.test(b.textContent ?? ''))!);
   };
 
   it('counts where it lands among the highlighted states, not just itself', async () => {
     await selectOrphan();
     // Itself and the base it goes back to. Before this, the progress-only closure left it at 1.
-    expect(screen.getByText(/Highlighting 2 of 4 states/i)).toBeInTheDocument();
+    expect(screen.getByText(/4 個の状態のうち 2 個/)).toBeInTheDocument();
   });
 
   it('leaves the state it lands on lit rather than dimmed out of the picture', async () => {
     await selectOrphan();
-    const boxes = screen.getAllByRole('button', { name: /Highlight the route through this state/i });
+    const boxes = screen.getAllByRole('button', { name: /この状態を通るルートを強調表示/ });
     const startBox = boxes.find((b) => /Transmute/.test(b.getAttribute('aria-label') ?? ''))!;
     expect(startBox.getAttribute('opacity')).toBe('1');
   });
@@ -768,8 +768,8 @@ describe('pruneToCoverage — draw what a craft runs into, say what it left out'
 describe('PolicyGraph — the graph is offered, not hidden', () => {
   it('names both views before anything is clicked', () => {
     render(<PolicyGraph result={result} />);
-    const route = screen.getByRole('button', { name: /^The route$/i });
-    const graph = screen.getByRole('button', { name: /Full graph · \d+ states/i });
+    const route = screen.getByRole('button', { name: /^ルート$/ });
+    const graph = screen.getByRole('button', { name: /全グラフ · \d+ 状態/ });
     // `aria-pressed`, like the app's other segmented control — a pair of views, not a disclosure.
     expect(route).toHaveAttribute('aria-pressed', 'true');
     expect(graph).toHaveAttribute('aria-pressed', 'false');
@@ -777,15 +777,15 @@ describe('PolicyGraph — the graph is offered, not hidden', () => {
 
   it('says how many states the graph holds, so the offer carries its own size', () => {
     render(<PolicyGraph result={result} />);
-    expect(screen.getByRole('button', { name: new RegExp(`Full graph · ${result.nodes.length} states`) }))
+    expect(screen.getByRole('button', { name: new RegExp(`全グラフ · ${result.nodes.length} 状態`) }))
       .toBeInTheDocument();
   });
 
   it('flips aria-pressed when the graph is chosen', async () => {
     render(<PolicyGraph result={result} />);
     await expand();
-    expect(screen.getByRole('button', { name: /Full graph/i })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('button', { name: /^The route$/i })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: /全グラフ/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /^ルート$/ })).toHaveAttribute('aria-pressed', 'false');
   });
 
   // The legend describes squares and arrows. It lived in ItemActions, below a component that shows a
@@ -793,14 +793,14 @@ describe('PolicyGraph — the graph is offered, not hidden', () => {
   // lab tab, which renders the same graph, had no legend at all.
   it('shows the legend with the picture and not with the route', async () => {
     render(<PolicyGraph result={result} />);
-    expect(screen.queryByText(/Each square is an item state/i)).toBeNull();
+    expect(screen.queryByText(/各マスはアイテムの状態を表します/)).toBeNull();
     await expand();
-    expect(screen.getByText(/Each square is an item state/i)).toBeInTheDocument();
+    expect(screen.getByText(/各マスはアイテムの状態を表します/)).toBeInTheDocument();
   });
 
   it('explains what each view is for, beside the switch', () => {
     render(<PolicyGraph result={result} />);
-    expect(screen.getByText(/way most crafts that finish go\. Switch/i)).toBeInTheDocument();
+    expect(screen.getByText(/完了するクラフトの大半の進み方です/)).toBeInTheDocument();
   });
 });
 
@@ -833,7 +833,7 @@ describe('PolicyGraph — a route from an item you buy', () => {
   it('names its root as the item you buy, and draws where it starts over', async () => {
     render(<PolicyGraph result={route} startLabel="The item you buy" />);
     await expand();
-    expect(screen.getByText(/↺ start over/)).toBeInTheDocument();
+    expect(screen.getByText(/↺ 最初からやり直す/)).toBeInTheDocument();
     expect(screen.getByText(/The item you buy:/)).toBeInTheDocument(); // the screen-reader list
     expect(screen.queryByText(/Your item/)).not.toBeInTheDocument();
   });
@@ -843,7 +843,7 @@ describe('PolicyGraph — a route from an item you buy', () => {
     await expand();
     await userEvent.setup().click(screen.getByRole('button', { name: /^1 mod · \+1 junk/ }));
     expect(screen.getByText(/clears a junk (prefix|suffix)/)).toBeInTheDocument();
-    expect(screen.getByText(/start over from a new white base/)).toBeInTheDocument();
+    expect(screen.getByText(/新しい白ベースから最初からやり直す/)).toBeInTheDocument();
     expect(screen.queryByText(/back to the base you started from/)).not.toBeInTheDocument();
   });
 });

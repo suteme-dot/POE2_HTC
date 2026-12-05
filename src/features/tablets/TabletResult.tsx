@@ -20,6 +20,7 @@ import { ProfitBreakdown } from '../profit/ProfitBreakdown';
 import { planRuns, shareWithin } from '../../lib/profit';
 import { RiskChart } from '../profit/RiskChart';
 import { TradePrice } from './TradePrice';
+import { t } from '../../i18n/index.ts';
 
 /** One solve and everything it was asked: the tablet, the modifiers wanted, the watch list replayed. */
 export interface SolvedTablet {
@@ -53,10 +54,10 @@ const TIER_TONE: Record<WatchTier, { text: string; fill: string; dot: string }> 
 
 /** The plan's strategy as a coloured badge. */
 const STRATEGY: Record<'fresh' | 'chaos' | 'mixed' | 'direct', { label: string; tone: string }> = {
-  fresh: { label: 'Fresh tablets', tone: 'border-sky-400/50 bg-sky-400/15 text-sky-200' },
-  chaos: { label: 'Chaos rerolls', tone: 'border-violet-400/50 bg-violet-400/15 text-violet-200' },
-  mixed: { label: 'Fresh tablets + Chaos', tone: 'border-amber-400/50 bg-amber-400/15 text-amber-200' },
-  direct: { label: 'Straight up', tone: 'border-emerald-400/50 bg-emerald-400/15 text-emerald-200' },
+  fresh: { label: t('Fresh tablets'), tone: 'border-sky-400/50 bg-sky-400/15 text-sky-200' },
+  chaos: { label: t('Chaos rerolls'), tone: 'border-violet-400/50 bg-violet-400/15 text-violet-200' },
+  mixed: { label: t('Fresh tablets + Chaos'), tone: 'border-amber-400/50 bg-amber-400/15 text-amber-200' },
+  direct: { label: t('Straight up'), tone: 'border-emerald-400/50 bg-emerald-400/15 text-emerald-200' },
 };
 
 /**
@@ -138,30 +139,30 @@ export const TabletResult: React.FC<{
         )}
         <span className="text-xs text-muted-foreground">
           {seen !== undefined
-            ? `turns up in ${Math.round(seen * 100)}% of crafts`
+            ? t('turns up in {v0}% of crafts', { v0: Math.round(seen * 100) })
             // Only a settled plan is played out: a bound's policy is not one anybody should follow. When the
             // replay declined, the reason is said once, under the cost.
-            : markov.bound === 'exact' ? 'odds not played out' : 'no odds while the cost is only a bound'}
-          {single && <> · <span className="tabular-nums">{oneIn(single.share)}</span> rolls on that side</>}
+            : markov.bound === 'exact' ? t('odds not played out') : t('no odds while the cost is only a bound')}
+          {single && <> · <span className="tabular-nums">{oneIn(single.share)}</span> {t('rolls on that side')}</>}
         </span>
         {/* Once priced, what the plan does with it: sells it whenever that beats carrying on. */}
         {price && sold !== undefined && (
           <span className="rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-xs text-emerald-300 motion-safe:animate-fade-up">
-            {sold >= 1 ? `you'd sell about ${howMany(sold)} a craft` : `you'd sell one in ${Math.round(sold * 100)}% of crafts`}
+            {sold >= 1 ? t('you\'d sell about {v0} a craft', { v0: howMany(sold) }) : t('you\'d sell one in {v0}% of crafts', { v0: Math.round(sold * 100) })}
           </span>
         )}
         {tradePrice(entry.mods)}
         {price && cost !== undefined && price.ex > cost && (
-          <span className="text-emerald-400">worth more than the tablet you asked for</span>
+          <span className="text-emerald-400">{t('worth more than the tablet you asked for')}</span>
         )}
         {entry.note && <span className="text-xs text-muted-foreground">{entry.note}</span>}
         <button
           type="button"
           onClick={() => onWatch(entry.tier === 'yours' ? { remove: entry } : { hide: entry })}
-          aria-label={`${entry.tier === 'yours' ? 'Remove' : 'Hide'} ${label(entry.mods).join(' + ')}`}
+          aria-label={`${entry.tier === 'yours' ? t('Remove') : t('Hide')} ${label(entry.mods).join(' + ')}`}
           className="rounded px-1.5 py-0.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground"
         >
-          {entry.tier === 'yours' ? 'Remove' : 'Hide'}
+          {entry.tier === 'yours' ? t('Remove') : t('Hide')}
         </button>
       </li>
     );
@@ -183,7 +184,7 @@ export const TabletResult: React.FC<{
   const breakdown = markov.replay && sale !== undefined ? {
     spend: spendBreakdown(markov.replay.movesPerCraft, plainCost, markov.replay.meanCost, (k) => orbPrices[k], start),
     get: [
-      { name: 'The tablet you asked for', count: 1, each: sale, total: sale },
+      { name: t('The tablet you asked for'), count: 1, each: sale, total: sale },
       ...watch.flatMap((e, i) => {
         const each = prices[keyOf(e.mods)]?.ex;
         const n = sales?.perEntry[i] ?? 0;
@@ -223,7 +224,7 @@ export const TabletResult: React.FC<{
       <Card className="space-y-3 p-4">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <h3 className="text-sm font-semibold">{chosen.map(modText).join(' · ')}</h3>
-          <div role="group" aria-label="Show prices in" className="inline-flex rounded-md border border-border bg-muted/40 p-0.5 text-xs">
+          <div role="group" aria-label={t('Show prices in')} className="inline-flex rounded-md border border-border bg-muted/40 p-0.5 text-xs">
             {units.map((u) => (
               <button
                 key={u.key}
@@ -238,41 +239,37 @@ export const TabletResult: React.FC<{
           </div>
         </div>
         {cost === undefined ? (
-          <p className="text-sm text-amber-400">{markov.reason ?? 'No route reaches this tablet.'}</p>
+          <p className="text-sm text-amber-400">{markov.reason ?? t('No route reaches this tablet.')}</p>
         ) : (
           <>
             <p className="text-sm">
-              Crafting it costs{' '}
+              {t('Crafting it costs')}{' '}
               <strong className="tabular-nums">
                 {markov.bound === 'lower' ? '≥ ' : markov.bound === 'upper' ? '≤ ' : ''}{formatIn(unit, cost)}
               </strong>{' '}
-              on average, following the plan below — the {startOne} you start from and the Exalts that
-              fill it to four modifiers included.
-            </p>
+              {t('on average, following the plan below — the')} {startOne} {t('you start from and the Exalts that fill it to four modifiers included.')}</p>
             {!markov.replay && markov.replayReason && (
               <p className="text-sm text-muted-foreground">
-                Not played out: {markov.replayReason}. So there is no spread, no odds of what else lands and
-                nothing sold on the way — the cost above stands on its own.
-              </p>
+                {t('Not played out:')} {markov.replayReason}{t('. So there is no spread, no odds of what else lands and nothing sold on the way — the cost above stands on its own.')}</p>
             )}
             {spread && (
               <p className="text-sm text-muted-foreground">
-                Half the crafts cost less than <span className="tabular-nums text-foreground">{formatIn(unit, spread[50]!)}</span>;
-                {' '}1 in 10 costs more than <span className="tabular-nums text-foreground">{formatIn(unit, spread[90]!)}</span>
-                {' '}({markov.replay!.runs.toLocaleString()} crafts played out{markov.replay!.runs < 500 ? ' — a long craft, so a rough read' : ''}).
+                {t('Half the crafts cost less than')} <span className="tabular-nums text-foreground">{formatIn(unit, spread[50]!)}</span>;
+                {' '}{t('1 in 10 costs more than')} <span className="tabular-nums text-foreground">{formatIn(unit, spread[90]!)}</span>
+                {' '}({markov.replay!.runs.toLocaleString()} {t('crafts played out')}{markov.replay!.runs < 500 ? t(' — a long craft, so a rough read') : ''}).
               </p>
             )}
             {plan && (
               <div className="space-y-1 rounded-md border border-border/60 bg-muted/30 p-3 text-sm">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Why this plan</h4>
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('Why this plan')}</h4>
                   <span className={cn('rounded-full border px-2 py-0.5 text-xs font-medium', STRATEGY[plan.strategy].tone)}>
                     {STRATEGY[plan.strategy].label}
                   </span>
                 </div>
                 <p>{why[plan.strategy]}</p>
                 <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-                  <span>An average craft uses</span>
+                  <span>{t('An average craft uses')}</span>
                   {plan.uses.map((u) => (
                     <span key={u.name} className="rounded-md border border-border bg-background/60 px-1.5 py-0.5">
                       <strong className="tabular-nums text-foreground">{howMany(u.perCraft)}</strong> {u.name}
@@ -280,8 +277,7 @@ export const TabletResult: React.FC<{
                   ))}
                 </div>
                 <p className="text-muted-foreground">
-                  No Annulment Orbs ({price(orbPrices.annul)} each): on a tablet they rarely pay for themselves.
-                </p>
+                  {t('No Annulment Orbs (')}{price(orbPrices.annul)} {t('each): on a tablet they rarely pay for themselves.')}</p>
               </div>
             )}
             <TabletMoves markov={markov} startName={startOne} fmt={(ex) => formatIn(unit, ex)} />
@@ -294,20 +290,15 @@ export const TabletResult: React.FC<{
             />}
             {net !== undefined && (
               <div className="space-y-1 rounded-md border border-emerald-500/30 bg-emerald-500/5 p-3 text-sm">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Selling what lands on the way</h4>
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('Selling what lands on the way')}</h4>
                 <p>
-                  About <strong className="tabular-nums">{formatIn(unit, revenue)}</strong> a craft. Whenever the tablet holds one
-                  of the sets you priced below and selling it beats carrying on, fill it to four modifiers first — a third or
-                  fourth good one can only raise its price — then sell it and start a fresh tablet.
-                </p>
+                  {t('About')} <strong className="tabular-nums">{formatIn(unit, revenue)}</strong> {t('a craft. Whenever the tablet holds one of the sets you priced below and selling it beats carrying on, fill it to four modifiers first — a third or fourth good one can only raise its price — then sell it and start a fresh tablet.')}</p>
                 <p className="text-muted-foreground">
-                  Played out that way, the craft costs about <span className="tabular-nums text-foreground">{formatIn(unit, net)}</span> net
-                  — {formatIn(unit, plainCost + markov.replay!.meanCost)} spent (the filling included), less what you sell.
-                </p>
+                  {t('Played out that way, the craft costs about')} <span className="tabular-nums text-foreground">{formatIn(unit, net)}</span> {t('net —')}{formatIn(unit, plainCost + markov.replay!.meanCost)} {t('spent (the filling included), less what you sell.')}</p>
               </div>
             )}
             <div className="flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-muted-foreground">What it sells for:</span>
+              <span className="text-muted-foreground">{t('What it sells for:')}</span>
               {tradePrice(asMods(chosen))}
             </div>
             <ProfitVerdict
@@ -326,19 +317,19 @@ export const TabletResult: React.FC<{
                 <div className="space-y-1 rounded-lg border border-border/70 bg-background/40 p-3 text-sm">
                   <p>
                     {most === undefined
-                      ? <>No plain-tablet price makes it pay: the orbs alone cost more than it brings back.</>
+                      ? <>{t('No plain-tablet price makes it pay: the orbs alone cost more than it brings back.')}</>
                       : <>
-                          Pays while a {startOne} costs{' '}
-                          <strong className="tabular-nums text-emerald-400">{formatIn(unit, most)} or less</strong>
-                          {' '}— you typed{' '}
+                          {t('Pays while a')} {startOne} {t('costs')}{' '}
+                          <strong className="tabular-nums text-emerald-400">{formatIn(unit, most)} {t('or less')}</strong>
+                          {' '}{t('— you typed')}{' '}
                           <span className={cn('tabular-nums', plainCost <= most ? 'text-emerald-300' : 'text-amber-300')}>{formatIn(unit, plainCost)}</span>.
-                          {' '}<span className="text-xs text-muted-foreground">At a dearer or cheaper tablet the plan adapts, so the real line may sit a little higher.</span>
+                          {' '}<span className="text-xs text-muted-foreground">{t('At a dearer or cheaper tablet the plan adapts, so the real line may sit a little higher.')}</span>
                         </>}
                   </p>
                   <p>
-                    Or while it sells for{' '}
-                    <strong className="tabular-nums text-emerald-400">{formatIn(unit, least)} or more</strong>
-                    {' '}— you typed{' '}
+                    {t('Or while it sells for')}{' '}
+                    <strong className="tabular-nums text-emerald-400">{formatIn(unit, least)} {t('or more')}</strong>
+                    {' '}{t('— you typed')}{' '}
                     <span className={cn('tabular-nums', sale >= least ? 'text-emerald-300' : 'text-amber-300')}>{formatIn(unit, sale)}</span>.
                   </p>
                 </div>
@@ -356,10 +347,9 @@ export const TabletResult: React.FC<{
             )}
             {targetPrice && spread && (
               <p className="text-sm text-muted-foreground">
-                Spend up to what it sells for, and you finish{' '}
+                {t('Spend up to what it sells for, and you finish')}{' '}
                 <span className="tabular-nums text-foreground">{Math.round(shareWithin(spread, targetPrice.ex) * 100)}%</span>
-                {' '}of the time.
-              </p>
+                {' '}{t('of the time.')}</p>
             )}
             {spread && (
               <RiskChart percentiles={spread} mean={cost} salePrice={targetPrice?.ex} fmt={(ex) => formatIn(unit, ex)} />
@@ -370,14 +360,13 @@ export const TabletResult: React.FC<{
         {(
           <div className="space-y-2 border-t border-border/60 pt-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              While you roll for that, these can land
-            </h4>
+              {t('While you roll for that, these can land')}</h4>
             <p className="text-xs text-muted-foreground" aria-live="polite">
               {recounting
-                ? 'Recounting with your prices…'
+                ? t('Recounting with your prices…')
                 : anyWatchPriced
-                  ? 'Your prices are counted: the plan fills a tablet holding one of these to four modifiers and sells it, whenever that beats carrying on.'
-                  : 'Type what one of these sells for, and the craft is recounted with you selling it whenever that pays.'}
+                  ? t('Your prices are counted: the plan fills a tablet holding one of these to four modifiers and sells it, whenever that beats carrying on.')
+                  : t('Type what one of these sells for, and the craft is recounted with you selling it whenever that pays.')}
             </p>
             {WATCH_TIERS.map((tier) => {
               // Shown by tier, but `seen` follows the list the solver was given, so each row keeps its
@@ -396,14 +385,12 @@ export const TabletResult: React.FC<{
             })}
             {markov.replay && (
               <p className="text-xs text-muted-foreground">
-                Played out {markov.replay.runs.toLocaleString()} times, following the plan below.
-              </p>
+                {t('Played out')} {markov.replay.runs.toLocaleString()} {t('times, following the plan below.')}</p>
             )}
             <AddWatch tablet={tablet} chosen={chosen} onAdd={(mods) => onWatch({ add: mods })} />
             {hiddenCount > 0 && (
               <button type="button" onClick={() => onWatch({ showHidden: true })} className="text-xs text-muted-foreground underline hover:text-foreground">
-                {hiddenCount} hidden — show {hiddenCount === 1 ? 'it' : 'them'} again
-              </button>
+                {hiddenCount} {t('hidden — show')} {hiddenCount === 1 ? t('it') : t('them')} {t('again')}</button>
             )}
           </div>
         )}

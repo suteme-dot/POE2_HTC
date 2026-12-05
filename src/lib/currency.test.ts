@@ -56,7 +56,7 @@ describe('the unit ladder', () => {
 
   it('says ∞ rather than printing a non-number', () => {
     expect(formatCost(Infinity, rates)).toBe('∞');
-    expect(exactExalts(Infinity)).toBe('unbounded');
+    expect(exactExalts(Infinity)).toBe('上限なし');
   });
 });
 
@@ -130,8 +130,8 @@ describe('formatChance — a percentage until a percentage stops reading', () =>
   // THE string this was built for. `toPrecision(2)` gives up below 1e-7 and emits "3.9e-10%" — the
   // form a 6-mod T1 Wand's chance per attempt actually rendered in.
   it('never emits an exponent', () => {
-    expect(formatChance(3.9e-12)).toBe('1 in 256.4 billion');
-    expect(formatChance(1.9e-7)).toBe('1 in 5.3 million');
+    expect(formatChance(3.9e-12)).toBe('256.4 billion 回に1回');
+    expect(formatChance(1.9e-7)).toBe('5.3 million 回に1回');
     for (const p of [1e-3, 1e-5, 1e-8, 1e-11, 1e-14, 3.9e-12, 1.77e-7]) {
       expect(formatChance(p)).not.toMatch(/e[+-]/);
     }
@@ -139,7 +139,7 @@ describe('formatChance — a percentage until a percentage stops reading', () =>
 
   it('reciprocates without losing the value', () => {
     for (const p of [1e-5, 4.2e-7, 3.9e-12]) {
-      const shown = Number(/1 in ([\d.,]+)/.exec(formatOdds(p))![1]!.replace(/,/g, ''));
+      const shown = Number(/([\d.,]+)/.exec(formatOdds(p))![1]!.replace(/,/g, ''));
       const scale = { thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 };
       const word = Object.keys(scale).find((w) => formatOdds(p).includes(w));
       const n = shown * (word ? scale[word as keyof typeof scale] : 1);

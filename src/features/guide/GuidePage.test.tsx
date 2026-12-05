@@ -87,7 +87,7 @@ describe('the guide page', () => {
     const user = userEvent.setup();
     window.location.hash = '#guide';
     render(<GuidePage />);
-    await user.click(screen.getByRole('button', { name: /Back to the app/i }));
+    await user.click(screen.getByRole('button', { name: /アプリに戻る/ }));
     expect(window.location.hash).toBe('');
   });
 

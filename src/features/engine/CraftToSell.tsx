@@ -10,6 +10,7 @@ import { RunPlanView } from '../profit/RunPlan';
 import { ProfitBreakdown } from '../profit/ProfitBreakdown';
 import { GearTradeLink } from './GearTradeLink';
 import { spreadOf } from './CostSpread';
+import { t } from '../../i18n/index.ts';
 
 /**
  * What one played-out craft spends, line by line: the white base it starts from, then every move the
@@ -21,7 +22,7 @@ export function spendLines(markov: EngineMarkovResult): CostLine[] | undefined {
   if (!replay) return undefined;
   const lines: CostLine[] = replay.spendByMove.map((m) => ({ name: m.label, count: m.count, each: m.spent / m.count, total: m.spent }));
   if (markov.restartCost !== undefined) {
-    lines.push({ name: 'The white base you start from', count: 1, each: markov.restartCost, total: markov.restartCost });
+    lines.push({ name: t('The white base you start from'), count: 1, each: markov.restartCost, total: markov.restartCost });
   }
   return lines.sort((a, b) => b.total - a.total);
 }
@@ -66,40 +67,35 @@ const CraftToSell: React.FC<{
   return (
     <div className="space-y-2">
       <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-        Or buy it already made — every modifier at the tier you asked or better:
-        <GearTradeLink
+        {t('Or buy it already made — every modifier at the tier you asked or better:')}<GearTradeLink
           data={engine.data} league={priceBasis(engine).league} baseId={solvedFor.baseId}
           slots={slotsOfTargets(solvedFor.targets)} rarity="nonunique" label="the finished item"
         />
       </p>
       <p className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-        <span>Crafting it to sell? It sells for</span>
+        <span>{t('Crafting it to sell? It sells for')}</span>
         <PriceBox key={saleKey} unit={pickUnit(spend, rates)} units={priceUnits(rates)} price={sale} onPrice={onSale} label="What the finished item sells for" />
       </p>
       {saleEx !== undefined && markov.bound !== 'exact' && (
         // A bound is not a cost to subtract: against a floor a loss can read as a profit, and against a
         // ceiling a profit as a loss.
         <p className="text-xs text-muted-foreground">
-          The cost above is only a bound, so this cannot say yet whether crafting it pays — raise Search
-          effort to settle it.
-        </p>
+          {t('The cost above is only a bound, so this cannot say yet whether crafting it pays — raise Search effort to settle it.')}</p>
       )}
       {saleEx !== undefined && markov.bound === 'exact' && (
         <>
           <ProfitVerdict spend={spend} salePrice={saleEx} salesOnWay={0} fmt={fmt} noun="item" />
           {!fromWhite && (
-            <p className="text-[11px] text-muted-foreground">The carved base you start from is not counted: add what it cost you.</p>
+            <p className="text-[11px] text-muted-foreground">{t('The carved base you start from is not counted: add what it cost you.')}</p>
           )}
           {replay && spread && lines ? (
             <>
               <p className="text-sm">
-                One craft pays for itself{' '}
-                <strong className="tabular-nums">{Math.round(shareWithin(spread, saleEx) * 100)}%</strong> of the time —
-                how often a craft costs less than the {fmt(saleEx)} it sells for.
-              </p>
+                {t('One craft pays for itself')}{' '}
+                <strong className="tabular-nums">{Math.round(shareWithin(spread, saleEx) * 100)}%</strong> {t('of the time — how often a craft costs less than the ')}{fmt(saleEx)} {t('it sells for.')}</p>
               {plan && <RunPlanView plan={plan.plan} perCraft={plan.perCraft} fmt={fmt} noun={['item', 'items']} />}
               <ProfitBreakdown
-                spend={lines} get={[{ name: 'The item you asked for', count: 1, each: saleEx, total: saleEx }]}
+                spend={lines} get={[{ name: t('The item you asked for'), count: 1, each: saleEx, total: saleEx }]}
                 exactSpend={spend} runs={replay.runs} stdErr={replay.stdErr} fmt={fmt} noun="an item"
                 about={fromWhite
                   ? 'starting from a white base and ending on the item you asked for.'
@@ -108,8 +104,7 @@ const CraftToSell: React.FC<{
             </>
           ) : !markov.replayReason && (
             <p className="text-xs text-muted-foreground">
-              Play it out, above, to see how often one craft pays for itself and how many to craft.
-            </p>
+              {t('Play it out, above, to see how often one craft pays for itself and how many to craft.')}</p>
           )}
         </>
       )}

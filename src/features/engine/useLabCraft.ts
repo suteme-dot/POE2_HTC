@@ -22,6 +22,7 @@ import { craftSig } from '../../lib/craftAlong';
 import { gearPriceKey, gearPrices, type PriceEntry, type TypedPrice } from '../../lib/typedPrices';
 import { slotsOfTargets } from '../../lib/gearTrade';
 import { targetsAt, type StarterRecipe } from '../../lib/starterRecipes';
+import { t } from '../../i18n/index.ts';
 
 /** What a craft is, as the fields hold it: what `jobFor` builds a solve from. */
 interface CraftFields {
@@ -339,11 +340,11 @@ export function useLabCraft(engine: Engine | null) {
     const url = shareUrl();
     try {
       await navigator.clipboard.writeText(url);
-      toast.success('Link copied', { description: 'It reproduces this base, targets, tiers and budget.' });
+      toast.success(t('Link copied'), { description: t('It reproduces this base, targets, tiers and budget.') });
     } catch {
       // Clipboard is permission-gated and unavailable over plain http on some browsers — still give
       // them the link rather than failing silently.
-      toast.message('Copy this link', { description: url });
+      toast.message(t('Copy this link'), { description: url });
     }
   };
 
@@ -352,17 +353,23 @@ export function useLabCraft(engine: Engine | null) {
   // A planner that declined scored nothing, so it must not be announced as one whose every route scored
   // zero — the same distinction FrontierView draws on screen, heard the same way.
   const outcome = !result ? '' : result.frontier.length === 0
-    ? (result.reason ? 'No step-by-step route for this craft.' : 'No achievable plan — every route scored zero.')
-    : `${result.frontier.length} plan${result.frontier.length === 1 ? '' : 's'} found.`
+    ? (result.reason ? t('No step-by-step route for this craft.') : t('No achievable plan — every route scored zero.'))
+    : (result.frontier.length === 1
+        ? t('{n} plan found.', { n: result.frontier.length })
+        : t('{n} plans found.', { n: result.frontier.length }))
       + (() => {
         // Whatever the top card says, said the same way. This is the one channel a screen-reader user
         // cannot check against the cards, so it must not make a claim the cards have stopped making —
         // it announced "Best value: …" long after that badge was withdrawn from the dearest plan.
         const best = result.frontier.at(-1); // the frontier ends surest; the cards lead with it
         if (!best) return '';
-        return ` Likeliest: ${formatChance(best.probability)} per attempt.`;
+        return t(' Likeliest: {odds} per attempt.', { odds: formatChance(best.probability) });
       })()
-      + (alts ? ` ${alts.rows.length} budget alternative${alts.rows.length === 1 ? '' : 's'} listed.` : '');
+      + (alts
+        ? (alts.rows.length === 1
+          ? t(' {n} budget alternative listed.', { n: alts.rows.length })
+          : t(' {n} budget alternatives listed.', { n: alts.rows.length }))
+        : '');
 
   // Clear the whole craft (targets, tier picks, fractured marks, free slots, results) — keeps the base +
   // item level. Free slots are part of the target (`clearCraft`): a starter recipe's, left behind, kept

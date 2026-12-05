@@ -19,16 +19,16 @@ const alts = alternatives(eng, 'Wands', 82, hard, 30);
 describe('AlternativesView', () => {
   it('renders a row per alternative, headed by the budget', () => {
     render(<AlternativesView alts={alts} budget={30} />);
-    expect(screen.getByText(/Closest crafts for 30 ex/i)).toBeInTheDocument();
-    expect(screen.getAllByTitle(/Show the cheapest way to reach this item/i)).toHaveLength(alts.rows.length);
+    expect(screen.getByText(/最も近いクラフト：/)).toBeInTheDocument();
+    expect(screen.getAllByTitle(/このアイテムに到達する最安の方法を表示/)).toHaveLength(alts.rows.length);
   });
 
   it('marks the exact target and the best fit, and shows the odds of each', () => {
     render(<AlternativesView alts={alts} budget={30} />);
-    expect(screen.getByText('your target')).toBeInTheDocument();
-    expect(screen.getByText('best fit')).toBeInTheDocument();
+    expect(screen.getByText('目標')).toBeInTheDocument();
+    expect(screen.getByText('最適')).toBeInTheDocument();
     // Every row states an "in budget" chance.
-    expect(screen.getAllByText('in budget')).toHaveLength(alts.rows.length);
+    expect(screen.getAllByText('予算内')).toHaveLength(alts.rows.length);
   });
 
   it('shows the mods you keep, with their tier and roll range', () => {
@@ -42,7 +42,7 @@ describe('AlternativesView', () => {
     const dropped = alts.rows.find((r) => r.dropped > 0);
     expect(dropped, 'a 30ex budget forces a drop somewhere on this frontier').toBeDefined();
     render(<AlternativesView alts={alts} budget={30} />);
-    const chip = screen.getAllByTitle(/^Dropped: you give up/)[0]!;
+    const chip = screen.getAllByTitle(/^除外：/)[0]!;
     expect(chip).toHaveTextContent('✗');
     expect(within(chip).getByText(dropped!.slots.find((s) => s.kind === 'dropped')!.text)).toHaveClass('line-through');
   });
@@ -51,7 +51,7 @@ describe('AlternativesView', () => {
     const swapped = alts.rows.find((r) => r.swapped > 0);
     if (!swapped) return; // the swap classes can be dominated at some budgets; the drop test carries the load
     render(<AlternativesView alts={alts} budget={30} />);
-    const chip = screen.getAllByTitle(/^Swapped: /)[0]!;
+    const chip = screen.getAllByTitle(/^入れ替え: /)[0]!;
     expect(chip).toHaveTextContent('⇄');
     expect(chip.getAttribute('title')).toMatch(/→/);
   });
@@ -60,14 +60,14 @@ describe('AlternativesView', () => {
     const user = userEvent.setup();
     render(<AlternativesView alts={alts} budget={30} />);
     expect(screen.queryByText(/Transmut/)).not.toBeInTheDocument();
-    await user.click(screen.getAllByTitle(/Show the cheapest way to reach this item/i)[0]!);
-    expect(screen.getByText(/chance of getting there for ≤ 30 ex/)).toBeInTheDocument();
+    await user.click(screen.getAllByTitle(/このアイテムに到達する最安の方法を表示/)[0]!);
+    expect(screen.getByText(/到達できる確率（コスト ≤/)).toBeInTheDocument();
     expect(screen.getAllByText(/Transmut|Exalted|Chaos|Alchemy|Regal|Augment/).length).toBeGreaterThan(0);
   });
 
   it('flags a capped search instead of implying the list is exhaustive', () => {
     render(<AlternativesView alts={{ ...alts, truncated: true }} budget={30} />);
-    expect(screen.getByText('stopped early')).toBeInTheDocument();
+    expect(screen.getByText('途中で停止')).toBeInTheDocument();
   });
 
   it('shows a bracket, not a point, when the odds are not exact', () => {
@@ -88,7 +88,7 @@ describe('AlternativesView — the empty frontier', () => {
   it('says something instead of vanishing', () => {
     const { container } = render(<AlternativesView alts={empty} budget={5} />);
     expect(container.textContent?.trim()).not.toBe('');
-    expect(screen.getByText(/No craftable alternative found/i)).toBeInTheDocument();
+    expect(screen.getByText(/クラフト可能な代替案は見つかりませんでした/)).toBeInTheDocument();
   });
 
   // The reason matters. Row 0 is the exact target and enters the frontier with bestP = -Infinity, so it
@@ -98,7 +98,7 @@ describe('AlternativesView — the empty frontier', () => {
   it('does not blame the budget', () => {
     const { container } = render(<AlternativesView alts={empty} budget={5} />);
     const text = (container.textContent ?? '').replace(/\s+/g, ' ');
-    expect(text).toMatch(/isn’t about the 5 ex/i);
+    expect(text).toMatch(/これは次に関するものではありません/);
     expect(text).not.toMatch(/nothing fits|too low|raise your budget|afford/i);
   });
 
@@ -106,7 +106,7 @@ describe('AlternativesView — the empty frontier', () => {
     const { container } = render(<AlternativesView alts={empty} budget={5} />);
     const text = (container.textContent ?? '').replace(/\s+/g, ' ');
     expect(text).not.toMatch(/is impossible/i);
-    expect(text).toMatch(/route the planner doesn’t explore/i);
+    expect(text).toMatch(/プランナーが探索しないルート/);
   });
 
   // The claim the message above rests on, checked against the real engine rather than assumed.
@@ -129,8 +129,8 @@ describe('AlternativesView — what an expanded plan may claim', () => {
   it('says what one clean run does, and no free-restart total', async () => {
     const user = userEvent.setup();
     render(<AlternativesView alts={alts} budget={30} />);
-    await user.click(screen.getAllByTitle(/Show the cheapest way to reach this item/i)[0]!);
-    expect(screen.getByText(/One clean run lands/)).toBeInTheDocument();
+    await user.click(screen.getAllByTitle(/このアイテムに到達する最安の方法を表示/)[0]!);
+    expect(screen.getByText(/順調に進んだ1回で到達するのは/)).toBeInTheDocument();
     expect(screen.queryByText(/expected/)).toBeNull();
     expect(screen.queryByText(/attempts/)).toBeNull();
   });
@@ -145,7 +145,7 @@ describe('AlternativesView — what an expanded plan may claim', () => {
       rows: alts.rows.map((r) => ({ ...r, plan: { ...r.plan, expected: 1e12, perAttempt: 12 } })),
     };
     render(<AlternativesView alts={astronomical} budget={500} rates={rates} />);
-    expect(screen.getByText(/Closest crafts for 500 ex/i)).toBeInTheDocument();
+    expect(screen.getByText(/最も近いクラフト：/)).toBeInTheDocument();
     expect(screen.queryByText(/Closest crafts for .* div/i)).toBeNull();
   });
 });

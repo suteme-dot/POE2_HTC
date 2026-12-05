@@ -62,7 +62,7 @@ describe('the panel', () => {
 
   it('shows the report in a labelled, copyable box and offers both channels', async () => {
     render(<ReportProblem version="9.9.9" open onClose={() => {}} />);
-    const box = await screen.findByRole('textbox', { name: /paste it into Discord or GitHub/i });
+    const box = await screen.findByRole('textbox', { name: /Discord または GitHub に貼り付け/ });
     expect((box as HTMLTextAreaElement).value).toContain('POE2HTC v9.9.9');
     expect((box as HTMLTextAreaElement).value).toContain('Workspace: http');
     // Discord needs no account, so it must be offered alongside GitHub rather than instead of it.
@@ -80,8 +80,8 @@ describe('the panel', () => {
       value: { writeText: () => Promise.reject(new Error('blocked')) },
     });
     render(<ReportProblem version="9.9.9" open onClose={() => {}} />);
-    await user.click(screen.getByRole('button', { name: /Copy report/i }));
+    await user.click(screen.getByRole('button', { name: /レポートをコピー/ }));
     // The box is still there with the text in it — nothing was lost.
-    expect(await screen.findByRole('textbox', { name: /paste it/i })).toBeInTheDocument();
+    expect(await screen.findByRole('textbox', { name: /貼り付け/ })).toBeInTheDocument();
   });
 });

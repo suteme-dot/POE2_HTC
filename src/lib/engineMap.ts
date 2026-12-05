@@ -15,6 +15,7 @@ import type {
   EngineAlternatives, EngineMarkovResult, EnginePolicyEdge, EnginePolicyNode, ExistingItem, PolicyMod,
   TargetInput, AltTargetInput,
 } from './engineTypes.ts';
+import { t } from '../i18n/index.ts';
 
 // ── Labels ────────────────────────────────────────────────────────────────────
 
@@ -48,12 +49,12 @@ const CURRENCY_LABEL: Record<Exclude<PlanStep['currency'], 'throwaway'>, string>
 
 function tierLabel(display: number, tierCount: number, name: string, ilvl: number, range: string): string {
   const head = display === tierCount ? `T${display} · any` : `T${display}`;
-  return `${head} · ${name} · ilvl ${ilvl}${range}`;
+  return t('{head} · {name} · ilvl {ilvl}{range}', { head: head, name: name, ilvl: ilvl, range: range });
 }
 
 /** Essence mods label their tiers by essence level (the tier name already says "Greater Essence of …"). */
 function essenceTierLabel(name: string, ilvl: number, range: string): string {
-  return `${name} · ilvl ${ilvl}${range}`;
+  return t('{name} · ilvl {ilvl}{range}', { name: name, ilvl: ilvl, range: range });
 }
 
 // ── Mod listing ─────────────────────────────────────────────────────────────
@@ -68,16 +69,16 @@ function essenceTierLabel(name: string, ilvl: number, range: string): string {
  */
 export function modSourceLabel(source: EngineMod['source']): string {
   switch (source) {
-    case 'perfect': return ' · Perfect Essence';
+    case 'perfect': return t(' · Perfect Essence');
     // An Alloy shares the Perfect Essence's mechanic and nothing else a player would recognise: it is
     // its own currency, with its own name and its own market (3.6 ex to 2,261 ex, against the flat
     // 4.331 every one of them used to be charged).
-    case 'alloy': return ' · Alloy';
-    case 'essence': return ' · Essence only';
-    case 'desecrated': return ' · Desecrated';
+    case 'alloy': return t(' · Alloy');
+    case 'essence': return t(' · Essence only');
+    case 'desecrated': return t(' · Desecrated');
     // Generic, because the rune's NAME is on the mod (`EngineMod.rune`) and this is keyed by source
     // alone. A picker that wants "· Thrud's Might" reads the name from there.
-    case 'rune': return ' · Rune';
+    case 'rune': return t(' · Rune');
     case 'normal': return '';
   }
 }
@@ -182,7 +183,7 @@ export function toAltTargets(data: PatchData, targets: readonly AltTargetInput[]
 /** Turn a UI item description into the engine's ItemState (looks up mods, records their tier ilvl). */
 export function buildItemState(data: PatchData, item: ExistingItem): ItemState {
   const raw = data.bases.get(item.baseId);
-  if (!raw) throw new Error(`Unknown base: ${item.baseId}`);
+  if (!raw) throw new Error(t('Unknown base: {v0}', { v0: item.baseId }));
   // Socketed runes change what the item can hold, and every planner reads those limits off the base —
   // so they are applied HERE, once, rather than at each of the four call sites that build an item state.
   const base = withRunes(raw, item.runes ?? []);
@@ -214,16 +215,16 @@ export function buildItemState(data: PatchData, item: ExistingItem): ItemState {
 export function addBlockedReason(data: PatchData, state: ItemState, mod: Mod): string {
   const onSide = mod.type === 'prefix' ? state.prefixes.length : state.suffixes.length;
   const cap = state.rarity === 'magic' ? 1 : 3;
-  if (onSide >= cap) return `the ${mod.type} side is full`;
-  if (!familyAvailable(data, state, mod)) return `its “${mod.family}” family is already on the item`;
+  if (onSide >= cap) return t('the {v0} side is full', { v0: mod.type });
+  if (!familyAvailable(data, state, mod)) return t('its “{v0}” family is already on the item', { v0: mod.family });
   // A carved or essence-only mod IS craftable on this base — just not by the orb being asked about.
   // The catch-all below said "it can’t roll on this base", which is false for these three and sends
   // the player looking for a different base instead of a different currency. Name the currency that
   // can place it; that is the whole answer.
-  if (mod.source === 'desecrated') return 'only a Desecration can add it';
-  if (mod.source === 'perfect_essence') return 'only a Perfect Essence can add it';
-  if (mod.source === 'essence') return 'only an Essence can add it';
-  return 'it can’t roll on this base';
+  if (mod.source === 'desecrated') return t('only a Desecration can add it');
+  if (mod.source === 'perfect_essence') return t('only a Perfect Essence can add it');
+  if (mod.source === 'essence') return t('only an Essence can add it');
+  return t('it can’t roll on this base');
 }
 
 // ── Frontier / alternatives mapping ───────────────────────────────────────────
@@ -237,7 +238,7 @@ export function mapFrontier(data: PatchData, res: ParetoResult, poolAssumed = fa
       (s.currency === 'throwaway' ? [[s.throwaway.id, s.throwaway.side] as const] : [])));
     const removed = (id: string): string => {
       const side = throwaways.get(id);
-      return side === undefined ? text(id) : `the throwaway ${side}`;
+      return side === undefined ? text(id) : t('the throwaway {side}', { side: side });
     };
     return {
     probability: plan.probability,
@@ -355,15 +356,15 @@ function actionLabel(data: PatchData, action: McAction): string {
   if (action.currency === 'exalt') {
     const sideLabel = action.side === 'prefix' ? 'Sinistral' : action.side === 'suffix' ? 'Dextral' : null;
     const strengthLabel = action.strength === 'base' ? null : action.strength === 'greater' ? 'Greater' : 'Perfect';
-    if (sideLabel && strengthLabel) return `Exalt (${sideLabel}, ${strengthLabel})`;
-    if (sideLabel) return `Exalt (${sideLabel})`;
-    if (strengthLabel) return `Exalt (${strengthLabel})`;
+    if (sideLabel && strengthLabel) return t('Exalt ({sideLabel}, {strengthLabel})', { sideLabel: sideLabel, strengthLabel: strengthLabel });
+    if (sideLabel) return t('Exalt ({sideLabel})', { sideLabel: sideLabel });
+    if (strengthLabel) return t('Exalt ({strengthLabel})', { strengthLabel: strengthLabel });
     return 'Exalt';
   }
   if (action.currency === 'annul') {
-    if (action.light) return 'Annul (Omen of Light)';
+    if (action.light) return t('Annul (Omen of Light)');
     const sideLabel = action.side === 'prefix' ? 'Sinistral' : action.side === 'suffix' ? 'Dextral' : null;
-    return sideLabel ? `Annul (${sideLabel})` : 'Annul';
+    return sideLabel ? t('Annul ({sideLabel})', { sideLabel: sideLabel }) : 'Annul';
   }
   if (action.currency === 'desecrate') {
     const sideLabel = action.side === 'prefix' ? 'Sinistral' : action.side === 'suffix' ? 'Dextral' : null;
@@ -375,7 +376,7 @@ function actionLabel(data: PatchData, action: McAction): string {
     const grade = action.ancient ? 'Ancient' : null;
     const echoes = action.echoes ? 'Omen of Abyssal Echoes' : null;
     const parts = [grade, boss, sideLabel, echoes].filter((x): x is string => x !== null);
-    return parts.length > 0 ? `Desecrate (${parts.join(', ')})` : 'Desecrate';
+    return parts.length > 0 ? t('Desecrate ({v0})', { v0: parts.join(', ') }) : 'Desecrate';
   }
   if (action.currency === 'transmute' || action.currency === 'augment' || action.currency === 'regal') {
     const name = action.currency === 'transmute' ? 'Transmute'
@@ -388,7 +389,7 @@ function actionLabel(data: PatchData, action: McAction): string {
   if (action.currency === 'restart') return 'Start over with a new base';
   if (action.currency === 'perfect-essence') {
     const sideLabel = action.side === 'prefix' ? 'Sinistral' : action.side === 'suffix' ? 'Dextral' : null;
-    return sideLabel ? `Perfect Essence (${sideLabel})` : 'Perfect Essence';
+    return sideLabel ? t('Perfect Essence ({sideLabel})', { sideLabel: sideLabel }) : 'Perfect Essence';
   }
   // A regular Essence is bought BY NAME, and the name is the tier: an essence mod's tiers are its
   // levels, so `tiers[tierIndex].name` is literally "Greater Essence of Alacrity" — the thing the
@@ -400,7 +401,7 @@ function actionLabel(data: PatchData, action: McAction): string {
   }
   // The Omen of Whittling, named in full as the step planners name it: "+ Whittling" alone would not say
   // which orb it modifies. The true cost plays it only when asked (`MarkovOptions.whittling`, OFF today).
-  if (action.currency === 'chaos' && action.whittling) return 'Chaos + Omen of Whittling';
+  if (action.currency === 'chaos' && action.whittling) return t('Chaos + Omen of Whittling');
   return 'Chaos';
 }
 

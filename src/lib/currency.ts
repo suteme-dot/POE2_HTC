@@ -7,6 +7,8 @@
 // is the small one, so no precision is lost. It is the wrong unit to READ once the numbers get big.
 // "8,219,067 ex" is a wall of digits; the same figure as Divine Orbs is a quantity a player can picture.
 
+import { t } from '../i18n/index.ts';
+
 /** Exchange rates from the price sheet, in exalts per unit. Absent ⇒ no ladder, everything in exalts. */
 export interface Rates {
   readonly chaos?: number;
@@ -95,8 +97,9 @@ function round(x: number): string {
 
 /** Format one cost in the view's chosen unit. */
 export function formatIn(unit: CostUnit, exalts: number): string {
-  if (!Number.isFinite(exalts)) return '∞';
-  return `${round(exalts / unit.perExalt)} ${unit.label}`;
+  if (!Number.isFinite(exalts)) return t('∞');
+  // The unit word (ex, chaos, div) is a currency name and stays as given.
+  return t('{n} {unit}', { n: round(exalts / unit.perExalt), unit: unit.label });
 }
 
 /**
@@ -104,8 +107,8 @@ export function formatIn(unit: CostUnit, exalts: number): string {
  * the precise number stays one hover away rather than being thrown out.
  */
 export function exactExalts(exalts: number): string {
-  if (!Number.isFinite(exalts)) return 'unbounded';
-  return `${exalts.toLocaleString('en', { maximumFractionDigits: 2 })} exalt-equivalents`;
+  if (!Number.isFinite(exalts)) return t('unbounded');
+  return t('{n} exalt-equivalents', { n: exalts.toLocaleString('en', { maximumFractionDigits: 2 }) });
 }
 
 /** Convenience for a single number with no sibling values to stay comparable with. */
@@ -124,7 +127,7 @@ export function formatCost(exalts: number, rates?: Rates): string {
  */
 export function formatBoundedCost(bound: 'exact' | 'lower' | 'upper', exalts: number, rates?: Rates): string {
   const n = formatCost(exalts, rates);
-  return bound === 'exact' ? n : bound === 'lower' ? `≥ ${n}` : `≤ ${n}`;
+  return bound === 'exact' ? n : bound === 'lower' ? t('≥ {n}', { n }) : t('≤ {n}', { n });
 }
 
 // ── Counts and chances ───────────────────────────────────────────────────────
@@ -142,7 +145,7 @@ export function formatBoundedCost(bound: 'exact' | 'lower' | 'upper', exalts: nu
  * spreadsheet rather than a player.
  */
 export function formatCount(n: number): string {
-  if (!Number.isFinite(n)) return '∞';
+  if (!Number.isFinite(n)) return t('∞');
   if (n < 1000) return n.toFixed(1);
   if (n < 1e6) return Math.round(n).toLocaleString('en');
   return magnitude(n);
@@ -157,7 +160,7 @@ export function formatCount(n: number): string {
  * the idiom the game's own drop rates are already discussed in.
  */
 export function formatOdds(p: number): string {
-  return `1 in ${formatCount(1 / p)}`;
+  return t('1 in {n}', { n: formatCount(1 / p) });
 }
 
 /** Where a percentage stops being legible and `formatChance` hands over to `formatOdds`. */
@@ -172,8 +175,8 @@ const ODDS_BELOW_PCT = 0.01;
  */
 export function formatChance(p: number): string {
   const pct = p * 100;
-  if (pct >= 1) return `${pct.toFixed(2)}%`;
-  if (pct >= ODDS_BELOW_PCT) return `${pct.toFixed(3)}%`;
-  if (p <= 0) return '0%';
+  if (pct >= 1) return t('{n}%', { n: pct.toFixed(2) });
+  if (pct >= ODDS_BELOW_PCT) return t('{n}%', { n: pct.toFixed(3) });
+  if (p <= 0) return t('0%');
   return formatOdds(p);
 }

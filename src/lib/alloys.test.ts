@@ -107,13 +107,13 @@ describe('Alloys — the rule that had to be preserved on purpose', () => {
   it('still refuses a second crafted modifier when the first is an Alloy', () => {
     const a = mod('a', 'alloy');
     const b = mod('b', 'perfect');
-    expect(whyNotAdd(b, [{ modId: 'a', tierDisplay: 1 }], byId(a, b))).toMatch(/one crafted modifier/i);
+    expect(whyNotAdd(b, [{ modId: 'a', tierDisplay: 1 }], byId(a, b))).toMatch(/crafted modifier は1つ/);
   });
 
   it('refuses an Alloy on top of a regular essence too', () => {
     const e = mod('e', 'essence');
     const a = mod('a', 'alloy');
-    expect(whyNotAdd(a, [{ modId: 'e', tierDisplay: 1 }], byId(e, a))).toMatch(/one crafted modifier/i);
+    expect(whyNotAdd(a, [{ modId: 'e', tierDisplay: 1 }], byId(e, a))).toMatch(/crafted modifier は1つ/);
   });
 
   it('allows an Alloy beside an ordinary mod', () => {

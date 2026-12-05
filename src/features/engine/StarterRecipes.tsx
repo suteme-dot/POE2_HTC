@@ -4,6 +4,7 @@ import { STARTER_RECIPES, modWords, targetsAt, type StarterRecipe } from '../../
 import { STOP_LINE } from '../../lib/foundUses';
 import { FOCUS_RING, selectCls } from './ui';
 import type { LabCraft } from './useLabCraft';
+import { t } from '../../i18n/index.ts';
 
 /** The highest item level any recipe is offered at: above it, the build-type crafts are the ones to try. */
 const LAST_LEVEL = Math.max(...STARTER_RECIPES.map((r) => r.levels.to));
@@ -20,17 +21,19 @@ const WEAPONS: readonly { readonly weapon: string; readonly recipes: readonly St
   for (const r of STARTER_RECIPES) by.set(r.weapon, [...(by.get(r.weapon) ?? []), r]);
   return [...by].map(([weapon, recipes]) => ({ weapon, recipes }));
 })();
-const GRADE_LABEL: Record<StarterRecipe['grade'], string> = { easy: 'Easy', better: 'Better' };
+const GRADE_LABEL: Record<StarterRecipe['grade'], string> = { easy: t('Easy'), better: t('Better') };
 
 /** "Uses 1–7 bases on average" — the recipe's measured range (`StarterRecipe.bases`). */
-const basesLine = ({ from, to }: StarterRecipe['bases']): string =>
-  `Uses ${from === to ? from : `${from}–${to}`} base${to === 1 ? '' : 's'} on average`;
+const basesLine = ({ from, to }: StarterRecipe['bases']): string => {
+  const n = from === to ? String(from) : `${from}–${to}`;
+  return to === 1 ? t('Uses {n} base on average', { n }) : t('Uses {n} bases on average', { n });
+};
 
 /** Why a recipe cannot be loaded at `level`, or null when it can. */
 const whyNot = (r: StarterRecipe, level: number, offered: boolean): string | null =>
-  level < r.levels.from ? `From item level ${r.levels.from}`
-    : level > r.levels.to ? `Up to item level ${r.levels.to}`
-      : offered ? null : 'Not offered at this item level';
+  level < r.levels.from ? t('From item level {n}', { n: r.levels.from })
+    : level > r.levels.to ? t('Up to item level {n}', { n: r.levels.to })
+      : offered ? null : t('Not offered at this item level');
 
 /**
  * The Starter chip's panel: a first weapon crafted from currency that drops, on a white base the player
@@ -59,12 +62,9 @@ const StarterRecipes: React.FC<{ lab: LabCraft }> = ({ lab }) => {
   return (
     <div className="space-y-3">
       <p className="text-xs text-muted-foreground">
-        A first weapon you can make from currency you find — no trading. Find a white (Normal) base of the
-        weapon, type its item level, pick your weapon and a recipe. The plan is worked out on what drops,
-        not on trade prices.
-      </p>
+        {t('A first weapon you can make from currency you find — no trading. Find a white (Normal) base of the weapon, type its item level, pick your weapon and a recipe. The plan is worked out on what drops, not on trade prices.')}</p>
       <label className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Item level of your base</span>
+        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('Item level of your base')}</span>
         <input
           type="number" inputMode="numeric" min={1} max={100} value={shown}
           onChange={(e) => {
@@ -79,14 +79,13 @@ const StarterRecipes: React.FC<{ lab: LabCraft }> = ({ lab }) => {
           fact it cannot point to is not one to state. */}
       <p className="text-xs font-medium">{STOP_LINE}</p>
       {level === null ? (
-        <p className="text-xs text-amber-700 dark:text-amber-300">Type the item level of your base, from 1 to 100.</p>
+        <p className="text-xs text-amber-700 dark:text-amber-300">{t('Type the item level of your base, from 1 to 100.')}</p>
       ) : level > LAST_LEVEL && (
         <p className="text-xs text-amber-700 dark:text-amber-300">
-          No starter recipe goes above item level {LAST_LEVEL}. For a base this high, pick a build type above.
-        </p>
+          {t('No starter recipe goes above item level')} {LAST_LEVEL}{t('. For a base this high, pick a build type above.')}</p>
       )}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span id={weaponLabel} className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Your weapon</span>
+        <span id={weaponLabel} className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('Your weapon')}</span>
         <div role="group" aria-labelledby={weaponLabel} className="inline-flex flex-wrap rounded-md border border-border bg-muted/40 p-0.5 text-sm">
           {WEAPONS.map((w) => (
             <button
@@ -105,7 +104,7 @@ const StarterRecipes: React.FC<{ lab: LabCraft }> = ({ lab }) => {
       <div className="grid gap-3 sm:grid-cols-2">
         {recipes.map((r) => {
           const at = level === null || !data ? null : targetsAt(data, r, level);
-          const reason = level === null ? 'Type an item level first' : whyNot(r, level, at !== null);
+          const reason = level === null ? t('Type an item level first') : whyNot(r, level, at !== null);
           return (
             <button
               key={r.name}
@@ -129,8 +128,8 @@ const StarterRecipes: React.FC<{ lab: LabCraft }> = ({ lab }) => {
                 <React.Fragment key={s.words}>
                   {' '}
                   <span className="block text-[11px] text-muted-foreground">
-                    {i > 0 && 'and '}
-                    {s.modIds.length === 1 ? s.words : <>{i > 0 ? 'any' : 'Any'} one of: {s.modIds.map(words).join(' · ')}</>}
+                    {i > 0 && t('and ')}
+                    {s.modIds.length === 1 ? s.words : <>{i > 0 ? t('any') : t('Any')} {t('one of:')} {s.modIds.map(words).join(' · ')}</>}
                   </span>
                 </React.Fragment>
               ))}
@@ -141,8 +140,7 @@ const StarterRecipes: React.FC<{ lab: LabCraft }> = ({ lab }) => {
               {reason === null && at !== null && at.dropped.length > 0 && (<>
                 {' '}
                 <span className="block text-[11px] text-amber-700 dark:text-amber-300">
-                  Item level {level} cannot roll {at.dropped.map(words).join(' or ')} yet, so it is left out.
-                </span>
+                  {t('Item level')} {level} {t('cannot roll')} {at.dropped.map(words).join(' or ')} {t('yet, so it is left out.')}</span>
               </>)}
             </button>
           );

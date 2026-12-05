@@ -1,6 +1,7 @@
 import React from 'react';
 import { cn } from '../../lib/utils';
 import type { CostLine } from '../../lib/profit';
+import { t } from '../../i18n/index.ts';
 
 // A move a craft plays only now and then still gets its line — a rare Perfect Exalt can be a real share
 // of the bill — so a count too small for two decimals says so rather than rounding to "0".
@@ -42,9 +43,9 @@ export const ProfitBreakdown: React.FC<{
       <thead>
         <tr className="text-left text-muted-foreground">
           <th className="pb-1 font-normal">{title}</th>
-          <th className="pb-1 text-right font-normal">How many</th>
-          <th className="pb-1 text-right font-normal">Each</th>
-          <th className="pb-1 text-right font-normal">Total</th>
+          <th className="pb-1 text-right font-normal">{t('How many')}</th>
+          <th className="pb-1 text-right font-normal">{t('Each')}</th>
+          <th className="pb-1 text-right font-normal">{t('Total')}</th>
         </tr>
       </thead>
       <tbody>
@@ -57,7 +58,7 @@ export const ProfitBreakdown: React.FC<{
           </tr>
         ))}
         <tr className="border-t border-border font-semibold">
-          <td className="py-1" colSpan={3}>Total</td>
+          <td className="py-1" colSpan={3}>{t('Total')}</td>
           <td className={cn('py-1 text-right', tone)}>{fmt(total)}</td>
         </tr>
       </tbody>
@@ -66,29 +67,26 @@ export const ProfitBreakdown: React.FC<{
   return (
     <details className="group rounded-lg border border-border/70 bg-background/40 p-3 text-sm">
       <summary className="cursor-pointer select-none font-medium text-muted-foreground group-open:text-foreground">
-        How is this worked out?
-      </summary>
+        {t('How is this worked out?')}</summary>
       <div className="mt-3 space-y-3">
         <p className="text-xs text-muted-foreground">
-          One craft, on average — {runs.toLocaleString('en')} crafts played out following the plan below, each{' '}
-          {about ?? 'starting from a plain tablet and ending on the tablet you asked for, filled to four modifiers.'}
+          {t('One craft, on average —')} {runs.toLocaleString('en')} {t('crafts played out following the plan below, each')}{' '}
+          {about ?? t('starting from a plain tablet and ending on the tablet you asked for, filled to four modifiers.')}
         </p>
         <div className="overflow-x-auto">{table('You spend', spend, spent, 'text-amber-300')}</div>
         {exactSpend !== undefined && (
           <p className="text-xs text-muted-foreground">
-            The crafts played out spent {fmt(spent)} on average; the verdict uses the solver’s exact figure,{' '}
-            {fmt(exactSpend)} — the same plan, without the dice.
-          </p>
+            {t('The crafts played out spent')} {fmt(spent)} {t('on average; the verdict uses the solver’s exact figure,')}{' '}
+            {fmt(exactSpend)} {t('— the same plan, without the dice.')}</p>
         )}
         <div className="overflow-x-auto">{table('You get', get, got, 'text-emerald-300')}</div>
         <p className={cn('font-semibold', profit >= 0 ? 'text-emerald-400' : 'text-amber-400')}>
-          {fmt(got)} − {fmt(verdictSpend)} = {profit >= 0 ? '' : '−'}{fmt(Math.abs(profit))} {profit >= 0 ? 'profit' : 'loss'} {noun}
+          {fmt(got)} − {fmt(verdictSpend)} = {profit >= 0 ? '' : '−'}{fmt(Math.abs(profit))} {profit >= 0 ? t('profit') : t('loss')} {noun}
         </p>
         <p className="text-xs text-muted-foreground">
-          How sure: {runs.toLocaleString('en')} crafts pin the average spend to within ±{fmt(margin)}, 19 times in 20.
-          {' '}{Math.abs(profit) <= margin
-            ? 'The profit is inside that — it could as well be a small loss. Check the prices before counting on it.'
-            : `The ${profit >= 0 ? 'profit' : 'loss'} is bigger than that, so it is not an accident of the dice — it is only as good as the prices you typed.`}
+          {t('How sure:')} {runs.toLocaleString('en')} {t('crafts pin the average spend to within ±')}{fmt(margin)}{t(', 19 times in 20.')}{' '}{Math.abs(profit) <= margin
+            ? t('The profit is inside that — it could as well be a small loss. Check the prices before counting on it.')
+            : t('The {v0} is bigger than that, so it is not an accident of the dice — it is only as good as the prices you typed.', { v0: profit >= 0 ? 'profit' : 'loss' })}
         </p>
       </div>
     </details>

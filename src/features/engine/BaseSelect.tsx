@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import type { EngineBase } from '../../lib/engine';
+import { t } from '../../i18n/index.ts';
 
 // Two-level base picker: a CATEGORY menu (Helmets, Body Armours, Wands, …) plus a VARIANT menu that
 // appears only when the category has attribute variants (the armour/shield Str/Dex/Int splits). Weapons
@@ -106,7 +107,7 @@ export const BaseSelect: React.FC<BaseSelectProps> = ({ bases, value, onChange }
   return (
     <>
       <label className="flex flex-col gap-1">
-        <span className={labelCls}>Base</span>
+        <span className={labelCls}>{t('Base')}</span>
         <select className={`${selectCls} min-w-44`} value={category} onChange={(e) => selectCategory(e.target.value)}>
           {categories.map((c) => <option key={c} value={c}>{categoryLabel(c)}</option>)}
         </select>
@@ -115,7 +116,7 @@ export const BaseSelect: React.FC<BaseSelectProps> = ({ bases, value, onChange }
         // Capped at the row's width: unconstrained, a select is as wide as its longest option, and
         // "Any element · Acrid Wand, Attuned Wand +7" stuck 11px past its card on a phone (2026-11-10).
         <label className="flex flex-col gap-1 min-w-0 max-w-full">
-          <span className={labelCls}>Variant</span>
+          <span className={labelCls}>{t('Variant')}</span>
           <select
             className={`${selectCls} min-w-44 max-w-full`} value={value}
             onChange={(e) => onChange(e.target.value)}

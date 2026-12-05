@@ -12,6 +12,7 @@ import WhatToBuy from './WhatToBuy';
 import { ItemWorth } from './ItemWorth';
 import TrueCostCard from './TrueCostCard';
 import type { ItemCraft } from './useItemCraft';
+import { t } from '../../i18n/index.ts';
 
 /** The Item tab's answers: the true cost of finishing your item, and the step routes behind a disclosure. */
 const ItemResults: React.FC<{ it: ItemCraft }> = ({ it }) => {
@@ -27,8 +28,8 @@ const ItemResults: React.FC<{ it: ItemCraft }> = ({ it }) => {
    */
   const topped = isTopEffort(effort);
   const finishAdvice = topped
-    ? <>This is <strong>{EFFORT_PRESETS[EFFORT_PRESETS.length - 1]!.label}</strong> already — the craft is beyond what the solver can settle.</>
-    : <>Raise <strong>Search effort</strong> and compute again to let it finish.</>;
+    ? <>{t('This is')} <strong>{EFFORT_PRESETS[EFFORT_PRESETS.length - 1]!.label}</strong> {t('already — the craft is beyond what the solver can settle.')}</>
+    : <>{t('Raise')} <strong>{t('Search effort')}</strong> {t('and compute again to let it finish.')}</>;
   return (
     <>
       {/* This panel used to show TWO cost totals and the note described only one of them, labelled
@@ -38,20 +39,14 @@ const ItemResults: React.FC<{ it: ItemCraft }> = ({ it }) => {
           one total left and the note's job changed: not "why do these two numbers differ" but
           "what are the routes below, given they no longer carry one". */}
       <p className="text-[11px] text-muted-foreground px-1">
-        <strong>One total, and a set of routes.</strong> <strong>True expected cost</strong> is the whole
-        answer: a miss leaves you in a worse state and the policy digs out of it in place, taking whatever
-        lands. The step routes below are the simpler view — each is one <em>fixed</em> sequence where every
-        slam must hit a named mod, so they tell you the odds of a clean run and what that run costs, and on a
-        long-shot target they will look far harder than the true cost, because the policy is allowed to adapt
-        and they are not.
-      </p>
+        <strong>{t('One total, and a set of routes.')}</strong> <strong>{t('True expected cost')}</strong> {t('is the whole answer: a miss leaves you in a worse state and the policy digs out of it in place, taking whatever lands. The step routes below are the simpler view — each is one')}<em>{t('fixed')}</em> {t('sequence where every slam must hit a named mod, so they tell you the odds of a clean run and what that run costs, and on a long-shot target they will look far harder than the true cost, because the policy is allowed to adapt and they are not.')}</p>
 
       {stale && <AppUpdatedNotice />}
       {planErr && (
         <Card className="p-4">
           {/* Says "plan", not "craft" — the failure is this planner's, and some of the messages
               underneath are its own restrictions rather than game rules. See docs/copy-audit.md. */}
-          <p className="text-destructive font-medium text-sm">The planner can’t plan this craft</p>
+          <p className="text-destructive font-medium text-sm">{t('The planner can’t plan this craft')}</p>
           <p className="text-sm text-muted-foreground mt-1">{planErr}</p>
         </Card>
       )}
@@ -66,7 +61,7 @@ const ItemResults: React.FC<{ it: ItemCraft }> = ({ it }) => {
           was written for — still showed nothing at all. */}
       {plan && !planErr && markov && !trueCostAnswered && markov.reason && (
         <Card className="p-4">
-          <p className="text-sm font-medium">No true expected cost for this craft</p>
+          <p className="text-sm font-medium">{t('No true expected cost for this craft')}</p>
           <p className="text-sm text-muted-foreground mt-1">{markov.reason}</p>
         </Card>
       )}
@@ -83,15 +78,12 @@ const ItemResults: React.FC<{ it: ItemCraft }> = ({ it }) => {
                   three prefixes, Standard's floor is 5.08e6 against a settled 2.33e7: out by 4.6x,
                   and it settles at ~2.3M sweeps in ~262s, which Exhaustive allows and Standard does
                   not. So the floor is not the answer, and there IS something to do about it. */}
-              ⚠ The solver stopped before this number settled, so it is a <strong>floor</strong> — the
-              real cost is at least this and can be several times it, so don’t read it as an estimate.
-              {' '}{finishAdvice}
+              {t('⚠ The solver stopped before this number settled, so it is a')} <strong>{t('floor')}</strong> {t('— the real cost is at least this and can be several times it, so don’t read it as an estimate.')}{' '}{finishAdvice}
             </p>
           )}
           {engine && solvedFor && (
             <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              Or buy one already made — every modifier at the tier you asked or better:
-              <GearTradeLink
+              {t('Or buy one already made — every modifier at the tier you asked or better:')}<GearTradeLink
                 data={engine.data} league={priceBasis(engine).league} baseId={solvedFor.baseId}
                 slots={slotsOfTargets(solvedFor.targets)} rarity="nonunique" label="the finished item"
               />
@@ -103,14 +95,8 @@ const ItemResults: React.FC<{ it: ItemCraft }> = ({ it }) => {
             {...(engine && solvedFor ? { trade: { data: engine.data, league: priceBasis(engine).league, ...solvedFor } } : {})}
           />
           <p className="text-[11px] text-muted-foreground">
-            The honest average spend to reach this target, playing the optimal policy — it weighs
-            Greater/Perfect Exalts and side omens, and <strong>recovers in place</strong> after a bad roll
-            rather than restarting. The step routes below are the simpler per-plan view: one fixed sequence,
-            priced as though a miss handed you a free replacement item. That makes their cost neither an
-            upper nor a lower bound on this one. <strong>“True” describes the model, not the money</strong>{' '}
-            — it is honest about how crafting actually behaves; the price sheet it is multiplied by is
-            still an estimate.
-          </p>
+            {t('The honest average spend to reach this target, playing the optimal policy — it weighs Greater/Perfect Exalts and side omens, and')}<strong>{t('recovers in place')}</strong> {t('after a bad roll rather than restarting. The step routes below are the simpler per-plan view: one fixed sequence, priced as though a miss handed you a free replacement item. That makes their cost neither an upper nor a lower bound on this one.')}<strong>{t('“True” describes the model, not the money')}</strong>{' '}
+            {t('— it is honest about how crafting actually behaves; the price sheet it is multiplied by is still an estimate.')}</p>
           {engine && <PriceBasisNote basis={priceBasis(engine)} exactOdds={!markov.assumedOdds} assumedFrom={markov.assumedFrom} />}
         </TrueCostCard>
       )}
@@ -121,13 +107,11 @@ const ItemResults: React.FC<{ it: ItemCraft }> = ({ it }) => {
         <FrontierView
           priceBasis={engine ? priceBasis(engine) : undefined}
           result={plan}
-          title="Step-by-step routes (per-plan view)"
+          title={t('Step-by-step routes (per-plan view)')}
           emptyHint={excludedKeys.length > 0 ? (
-            <p>No route avoids the {excludedKeys.length} currenc{excludedKeys.length === 1 ? 'y' : 'ies'} you
-              excluded. Untick some under “Currency I don’t have” to widen the search.</p>
+            <p>{t('No route avoids the')} {excludedKeys.length} {t('currenc')}{excludedKeys.length === 1 ? t('y') : t('ies')} {t('you excluded. Untick some under “Currency I don’t have” to widen the search.')}</p>
           ) : (
-            <p>No route reaches this target from your item — usually the target needs more mods than
-              fit, or a tier gated above the item level.</p>
+            <p>{t('No route reaches this target from your item — usually the target needs more mods than fit, or a tier gated above the item level.')}</p>
           )}
         />
       )}

@@ -42,7 +42,7 @@ describe('a pasted Precursor Tablet', () => {
   it('is not loaded here, and the reader is told where tablets are crafted', () => {
     const r = read(item('12% increased Rarity of Items found in Map', 'Item Class: Tablet\nRarity: Rare\nHavoc Hope\nRitual Tablet'))!;
     expect(r.baseId).toBeUndefined();
-    expect(r.problems).toContain('Ritual Tablet is a Precursor Tablet — craft it on the Tablets tab.');
+    expect(r.problems).toContain('Ritual Tablet は Precursor Tablet です。Tablets タブでクラフトしてください。');
   });
 });
 
@@ -110,7 +110,7 @@ describe('what it will not let you craft', () => {
   it('says so when the base is not in the shipped patch', () => {
     const r = read(item('+219 to Armour', 'Item Class: Bows\nRarity: Rare\nX\nNot A Real Bow'))!;
     expect(r.baseId).toBeUndefined();
-    expect(r.problems.join(' ')).toMatch(/not a base in the 0\.5\.0 data/);
+    expect(r.problems.join(' ')).toMatch(/0\.5\.0のデータにあるベースではありません/);
   });
 });
 

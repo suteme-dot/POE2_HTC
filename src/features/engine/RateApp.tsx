@@ -3,6 +3,7 @@ import { Card } from '../../components/ui/card';
 import { Button } from '../../components/ui/button';
 import { cn } from '../../lib/utils';
 import { BotTrap, MAX_MESSAGE, SendFailed, sendFeedback, startBotCheck, type SendStatus } from './feedbackForm';
+import { t } from '../../i18n/index.ts';
 
 /**
  * "Rate the app" — stars and a few words, straight to the maintainer, with nothing asked of the player.
@@ -41,28 +42,24 @@ const RateApp: React.FC<{ version: string; open: boolean; onClose: () => void }>
   return (
     <Card id={RATE_PANEL_ID} className="p-4 space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-sm font-bold">Rate POE2HTC</h2>
+        <h2 className="text-sm font-bold">{t('Rate POE2HTC')}</h2>
         <button
           onClick={onClose}
           className="text-xs text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
         >
-          Close
-        </button>
+          {t('Close')}</button>
       </div>
 
       {status.kind === 'sent' ? (
         <p role="status" className="text-sm">
-          <strong>Thank you!</strong> It really helps.
-        </p>
+          <strong>{t('Thank you!')}</strong> {t('It really helps.')}</p>
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); if (canSend) void send(); }} className="space-y-3">
           <p className="text-xs text-muted-foreground">
-            <strong className="text-foreground">Your rating helps me a lot</strong> — even just the stars. It tells
-            me what works and what to fix next.
-          </p>
+            <strong className="text-foreground">{t('Your rating helps me a lot')}</strong> {t('— even just the stars. It tells me what works and what to fix next.')}</p>
 
           <fieldset>
-            <legend className="text-xs font-medium">How do you like the app?</legend>
+            <legend className="text-xs font-medium">{t('How do you like the app?')}</legend>
             <div className="mt-1 flex items-center gap-1">
               {STAR_WORDS.map((word, i) => {
                 const n = i + 1;
@@ -82,7 +79,7 @@ const RateApp: React.FC<{ version: string; open: boolean; onClose: () => void }>
                     >
                       ★
                     </span>
-                    <span className="sr-only">{`${n} star${n === 1 ? '' : 's'} — ${word}`}</span>
+                    <span className="sr-only">{t('{n} star{v1} — {word}', { n: n, v1: n === 1 ? '' : 's', word: word })}</span>
                   </label>
                 );
               })}
@@ -92,14 +89,14 @@ const RateApp: React.FC<{ version: string; open: boolean; onClose: () => void }>
 
           <label className="block space-y-1">
             <span className="text-xs font-medium">
-              What’s good, and what isn’t? <span className="font-normal text-muted-foreground">(optional)</span>
+              {t('What’s good, and what isn’t?')} <span className="font-normal text-muted-foreground">{t('(optional)')}</span>
             </span>
             <textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               maxLength={MAX_MESSAGE}
               rows={4}
-              placeholder="What you liked, what confused you, what’s missing…"
+              placeholder={t('What you liked, what confused you, what’s missing…')}
               className="w-full rounded-md border border-input bg-background p-2 text-xs focus:outline-none focus:ring-2 focus:ring-ring"
             />
           </label>
@@ -108,11 +105,10 @@ const RateApp: React.FC<{ version: string; open: boolean; onClose: () => void }>
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Button type="submit" size="sm" disabled={!canSend}>
-              {status.kind === 'sending' ? 'Sending…' : 'Send'}
+              {status.kind === 'sending' ? t('Sending…') : t('Send')}
             </Button>
             <span className="text-[11px] text-muted-foreground">
-              No email, no name, no account — only the stars, your words and the app version are sent.
-            </span>
+              {t('No email, no name, no account — only the stars, your words and the app version are sent.')}</span>
           </div>
 
           {status.kind === 'failed' && <SendFailed why={status.why} />}

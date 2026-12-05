@@ -41,9 +41,9 @@ describe('AppUpdatedNotice', () => {
     const reload = vi.fn();
     vi.stubGlobal('location', { ...window.location, reload });
     render(<AppUpdatedNotice />);
-    expect(screen.getByRole('alert')).toHaveTextContent(/updated since you opened this tab/i);
-    expect(screen.getByRole('alert')).toHaveTextContent(/targets are saved/i);
-    await userEvent.setup().click(screen.getByRole('button', { name: 'Reload' }));
+    expect(screen.getByRole('alert')).toHaveTextContent(/このタブを開いた後に poe2htc が更新されました/);
+    expect(screen.getByRole('alert')).toHaveTextContent(/ターゲットはこのブラウザに保存/);
+    await userEvent.setup().click(screen.getByRole('button', { name: '再読み込み' }));
     expect(reload).toHaveBeenCalledTimes(1);
   });
 });
@@ -54,11 +54,11 @@ describe('EngineLab — a solve that fails because the site moved on', () => {
     mocks.solve.mockImplementation(() => ({ promise: Promise.reject(new AppUpdated()), cancel: () => undefined }));
     const user = userEvent.setup();
     render(<EngineLab />);
-    await screen.findByPlaceholderText(/Search modifiers to add as targets/i);
-    await user.click(screen.getByRole('button', { name: /Add Normal Prefix/i }));
-    await user.click(screen.getByRole('button', { name: /Find plans/i }));
-    expect(await screen.findByText(/updated since you opened this tab/i)).toBeInTheDocument();
-    expect(screen.queryByText(/can’t build this target/i)).toBeNull();
+    await screen.findByPlaceholderText(/ターゲットとして追加する Mod を検索/);
+    await user.click(screen.getByRole('button', { name: /Normal Prefix を追加/ }));
+    await user.click(screen.getByRole('button', { name: /プランを探す/ }));
+    expect(await screen.findByText(/このタブを開いた後に poe2htc が更新されました/)).toBeInTheDocument();
+    expect(screen.queryByText(/このターゲットはプランナーで構築できません/)).toBeNull();
   });
 
   /** …and an ordinary failure still says what it always said. */
@@ -66,11 +66,11 @@ describe('EngineLab — a solve that fails because the site moved on', () => {
     mocks.solve.mockImplementation(() => ({ promise: Promise.reject(new Error('boom')), cancel: () => undefined }));
     const user = userEvent.setup();
     render(<EngineLab />);
-    await screen.findByPlaceholderText(/Search modifiers to add as targets/i);
-    await user.click(screen.getByRole('button', { name: /Add Normal Prefix/i }));
-    await user.click(screen.getByRole('button', { name: /Find plans/i }));
-    expect(await screen.findByText(/can’t build this target/i)).toBeInTheDocument();
-    expect(screen.queryByText(/updated since you opened this tab/i)).toBeNull();
+    await screen.findByPlaceholderText(/ターゲットとして追加する Mod を検索/);
+    await user.click(screen.getByRole('button', { name: /Normal Prefix を追加/ }));
+    await user.click(screen.getByRole('button', { name: /プランを探す/ }));
+    expect(await screen.findByText(/このターゲットはプランナーで構築できません/)).toBeInTheDocument();
+    expect(screen.queryByText(/このタブを開いた後に poe2htc が更新されました/)).toBeNull();
   });
 });
 
@@ -80,10 +80,10 @@ describe('ItemActions — a solve that fails because the site moved on', () => {
     mocks.solve.mockImplementation(() => ({ promise: Promise.reject(new AppUpdated()), cancel: () => undefined }));
     const user = userEvent.setup();
     render(<ItemActions />);
-    await screen.findByPlaceholderText(/Search modifiers to add to your item/i);
-    await user.click(screen.getByRole('button', { name: /Full plan to a target/i }));
-    await user.selectOptions(screen.getByRole('combobox', { name: /Add a target mod/i }), 'np');
-    await user.click(screen.getByRole('button', { name: /Compute plan/i }));
-    expect(await screen.findByText(/updated since you opened this tab/i)).toBeInTheDocument();
+    await screen.findByPlaceholderText(/アイテムに追加する Mod を検索/);
+    await user.click(screen.getByRole('button', { name: /目標までの完全なプラン/ }));
+    await user.selectOptions(screen.getByRole('combobox', { name: /目標の mod を追加/ }), 'np');
+    await user.click(screen.getByRole('button', { name: /プランを計算/ }));
+    expect(await screen.findByText(/このタブを開いた後に poe2htc が更新されました/)).toBeInTheDocument();
   });
 });

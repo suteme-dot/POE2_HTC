@@ -16,6 +16,7 @@ import LabResults from './LabResults';
 import { FOCUS_RING } from './ui';
 import { useDefaultBase, useEngine } from './useEngine';
 import { useLabCraft } from './useLabCraft';
+import { t } from '../../i18n/index.ts';
 
 /**
  * The app's one view: the tab bar, and whichever tab is open.
@@ -41,7 +42,7 @@ const EngineLab: React.FC = () => {
     window.history.replaceState(null, '', window.location.pathname + window.location.hash);
     const decoded = decodeWorkspace(payload, data);
     if (!decoded) {
-      toast.error('That link could not be read', { description: 'It looks truncated or is from a newer version.' });
+      toast.error(t('That link could not be read'), { description: t('It looks truncated or is from a newer version.') });
       return;
     }
     const previous = getWorkspace();
@@ -49,20 +50,20 @@ const EngineLab: React.FC = () => {
     // A link carries no price basis: what it opens is priced on the trade market.
     forgetStarter();
     const missing = decoded.dropped.length;
-    toast.success('Loaded from link', {
+    toast.success(t('Loaded from link'), {
       description: missing > 0
         // "mods" was wrong: `dropped` can also hold a base id this build doesn't have. Counting a base
         // as a mod sends the reader looking for a missing modifier that was never the problem.
-        ? `${missing} entr${missing === 1 ? 'y' : 'ies'} in the link aren’t part of this build and were left out.`
+        ? t('{missing} entr{v1} in the link aren’t part of this build and were left out.', { missing: missing, v1: missing === 1 ? 'y' : 'ies' })
         : undefined,
-      action: { label: 'Undo', onClick: () => setWorkspace(previous) },
+      action: { label: t('Undo'), onClick: () => setWorkspace(previous) },
     });
   }, [data, forgetStarter]);
 
   if (loadErr) {
     return (
       <Card className="p-6">
-        <p className="text-destructive font-medium">Failed to load engine data</p>
+        <p className="text-destructive font-medium">{t('Failed to load engine data')}</p>
         <p className="text-sm text-muted-foreground mt-1">{loadErr}</p>
       </Card>
     );
@@ -78,7 +79,7 @@ const EngineLab: React.FC = () => {
               boundary takes the page down. Reported from production 2026-09-04 by an Edge/zh-CN
               reader; the text inside an element gets rewritten in place instead, and the element
               React removes is still there. */}
-        <Spinner /><span>Loading patch data…</span>
+        <Spinner /><span>{t('Loading patch data…')}</span>
       </div>
     );
   }
@@ -96,15 +97,13 @@ const EngineLab: React.FC = () => {
           onClick={() => setMode('plan')}
           aria-pressed={mode === 'plan'}
         >
-          Plan from scratch
-        </button>
+          {t('Plan from scratch')}</button>
         <button
           className={`${tabCls(mode === 'item')} ${FOCUS_RING}`}
           onClick={() => setMode('item')}
           aria-pressed={mode === 'item'}
         >
-          I have an item
-        </button>
+          {t('I have an item')}</button>
         {/* A tablet is crafted with the same orbs and nothing else on this screen applies to it — no
             item level, no runes, no essences — so it gets its own tab rather than a fourth shape for
             these controls to take. */}
@@ -113,11 +112,10 @@ const EngineLab: React.FC = () => {
           onClick={() => setMode('tablets')}
           aria-pressed={mode === 'tablets'}
         >
-          Tablets{' '}
+          {t('Tablets')}{' '}
           {/* Shipped 2026-09-23: new enough that a returning player should notice it is there. */}
           <span className="ml-1 rounded-full bg-emerald-500/20 px-1.5 py-px align-middle text-[10px] font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
-            New
-          </span>
+            {t('New')}</span>
         </button>
         {/* Browsing gear is not crafting, so it gets its own tab rather than a third panel stacked
             above the Item tab's pickers. Picking an item there lands on `I have an item`. */}
@@ -126,14 +124,12 @@ const EngineLab: React.FC = () => {
           onClick={() => setMode('gear')}
           aria-pressed={mode === 'gear'}
         >
-          Streamer gear
-          {/* Marked BETA because it ships unfinished, on purpose: a few streamers, a weekly
+          {t('Streamer gear')}{/* Marked BETA because it ships unfinished, on purpose: a few streamers, a weekly
               snapshot (refresh-streamers.yml), and reads that are approximate in named places (Sanctified rolls). The
               word is visible text, so it is also in the button's accessible name — a screen reader
               hears the same caveat a sighted player sees. */}
           <span className="ml-1.5 rounded border border-amber-500/50 bg-amber-500/10 px-1 py-px align-middle text-[9px] font-semibold uppercase tracking-wider text-amber-300">
-            Beta
-          </span>
+            {t('Beta')}</span>
         </button>
       </div>
 

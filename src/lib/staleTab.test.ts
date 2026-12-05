@@ -27,7 +27,7 @@ describe('loadEngine — a missing data file', () => {
     const { loadEngine } = await import('./engine.ts');
     const err = await loadEngine().then(() => null, (e: unknown) => e as Error);
     expect(err).toBeInstanceOf(Error);
-    expect(err!.message).toMatch(/couldn't load the (modifier data|base-item data|price sheet) \(HTTP 404 Not Found\)/);
+    expect(err!.message).toMatch(/the (modifier data|base-item data|price sheet) を読み込めませんでした（HTTP 404 Not Found）/);
     expect(err!.message).not.toMatch(/Unexpected token|not valid JSON/);
   });
 

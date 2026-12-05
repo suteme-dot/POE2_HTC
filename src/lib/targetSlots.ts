@@ -12,6 +12,7 @@ import type { EngineMod, TargetInput } from './engineTypes.ts';
 import { modFamilies } from './engineTypes.ts';
 import type { Spare } from '../../packages/optimizer/src/slots.ts';
 import { NO_SPARE } from '../../packages/optimizer/src/slots.ts';
+import { t } from '../i18n/index.ts';
 
 /** Most slots one side of an item can hold. The item's own limit, unchanged by alternatives. */
 export const MAX_PER_SIDE = 3;
@@ -191,16 +192,16 @@ export function whyNotAdd(
 ): AddBlock {
   const slots = slotsOf(targets, modById);
   const joining = opts.intoSlot === undefined ? undefined : slots.find((s) => s.id === opts.intoSlot);
-  if (targets.some((t) => t.modId === mod.id)) return 'Already in the target';
+  if (targets.some((row) => row.modId === mod.id)) return t('Already in the target');
 
   if (joining) {
     if (mod.type !== joining.type) {
-      return `This slot holds ${joining.type}es — an alternative has to sit on the same side`;
+      return t('This slot holds {side}es — an alternative has to sit on the same side', { side: joining.type });
     }
   } else {
     if (roomOnSide(mod.type, targets, modById, opts) === 0) {
       const cap = (mod.type === 'prefix' ? opts.limits?.prefixes : opts.limits?.suffixes) ?? MAX_PER_SIDE;
-      return `This side is full (max ${cap})`;
+      return t('This side is full (max {cap})', { cap });
     }
   }
 
@@ -212,7 +213,7 @@ export function whyNotAdd(
     for (const i of s.members) for (const f of modFamilies(modById.get(targets[i]!.modId))) taken.add(f);
   }
   const clash = modFamilies(mod).find((f) => taken.has(f));
-  if (clash !== undefined) return `Family “${clash}” is already on the item — one mod per family`;
+  if (clash !== undefined) return t('Family “{family}” is already on the item — one mod per family', { family: clash });
 
   // A CRAFTED modifier is an Essence, a Perfect Essence or an Alloy: the engine's source for the last
   // two is `perfect_essence`, and `isEssenceMod` counts all three together. 0.5.0 states the cap —
@@ -223,11 +224,11 @@ export function whyNotAdd(
   const craftedCap = opts.limits?.crafted ?? 1;
   if (isCrafted(mod) && targets.filter((t) => isCrafted(modById.get(t.modId))).length >= craftedCap) {
     return craftedCap === 1
-      ? 'An item holds one crafted modifier — Essence, Perfect Essence or Alloy. Socket Astrid’s Creativity to allow a second.'
-      : `An item holds ${craftedCap} crafted modifiers, and this target already names that many`;
+      ? t('An item holds one crafted modifier — Essence, Perfect Essence or Alloy. Socket Astrid’s Creativity to allow a second.')
+      : t('An item holds {n} crafted modifiers, and this target already names that many', { n: craftedCap });
   }
   if (mod.source === 'essence' && opts.hasFractured) {
-    return 'Can’t use a regular essence with a fractured mod — it needs a Magic start, a fracture forces a Rare';
+    return t('Can’t use a regular essence with a fractured mod — it needs a Magic start, a fracture forces a Rare');
   }
   /*
    * At most one desecrated mod on the FINISHED ITEM — which stopped meaning "at most one in the target"
@@ -248,7 +249,7 @@ export function whyNotAdd(
       // forced by definition, since this mod would be its only member.
       + (joining ? 0 : 1);
     if (forced > 1) {
-      return 'Another slot can only be filled by a desecrated mod, and an item holds one — give one of them a non-desecrated alternative';
+      return t('Another slot can only be filled by a desecrated mod, and an item holds one — give one of them a non-desecrated alternative');
     }
   }
   return null;

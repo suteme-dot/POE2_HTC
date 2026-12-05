@@ -3,6 +3,7 @@ import { cn } from '../../lib/utils';
 import type { PriceEntry, TypedPrice } from '../../lib/tabletPrices';
 import type { CostUnit } from '../../lib/currency';
 import { PriceBox } from '../profit/PriceBox';
+import { t } from '../../i18n/index.ts';
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
@@ -31,9 +32,9 @@ export const TradePrice: React.FC<{
       target="_blank"
       rel="noopener noreferrer"
       className={cn('rounded border border-border px-1.5 py-0.5 text-xs hover:border-primary/60 hover:text-foreground', FOCUS)}
-      title={loose ? 'Opens the trade site. This modifier shares its wording with a similar one, so the search may list both.' : 'Opens the trade site with this search filled in'}
+      title={loose ? t('Opens the trade site. This modifier shares its wording with a similar one, so the search may list both.') : t('Opens the trade site with this search filled in')}
     >
-      Search on trade{loose && <span aria-hidden="true" className="ml-1 text-amber-400">≈</span>}
+      {t('Search on trade')}{loose && <span aria-hidden="true" className="ml-1 text-amber-400">≈</span>}
     </a>
     <PriceBox unit={unit} units={units} price={price} onPrice={onPrice} label={label} />
   </span>

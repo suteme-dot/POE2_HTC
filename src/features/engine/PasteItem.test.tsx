@@ -27,8 +27,8 @@ afterEach(cleanup);
 async function paste(text: string, onApply = vi.fn()) {
   const user = userEvent.setup();
   render(<PasteItem data={data} onApply={onApply} />);
-  await user.click(screen.getByRole('button', { name: /Paste your item/i }));
-  const box = screen.getByLabelText(/Paste your item’s text/i);
+  await user.click(screen.getByRole('button', { name: /アイテムを貼り付け/ }));
+  const box = screen.getByLabelText(/ゲームからアイテムのテキストを貼り付け/);
   await user.click(box);
   await user.paste(text);
   return { user, onApply };
@@ -37,8 +37,8 @@ async function paste(text: string, onApply = vi.fn()) {
 describe('the paste panel', () => {
   it('is collapsed on arrival, so it costs the tab one line', () => {
     render(<PasteItem data={data} onApply={vi.fn()} />);
-    expect(screen.getByRole('button', { name: /Paste your item/i })).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByLabelText(/Paste your item’s text/i)).toBeNull();
+    expect(screen.getByRole('button', { name: /アイテムを貼り付け/ })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByLabelText(/ゲームからアイテムのテキストを貼り付け/)).toBeNull();
   });
 
   it('shows what it read: the base, the level, and each modifier', async () => {
@@ -51,7 +51,7 @@ describe('the paste panel', () => {
 
   it('says so, kindly, when the text is not an item', async () => {
     await paste('some notes I had on the clipboard');
-    expect(shown(/doesn’t look like an item/i)).toBeInTheDocument();
+    expect(shown(/アイテムではないようです/)).toBeInTheDocument();
   });
 
   /** Nothing reaches the tab until the button is pressed — reading is free, overwriting a craft the
@@ -74,11 +74,11 @@ describe('the paste panel', () => {
     const user = userEvent.setup();
     const onApply = vi.fn();
     render(<PasteItem data={data} onApply={onApply} inputId="paste-along" applyLabel="This is my item now" requireSettled />);
-    await user.click(screen.getByRole('button', { name: /Paste your item/i }));
-    await user.click(screen.getByLabelText(/Paste your item’s text/i));
+    await user.click(screen.getByRole('button', { name: /アイテムを貼り付け/ }));
+    await user.click(screen.getByLabelText(/ゲームからアイテムのテキストを貼り付け/));
     await user.paste(HELMET);
     expect(screen.getByRole('button', { name: 'This is my item now' })).toBeDisabled();
-    expect(shown(/Answer the questions above first/)).toBeInTheDocument();
+    expect(shown(/先に上の質問に答えてください/)).toBeInTheDocument();
     expect(onApply).not.toHaveBeenCalled();
   });
 
@@ -88,7 +88,7 @@ describe('the paste panel', () => {
    */
   it('leaves an undecidable modifier off, and says one still needs an answer', async () => {
     const { user, onApply } = await paste(HELMET);
-    expect(shown(/1 still need an answer/i)).toBeInTheDocument();
+    expect(shown(/まだ回答が必要/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Use this item/i }));
     expect(onApply.mock.calls[0]![0].prefixes).toEqual([
       { modId: 'Helmets_str/LocalPhysicalDamageReductionRating', tierDisplay: 1 },
@@ -99,7 +99,7 @@ describe('the paste panel', () => {
   it('takes the answer and puts the mod on the item', async () => {
     const { user, onApply } = await paste(HELMET);
     await user.selectOptions(
-      screen.getByRole('combobox', { name: /Which mod/i }),
+      screen.getByRole('combobox', { name: /どの Mod/ }),
       'Helmets_str/ItemFoundRarityIncreasePrefix',
     );
     await user.click(screen.getByRole('button', { name: /Use this item/i }));
@@ -111,7 +111,7 @@ describe('the paste panel', () => {
 
   it('refuses to apply a corrupted item, and says why', async () => {
     const { onApply } = await paste(`${HELMET}\n--------\nCorrupted`);
-    expect(shown(/Corrupted, so no currency/)).toBeInTheDocument();
+    expect(shown(/Corrupted のため/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Use this item/i })).toBeDisabled();
     expect(onApply).not.toHaveBeenCalled();
   });
@@ -126,6 +126,6 @@ Item Level: 81
 --------
 188% increased Physical Damage
 +113 to Accuracy Rating`);
-    expect(screen.getByRole('button', { name: /two separate mods/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /別々の2つの Mod/ })).toBeInTheDocument();
   });
 });

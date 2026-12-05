@@ -5,6 +5,7 @@ import { Card } from '../../components/ui/card';
 import { Badge } from '../../components/ui/badge';
 import type { EngineResult } from '../../lib/engine';
 import { exactExalts, formatChance, formatIn, pickUnit } from '../../lib/currency';
+import { t } from '../../i18n/index.ts';
 
 /** The (expected cost ↔ success probability) frontier: one card per non-dominated plan. */
 const FrontierView: React.FC<{
@@ -27,8 +28,7 @@ const FrontierView: React.FC<{
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
         {result.truncated && (
           <Badge variant="outline" className="border-amber-500/60 text-amber-700 dark:text-amber-300">
-            stopped early — raise Search effort for more
-          </Badge>
+            {t('stopped early — raise Search effort for more')}</Badge>
         )}
         {/* The orb-strength claim used to be a Badge of its own, chosen from a four-way `currencyDepth`
             that said which strengths the search had settled for. Every craft searches all of them now,
@@ -37,8 +37,8 @@ const FrontierView: React.FC<{
             reader looking at "how hard did it try" is already looking, and it is stated only when a
             search actually ran: a planner that DECLINED reports 0 plans and gets no claim at all. */}
         <span>
-          checked {result.plansEvaluated.toLocaleString()} plan{result.plansEvaluated === 1 ? '' : 's'}
-          {result.plansEvaluated > 0 && ' · every orb strength'}
+          {t('checked')} {result.plansEvaluated.toLocaleString()} {t('plan')}{result.plansEvaluated === 1 ? '' : t('s')}
+          {result.plansEvaluated > 0 && t(' · every orb strength')}
         </span>
       </div>
     </div>
@@ -62,14 +62,13 @@ const FrontierView: React.FC<{
             answered. "If it shows a number" keeps the pointer true on a craft the model refused too. */}
         {result.reason ? (
           <>
-            <p className="font-medium text-foreground">No step-by-step route for this craft.</p>
+            <p className="font-medium text-foreground">{t('No step-by-step route for this craft.')}</p>
             <p>{result.reason}</p>
-            <p>The <strong>true expected cost</strong> above is worked out a different way and isn’t
-              limited to fixed routes: if it shows a number, the craft is reachable.</p>
+            <p>{t('The')} <strong>{t('true expected cost')}</strong> {t('above is worked out a different way and isn’t limited to fixed routes: if it shows a number, the craft is reachable.')}</p>
           </>
         ) : (
           <>
-            <p className="font-medium text-foreground">No achievable plan — every path scored 0%.</p>
+            <p className="font-medium text-foreground">{t('No achievable plan — every path scored 0%.')}</p>
             {/* The FALLBACK reason, used only when the caller has nothing more specific. It must not
                 assert that the target is impossible: an empty frontier means THIS SEARCH found
                 nothing, which also happens when the craft is legal but outside what the planner
@@ -77,10 +76,7 @@ const FrontierView: React.FC<{
                 admitting it is a guess beats a confident wrong diagnosis that sends the player off
                 adjusting a tier. */}
             {emptyHint ?? (
-              <p>Nothing this search tried worked. The usual cause is a target tier gated above the item
-                level, or a mod that can’t roll on this base — try a lower target tier or a higher item
-                level. If neither applies, the craft may still be possible by a route the planner doesn’t
-                explore.</p>
+              <p>{t('Nothing this search tried worked. The usual cause is a target tier gated above the item level, or a mod that can’t roll on this base — try a lower target tier or a higher item level. If neither applies, the craft may still be possible by a route the planner doesn’t explore.')}</p>
             )}
           </>
         )}
@@ -109,7 +105,7 @@ const FrontierView: React.FC<{
                   written as "1 in 260 billion". */}
               <div>
                 <div className="text-2xl font-bold tabular-nums text-primary">{formatChance(plan.probability)}</div>
-                <div className="text-[11px] uppercase tracking-wider text-muted-foreground">chance per attempt</div>
+                <div className="text-[11px] uppercase tracking-wider text-muted-foreground">{t('chance per attempt')}</div>
               </div>
               {/* Real money either way, and with the total gone this is the frontier's cost axis: a
                   plan reaching for Perfect orbs costs more per run and lands more often. */}
@@ -117,13 +113,13 @@ const FrontierView: React.FC<{
                 <div className="text-2xl font-bold tabular-nums" title={exactExalts(plan.perAttempt)}>
                   {formatIn(unitPerAttempt, plan.perAttempt)}
                 </div>
-                <div className="text-[11px] uppercase tracking-wider text-muted-foreground">what one run costs</div>
+                <div className="text-[11px] uppercase tracking-wider text-muted-foreground">{t('what one run costs')}</div>
               </div>
               <div className="flex-1" />
               {/* The only claim left that a reader can check against the numbers beside it. "cheapest"
                   and "best value" both ranked on the total, so with it gone they would be claims about
                   something not on screen. */}
-              <div className="flex gap-1">{i === 0 && <Badge>likeliest</Badge>}</div>
+              <div className="flex gap-1">{i === 0 && <Badge>{t('likeliest')}</Badge>}</div>
             </div>
 
             {plan.steps.length > 0 ? (
@@ -141,8 +137,7 @@ const FrontierView: React.FC<{
               </ol>
             ) : (
               <p className="border-t border-border/50 pt-2 text-sm text-muted-foreground">
-                Your item already matches the target — no currency needed.
-              </p>
+                {t('Your item already matches the target — no currency needed.')}</p>
             )}
           </Card>
         ))}

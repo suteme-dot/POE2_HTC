@@ -3,6 +3,7 @@ import type { PatchData } from '../../../packages/engine/src/types';
 import { gearSearch, loadGearTrade, type GearTrade, type WantedMod } from '../../lib/gearTrade';
 import { tradeUrl } from '../../lib/tradeLink';
 import { cn } from '../../lib/utils';
+import { t } from '../../i18n/index.ts';
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
@@ -42,13 +43,13 @@ export const GearTradeLink: React.FC<{
       href={tradeUrl({ league, rarity, ...search })}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Search on trade for ${label}`}
+      aria-label={t('Search on trade for {label}', { label: label })}
       title={loose
-        ? 'Opens the trade site. One of these modifiers has no trade stat, or shares its search with a similar one, so the listings may be looser than this item — check them.'
-        : 'Opens the trade site: this class of item, every modifier at the tier asked of it or better, instant buyout, cheapest first'}
+        ? t('Opens the trade site. One of these modifiers has no trade stat, or shares its search with a similar one, so the listings may be looser than this item — check them.')
+        : t('Opens the trade site: this class of item, every modifier at the tier asked of it or better, instant buyout, cheapest first')}
       className={cn('inline-flex items-center rounded border border-border px-1.5 py-0.5 text-xs whitespace-nowrap hover:border-primary/60 hover:text-foreground', FOCUS, className)}
     >
-      Search on trade{loose && <span aria-hidden="true" className="ml-1 text-amber-400">≈</span>}
+      {t('Search on trade')}{loose && <span aria-hidden="true" className="ml-1 text-amber-400">≈</span>}
     </a>
   );
 };

@@ -1,6 +1,7 @@
 import React from 'react';
 import { cn } from '../../lib/utils';
 import type { TabletBase, WatchMod } from '../../lib/tablets';
+import { t } from '../../i18n/index.ts';
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
@@ -33,7 +34,7 @@ export const AddWatch: React.FC<{
   );
   return (
     <div className="flex flex-wrap items-center gap-2 text-xs">
-      <span className="text-muted-foreground">Add your own:</span>
+      <span className="text-muted-foreground">{t('Add your own:')}</span>
       {select(first, setFirst, 'A modifier to watch for', '— a modifier —')}
       {first && select(second, setSecond, 'And a second one, on the tablet with it', '— and, with it (optional) —')}
       <button
@@ -46,8 +47,7 @@ export const AddWatch: React.FC<{
         }}
         className={cn('rounded border border-border px-2 py-1 hover:border-primary/60 hover:text-foreground disabled:opacity-40', FOCUS)}
       >
-        Add to the list
-      </button>
+        {t('Add to the list')}</button>
     </div>
   );
 };

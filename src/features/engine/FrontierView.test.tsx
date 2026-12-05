@@ -21,12 +21,12 @@ describe('FrontierView — the empty state does not overclaim', () => {
 
   it('still names the likely cause, so it is not merely vague', () => {
     render(<FrontierView result={empty} />);
-    expect(screen.getByText(/tier gated above the item\s+level/i)).toBeInTheDocument();
+    expect(screen.getByText(/アイテムレベル（ilvl）より高い Tier/)).toBeInTheDocument();
   });
 
   it('admits the search may simply not cover the route', () => {
     render(<FrontierView result={empty} />);
-    expect(screen.getByText(/route the planner doesn’t\s+explore/i)).toBeInTheDocument();
+    expect(screen.getByText(/プランナーが探索しない/)).toBeInTheDocument();
   });
 
   // The caller's own reason must still win — it is always more specific than the fallback, and showing
@@ -55,10 +55,10 @@ describe('FrontierView — the empty state does not overclaim', () => {
     expect(screen.getByText(/because of its shape/)).toBeInTheDocument();
     expect(screen.queryByText('Because of the thing.')).toBeNull();
     // It declined: it did not search and score everything at zero, and must not say it did.
-    expect(screen.getByText('No step-by-step route for this craft.')).toBeInTheDocument();
+    expect(screen.getByText('このクラフトには手順ごとのルートがありません。')).toBeInTheDocument();
     expect(screen.queryByText(/every path scored/i)).toBeNull();
     // …and it sends the reader to the model, which is not limited to fixed routes.
-    expect(screen.getByText(/if it shows a number, the craft is reachable/i)).toBeInTheDocument();
+    expect(screen.getByText(/数値が表示されていれば、そのクラフトは達成可能です/)).toBeInTheDocument();
   });
 
   // Regression from the same sweep: "1 plans evaluated".
@@ -67,10 +67,10 @@ describe('FrontierView — the empty state does not overclaim', () => {
   // \b can match; the plural is ruled out by the negative assertion instead.
   it('counts plans in grammatical English', () => {
     const { container } = render(<FrontierView result={empty} />);
-    expect(container.textContent).toMatch(/checked 1 plan/);
-    expect(container.textContent).not.toMatch(/checked 1 plans/);
+    expect(container.textContent).toMatch(/確認済み 1 プラン/);
+    expect(container.textContent).not.toMatch(/確認済み 1 プランs/);
     const many = render(<FrontierView result={{ ...empty, plansEvaluated: 2 }} />);
-    expect(many.container.textContent).toMatch(/checked 2 plans/);
+    expect(many.container.textContent).toMatch(/確認済み 2 プランs/);
   });
 
   /**
@@ -87,10 +87,10 @@ describe('FrontierView — the empty state does not overclaim', () => {
   it('makes no claim about orb strengths when no search ran', () => {
     const declined = render(<FrontierView result={{ ...empty, plansEvaluated: 0 }} />);
     expect(declined.container.textContent).not.toMatch(/orb strength/i);
-    expect(declined.container.textContent).toMatch(/checked 0 plans/);
+    expect(declined.container.textContent).toMatch(/確認済み 0 プランs/);
     // …and it still says so when one did.
     const ran = render(<FrontierView result={{ ...empty, plansEvaluated: 1 }} />);
-    expect(ran.container.textContent).toMatch(/every orb strength/i);
+    expect(ran.container.textContent).toMatch(/すべてのorbの強度/);
   });
 });
 
@@ -111,11 +111,11 @@ const twoPlans: EngineResult = {
 const costOf = (card: HTMLElement) => card.textContent ?? '';
 
 describe('FrontierView — what a card is allowed to claim', () => {
-  const cards = () => screen.getAllByText(/chance per attempt/i).map((el) => el.closest('div.rounded-lg') as HTMLElement);
+  const cards = () => screen.getAllByText(/試行ごとの成功率/).map((el) => el.closest('div.rounded-lg') as HTMLElement);
 
   it('leads with the likeliest route — the one a player reaches for', () => {
     render(<FrontierView result={twoPlans} />);
-    expect(costOf(cards()[0]!)).toContain('likeliest');
+    expect(costOf(cards()[0]!)).toContain('最も可能性が高い');
   });
 
   // Dividing a real per-run cost by a ~1e-13 chance gives billions of divine. It is arithmetically
@@ -131,8 +131,8 @@ describe('FrontierView — what a card is allowed to claim', () => {
 
   it('keeps the two figures you can act on', () => {
     render(<FrontierView result={twoPlans} />);
-    expect(screen.getAllByText(/chance per attempt/i).length).toBe(2);
-    expect(screen.getAllByText(/what one run costs/i).length).toBe(2);
+    expect(screen.getAllByText(/試行ごとの成功率/).length).toBe(2);
+    expect(screen.getAllByText(/1回の実行にかかるコスト/).length).toBe(2);
   });
 
   // "cheapest" and "best value" both ranked on the total. With it gone they would be claims about a
@@ -184,14 +184,14 @@ describe('FrontierView — numbers a player can read', () => {
 
   it('says a long-shot chance as odds rather than a run of zeros', () => {
     render(<FrontierView result={longShot} priceBasis={basis} />);
-    expect(screen.getByText('1 in 256.4 billion')).toBeInTheDocument();
+    expect(screen.getByText('256.4 billion 回に1回')).toBeInTheDocument();
   });
 
   // The deletion. Not "an attempt count is unwelcome" — it is the SAME NUMBER as the chance above it
   // (1/p), and a reader given both spends the glance working out whether they differ.
   it('does not restate the chance as an attempt count', () => {
     render(<FrontierView result={longShot} priceBasis={basis} />);
-    const card = screen.getByText(/chance per attempt/i).closest('div.rounded-lg')!;
+    const card = screen.getByText(/試行ごとの成功率/).closest('div.rounded-lg')!;
     expect(card.textContent).not.toMatch(/attempts/);
     // …while the per-run price, which is genuinely a second fact, stays.
     expect(card.textContent).toMatch(/357 ex/);

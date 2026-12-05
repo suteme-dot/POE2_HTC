@@ -12,7 +12,7 @@ const onTab = (mode: 'plan' | 'item') => { setWorkspace({ ...getWorkspace(), mod
 async function openPanel(): Promise<string> {
   const user = userEvent.setup();
   const { container } = render(<UserGuide />);
-  await user.click(screen.getByRole('button', { name: /New here/i }));
+  await user.click(screen.getByRole('button', { name: /初めての方へ/ }));
   return container.textContent ?? '';
 }
 
@@ -21,31 +21,31 @@ const SRC = resolve(__dirname, '../..');
 describe('the guide disclosure', () => {
   it('is collapsed on arrival, so it costs a first-time visitor one line', () => {
     render(<UserGuide />);
-    const toggle = screen.getByRole('button', { name: /New here/i });
+    const toggle = screen.getByRole('button', { name: /初めての方へ/ });
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
     // None of the body copy is on the page until asked for.
-    expect(screen.queryByText(/start to finish/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/最初から最後まで/)).not.toBeInTheDocument();
   });
 
   it('opens on click and closes again', async () => {
     const user = userEvent.setup();
     render(<UserGuide />);
-    const toggle = screen.getByRole('button', { name: /New here/i });
+    const toggle = screen.getByRole('button', { name: /初めての方へ/ });
 
     await user.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByText(/start to finish/i)).toBeInTheDocument();
+    expect(screen.getByText(/最初から最後まで/)).toBeInTheDocument();
 
     await user.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByText(/start to finish/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/最初から最後まで/)).not.toBeInTheDocument();
   });
 
   it('offers a way through to the full guide', async () => {
     const user = userEvent.setup();
     render(<UserGuide />);
-    await user.click(screen.getByRole('button', { name: /New here/i }));
-    expect(screen.getByRole('button', { name: /Read the full guide/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /初めての方へ/ }));
+    expect(screen.getByRole('button', { name: /ガイド全文を読む/ })).toBeInTheDocument();
   });
 });
 
@@ -78,9 +78,9 @@ describe('every string the panel quotes is still on screen somewhere', () => {
     'what one run costs': { file: 'features/engine/FrontierView.tsx' },
     'True expected cost': { file: 'features/engine/TrueCostCard.tsx' },
     'Search effort': { file: 'features/engine/SearchEffort.tsx' },
-    'Quick': { file: 'lib/searchEffort.ts', find: "label: 'Quick'" },
-    'Standard': { file: 'lib/searchEffort.ts', find: "label: 'Standard'" },
-    'Exhaustive': { file: 'lib/searchEffort.ts', find: "label: 'Exhaustive'" },
+    'Quick': { file: 'lib/searchEffort.ts', find: "t('Quick')" },
+    'Standard': { file: 'lib/searchEffort.ts', find: "t('Standard')" },
+    'Exhaustive': { file: 'lib/searchEffort.ts', find: "t('Exhaustive')" },
   };
 
   it.each(QUOTED_UI)('"%s" still appears in the component that renders it', (label) => {
@@ -102,7 +102,25 @@ describe('every string the panel quotes is still on screen somewhere', () => {
     // Read the text as one string: the copy splits labels across <strong> elements, so a
     // per-element query would miss them.
     const both = fromScratch + fromItem;
-    for (const label of QUOTED_UI) expect(both).toContain(label);
+    const shown: Record<string, string> = {
+      'Plan from scratch': '最初からプラン',
+      'I have an item': 'アイテムを持っている',
+      'Variant': 'バリアント',
+      'Item level': 'アイテムレベル（ilvl）',
+      'Rarity': 'Rarity',
+      'Find plans': 'プランを探す',
+      'Compute plan': 'プランを計算',
+      'Quick currency check': '軽快な通貨チェック',
+      'Full plan to a target': '目標までの完全なプラン',
+      'chance per attempt': '試行ごとの成功率',
+      'what one run costs': '1回の実行にかかるコスト',
+      'True expected cost': '真の期待コスト',
+      'Search effort': '探索の強度',
+      'Quick': '軽快な',
+      'Standard': 'Standard',
+      'Exhaustive': '網羅的',
+    };
+    for (const label of QUOTED_UI) expect(both).toContain(shown[label] ?? label);
   });
 });
 
@@ -117,27 +135,27 @@ describe('the steps follow the tab underneath', () => {
 
   it('walks through a white base on the Plan from scratch tab', async () => {
     const text = await openPanel();
-    expect(text).toContain('Plan from scratch — start to finish');
-    expect(text).toContain('Find plans');
+    expect(text).toContain('最初からプラン — 最初から最後まで');
+    expect(text).toContain('プランを探す');
     // The other tab's controls are not on screen competing for attention.
-    expect(text).not.toContain('Compute plan');
-    expect(text).not.toContain('Quick currency check');
+    expect(text).not.toContain('プランを計算');
+    expect(text).not.toContain('軽快な通貨チェック');
   });
 
   it('walks through a held item on the I have an item tab', async () => {
     onTab('item');
     const text = await openPanel();
-    expect(text).toContain('I have an item — start to finish');
-    expect(text).toContain('Quick currency check');
-    expect(text).toContain('Compute plan');
-    expect(text).not.toContain('Find plans');
+    expect(text).toContain('アイテムを持っている — 最初から最後まで');
+    expect(text).toContain('軽快な通貨チェック');
+    expect(text).toContain('プランを計算');
+    expect(text).not.toContain('プランを探す');
   });
 
   it('names the other tab either way, so the panel cannot teach that it does not exist', async () => {
-    expect(await openPanel()).toContain('I have an item');
+    expect(await openPanel()).toContain('アイテムを持っている');
     cleanup();
     onTab('item');
-    expect(await openPanel()).toContain('Plan from scratch');
+    expect(await openPanel()).toContain('最初からプラン');
   });
 });
 
@@ -154,7 +172,7 @@ describe('the mod flags are explained before you have used them', () => {
     const text = await openPanel();
     expect(text).toContain('🔒');
     expect(text).toContain('fractured');
-    expect(text).toContain('⊕ or…');
+    expect(text).toContain('⊕ または…');
     expect(text).toContain('📌');
   });
 
@@ -176,7 +194,7 @@ describe('the Search effort block', () => {
   // the search finishes at all.
   it('says effort changes whether the search finishes, not how accurate it is', async () => {
     const text = await openPanel();
-    expect(text).toMatch(/does not change the maths|exact at every setting/i);
+    expect(text).toMatch(/どの設定でも確率は正確/);
   });
 
   it('names the signal that means "raise it"', async () => {
@@ -186,9 +204,9 @@ describe('the Search effort block', () => {
   });
 
   it('is on both tabs, because the control is', async () => {
-    expect(await openPanel()).toContain('Search effort');
+    expect(await openPanel()).toContain('探索の強度');
     cleanup();
     onTab('item');
-    expect(await openPanel()).toContain('Search effort');
+    expect(await openPanel()).toContain('探索の強度');
   });
 });

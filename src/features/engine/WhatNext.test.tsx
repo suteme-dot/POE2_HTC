@@ -9,8 +9,8 @@ import WhatNext from './WhatNext';
 import { FEEDBACK_PATH, MAX_MESSAGE } from './feedbackForm';
 
 const show = () => render(<WhatNext version="9.9.9" open onClose={() => {}} />);
-const box = () => screen.getByRole('textbox', { name: /in your own words/ });
-const sendButton = () => screen.getByRole('button', { name: /^Send/ });
+const box = () => screen.getByRole('textbox', { name: /ご自身の言葉で/ });
+const sendButton = () => screen.getByRole('button', { name: /^送信/ });
 
 let server: ReturnType<typeof vi.fn>;
 beforeEach(() => {
@@ -35,7 +35,7 @@ describe('What do you want next?', () => {
     expect(sendButton()).toBeDisabled();
     await user.type(box(), 'Plan jewels too  ');
     await user.click(sendButton());
-    expect(await screen.findByRole('status')).toHaveTextContent('Thank you!');
+    expect(await screen.findByRole('status')).toHaveTextContent('ありがとうございます！');
     const [url, init] = server.mock.calls[0] as [string, RequestInit];
     expect(url).toBe(FEEDBACK_PATH);
     expect(JSON.parse(init.body as string)).toEqual({ topic: 'next', message: 'Plan jewels too', version: '9.9.9', website: '' });
@@ -48,7 +48,7 @@ describe('What do you want next?', () => {
     await user.type(box(), 'More bases');
     await user.click(sendButton());
     expect(await screen.findByRole('alert')).toHaveTextContent(/Lots of messages from here just now/);
-    expect(screen.getByRole('link', { name: 'Open Discord' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Discord を開く' })).toBeInTheDocument();
   });
 
   it('stops typing where the server stops keeping', () => {

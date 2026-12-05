@@ -6,6 +6,7 @@ import { FOCUS_RING } from './ui';
 import type { LabCraft } from './useLabCraft';
 import StarterRecipes from './StarterRecipes';
 import { readFolded, writeFolded } from '../../lib/examplesFold';
+import { t } from '../../i18n/index.ts';
 
 // Only the categories that hold a craft get a chip: a chip that opens an empty grid is a dead end.
 const CATEGORIES = EXAMPLE_CATEGORIES.filter((c) => EXAMPLE_CRAFTS.some((e) => e.category === c.id));
@@ -13,7 +14,7 @@ const CATEGORIES = EXAMPLE_CATEGORIES.filter((c) => EXAMPLE_CRAFTS.some((e) => e
 /** The Starter chip, before the build types: a first weapon from what drops (`StarterRecipes`). */
 const STARTER = 'starter';
 type Chip = typeof STARTER | ExampleCategory;
-const CHIPS: readonly { readonly id: Chip; readonly label: string }[] = [{ id: STARTER, label: 'Starter' }, ...CATEGORIES];
+const CHIPS: readonly { readonly id: Chip; readonly label: string }[] = [{ id: STARTER, label: t('Starter') }, ...CATEGORIES];
 
 /** "a Gemling Legionnaire", "an Invoker" — every class name in the streamer data reads as it is spelt. */
 const withArticle = (name: string) => `${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`;
@@ -49,8 +50,8 @@ const ExampleCrafts: React.FC<{ lab: LabCraft }> = ({ lab }) => {
           onClick={() => fold(false)}
           className={cn(FOCUS_RING, 'flex w-full flex-wrap items-baseline gap-x-2 text-left')}
         >
-          <span className="text-sm font-bold">▸ Crafts to try</span>
-          <span className="text-xs text-muted-foreground">a first weapon from what you find, or a ready craft in one click</span>
+          <span className="text-sm font-bold">{t('▸ Crafts to try')}</span>
+          <span className="text-xs text-muted-foreground">{t('a first weapon from what you find, or a ready craft in one click')}</span>
         </button>
       </Card>
     );
@@ -58,22 +59,20 @@ const ExampleCrafts: React.FC<{ lab: LabCraft }> = ({ lab }) => {
   return (
     <Card id={body} className="p-4 space-y-2">
       <div className="flex items-start justify-between gap-3">
-        <h3 className="text-sm font-bold">New here? Start with a ready craft</h3>
+        <h3 className="text-sm font-bold">{t('New here? Start with a ready craft')}</h3>
         <button
           type="button"
           aria-expanded={true}
           aria-controls={body}
-          aria-label="Hide crafts to try"
+          aria-label={t('Hide crafts to try')}
           onClick={() => fold(true)}
           className={cn(FOCUS_RING, 'shrink-0 rounded px-2 py-0.5 text-xs text-muted-foreground hover:text-foreground')}
         >
-          Hide
-        </button>
+          {t('Hide')}</button>
       </div>
       <p className="text-xs text-muted-foreground">
-        Load one in one click and see what the app answers — or hide this and pick your own modifiers below.
-      </p>
-      <div role="group" aria-label="Crafts to try" className="inline-flex flex-wrap rounded-md border border-border bg-muted/40 p-0.5 text-sm">
+        {t('Load one in one click and see what the app answers — or hide this and pick your own modifiers below.')}</p>
+      <div role="group" aria-label={t('Crafts to try')} className="inline-flex flex-wrap rounded-md border border-border bg-muted/40 p-0.5 text-sm">
         {CHIPS.map((c) => (
           <button
             key={c.id}
@@ -99,7 +98,7 @@ const ExampleCrafts: React.FC<{ lab: LabCraft }> = ({ lab }) => {
           >
             <span className="block text-sm font-medium">{e.name}</span>
             <span className="block text-[11px] text-muted-foreground">{e.mods}</span>
-            <span className="block text-[11px] text-muted-foreground">From {withArticle(e.build)} build</span>
+            <span className="block text-[11px] text-muted-foreground">{t('From')} {withArticle(e.build)} {t('build')}</span>
           </button>
         ))}
       </div>

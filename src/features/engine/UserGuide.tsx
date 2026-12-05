@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { DISCORD_URL } from './ReportProblem.tsx';
 import { openGuide } from '../../lib/guideRoute.ts';
 import { useMode } from '../../lib/workspace';
+import { t } from '../../i18n/index.ts';
 
 /**
  * The short orientation panel above the tabs — collapsed by default, and the app's only signpost to
@@ -67,46 +68,27 @@ const UI: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 const PlanSteps: React.FC = () => (
   <ol className={OL}>
     <li>
-      Pick your <UI>Base</UI> and the <UI>Item level</UI> of the one you will buy — the level is a hard
-      gate on which tiers can roll at all. If a <UI>Variant</UI> menu appears, it matters: a cold wand
-      cannot roll fire mods.
-    </li>
+      {t('Pick your')} <UI>{t('Base')}</UI> {t('and the')} <UI>{t('Item level')}</UI> {t('of the one you will buy — the level is a hard gate on which tiers can roll at all. If a')}<UI>{t('Variant')}</UI> {t('menu appears, it matters: a cold wand cannot roll fire mods.')}</li>
     <li>
-      Click mods in the <UI>Prefixes</UI> and <UI>Suffixes</UI> lists to make them targets. Each gets a
-      tier selector, and it means <em>that tier or better</em>. Three of each side is the most a Rare
-      can hold.
-    </li>
+      {t('Click mods in the')} <UI>{t('Prefixes')}</UI> {t('and')} <UI>{t('Suffixes')}</UI> {t('lists to make them targets. Each gets a tier selector, and it means')}<em>{t('that tier or better')}</em>{t('. Three of each side is the most a Rare can hold.')}</li>
     <li>
-      Say what is special about a row. <UI>🔒</UI> marks a mod already <em>fractured</em> onto your
-      base — it can never be removed or re-rolled, so the plan plays around it instead of starting from
-      white. <UI>⊕ or…</UI> lets any one of several mods fill the slot, which is usually the single
-      biggest saving available. <UI>📌</UI> protects a mod from being traded away when you set a budget.
-    </li>
+      {t('Say what is special about a row.')} <UI>🔒</UI> {t('marks a mod already')} <em>{t('fractured')}</em> {t('onto your base — it can never be removed or re-rolled, so the plan plays around it instead of starting from white.')}<UI>{t('⊕ or…')}</UI> {t('lets any one of several mods fill the slot, which is usually the single biggest saving available.')}<UI>📌</UI> {t('protects a mod from being traded away when you set a budget.')}</li>
     <li>
-      Press <UI>Find plans</UI> and read what comes back.
-    </li>
+      {t('Press')} <UI>{t('Find plans')}</UI> {t('and read what comes back.')}</li>
   </ol>
 );
 
 const ItemSteps: React.FC = () => (
   <ol className={OL}>
     <li>
-      Set the <UI>Base</UI>, the <UI>Item level</UI> and the <UI>Rarity</UI> of the item in your stash.
-    </li>
+      {t('Set the')} <UI>{t('Base')}</UI>{t(', the')} <UI>{t('Item level')}</UI> {t('and the')} <UI>{t('Rarity')}</UI> {t('of the item in your stash.')}</li>
     <li>
-      Add the mods it already has — and give each one <em>the tier it is actually rolled at</em>. The
-      selectors default to T1, so an item entered without checking them is described as better than it
-      is, and the plan you get back will be too cheap.
-    </li>
+      {t('Add the mods it already has — and give each one')} <em>{t('the tier it is actually rolled at')}</em>{t('. The selectors default to T1, so an item entered without checking them is described as better than it is, and the plan you get back will be too cheap.')}</li>
     <li>
-      Flag the mods that are not ordinary. <UI>🔒</UI> for a <em>fractured</em> mod, which nothing can
-      remove or re-roll. <UI>💀</UI> for one a <em>Desecration</em> placed — an item carries one such
-      mod at a time, and while it does, another bone will not touch the item. Both change what your
-      orbs can hit, so both change the route.
-    </li>
+      {t('Flag the mods that are not ordinary.')} <UI>🔒</UI> {t('for a')} <em>{t('fractured')}</em> {t('mod, which nothing can remove or re-roll.')}<UI>💀</UI> {t('for one a')} <em>{t('Desecration')}</em> {t('placed — an item carries one such mod at a time, and while it does, another bone will not touch the item. Both change what your orbs can hit, so both change the route.')}</li>
     <li>
-      Then <UI>Quick currency check</UI> for “what would one orb do?”, or <UI>Full plan to a target</UI>{' '}
-      — say what the item should end up as and press <UI>Compute plan</UI>.
+      {t('Then')} <UI>{t('Quick currency check')}</UI> {t('for “what would one orb do?”, or')} <UI>{t('Full plan to a target')}</UI>{' '}
+      {t('— say what the item should end up as and press')} <UI>{t('Compute plan')}</UI>.
     </li>
   </ol>
 );
@@ -125,10 +107,9 @@ const UserGuide: React.FC = () => {
         aria-expanded={open}
       >
         <span className={LABEL}>
-          <span aria-hidden="true">📖</span> New here? How to use this
-        </span>
+          <span aria-hidden="true">📖</span> {t('New here? How to use this')}</span>
         <span className="text-xs text-muted-foreground">
-          {open ? 'hide' : 'read the guide'}{' '}
+          {open ? t('hide') : t('read the guide')}{' '}
           <span aria-hidden="true">{open ? '▾' : '▸'}</span>
         </span>
       </button>
@@ -136,46 +117,31 @@ const UserGuide: React.FC = () => {
       {open && (
         <div className="px-3 pb-3 space-y-3 border-t border-border pt-2">
           <p className={P}>
-            Tell it what item you want. It works out how to craft it and what that will cost — exact
-            probability maths over the real 0.5.0 modifier pools, priced from a live poe.ninja sheet.
-          </p>
+            {t('Tell it what item you want. It works out how to craft it and what that will cost — exact probability maths over the real 0.5.0 modifier pools, priced from a live poe.ninja sheet.')}</p>
 
           <div className="space-y-1">
             <div className={LABEL}>
-              {onItem ? 'I have an item — start to finish' : 'Plan from scratch — start to finish'}
+              {onItem ? t('I have an item — start to finish') : t('Plan from scratch — start to finish')}
             </div>
             {onItem ? <ItemSteps /> : <PlanSteps />}
             <p className={`${P} pt-1`}>
               {onItem
-                ? <>Starting from a white base instead? Switch to <UI>Plan from scratch</UI> and these
-                  steps change with it.</>
-                : <>Already holding a part-crafted item? Switch to <UI>I have an item</UI> and these
-                  steps change with it.</>}
+                ? <>{t('Starting from a white base instead? Switch to')} <UI>{t('Plan from scratch')}</UI> {t('and these steps change with it.')}</>
+                : <>{t('Already holding a part-crafted item? Switch to')} <UI>{t('I have an item')}</UI> {t('and these steps change with it.')}</>}
             </p>
           </div>
 
           <div className="space-y-1">
-            <div className={LABEL}>Reading what comes back</div>
+            <div className={LABEL}>{t('Reading what comes back')}</div>
             <p className={P}>
-              The plan cards are a <em>script</em> — a fixed sequence you can follow without checking
-              back. Each shows <UI>chance per attempt</UI> and <UI>what one run costs</UI> for one run
-              of it. <UI>True expected cost</UI> answers a different question: what the craft costs when
-              you re-decide after every orb instead of following a script. It is usually far lower, and
-              both numbers are right.
-            </p>
+              {t('The plan cards are a')} <em>{t('script')}</em> {t('— a fixed sequence you can follow without checking back. Each shows')}<UI>{t('chance per attempt')}</UI> {t('and')} <UI>{t('what one run costs')}</UI> {t('for one run of it.')}<UI>{t('True expected cost')}</UI> {t('answers a different question: what the craft costs when you re-decide after every orb instead of following a script. It is usually far lower, and both numbers are right.')}</p>
           </div>
 
           <div className="space-y-1">
-            <div className={LABEL}>If the answer looks unfinished</div>
+            <div className={LABEL}>{t('If the answer looks unfinished')}</div>
             <p className={P}>
-              <UI>Search effort</UI> is how long the solver may look before it gives up —{' '}
-              <UI>Quick</UI> is seconds, <UI>Standard</UI> is the default, <UI>Exhaustive</UI> is
-              minutes. It does <em>not</em> change the maths: every probability is exact at every
-              setting. What it changes is whether the search <em>finishes</em>. So a cost that comes
-              back marked <UI>≥</UI> or <UI>≤</UI>, or a policy that says “No route to show yet”, is
-              the solver telling you it ran out of time rather than telling you about your craft —
-              raise the effort and run it again.
-            </p>
+              <UI>{t('Search effort')}</UI> {t('is how long the solver may look before it gives up —')}{' '}
+              <UI>{t('Quick')}</UI> {t('is seconds,')} <UI>{t('Standard')}</UI> {t('is the default,')} <UI>{t('Exhaustive')}</UI> {t('is minutes. It does')}<em>{t('not')}</em> {t('change the maths: every probability is exact at every setting. What it changes is whether the search')}<em>{t('finishes')}</em>{t('. So a cost that comes back marked')}<UI>≥</UI> {t('or')} <UI>≤</UI>{t(', or a policy that says “No route to show yet”, is the solver telling you it ran out of time rather than telling you about your craft — raise the effort and run it again.')}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -183,17 +149,14 @@ const UserGuide: React.FC = () => {
               onClick={openGuide}
               className="text-xs font-medium text-primary underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
             >
-              Read the full guide →
-            </button>
+              {t('Read the full guide →')}</button>
             <a
               href={DISCORD_URL} target="_blank" rel="noopener noreferrer"
               className={`text-xs text-muted-foreground ${LINK}`}
             >
-              Ask on Discord
-            </a>
+              {t('Ask on Discord')}</a>
             <span className="text-xs text-muted-foreground">
-              — something wrong? Use <span aria-hidden="true">🐛</span> Report a problem, up top.
-            </span>
+              {t('— something wrong? Use')} <span aria-hidden="true">🐛</span> {t('Report a problem, up top.')}</span>
           </div>
         </div>
       )}

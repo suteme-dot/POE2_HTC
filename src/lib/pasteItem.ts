@@ -12,6 +12,7 @@ import { baseNameIndex, findBaseInName } from '../../packages/engine/src/baseLoo
 import { resolveMod } from '../../packages/engine/src/pool.ts';
 import { tierDisplay } from '../../packages/engine/src/tierFit.ts';
 import type { ItemModInput } from './engineTypes.ts';
+import { t } from '../i18n/index.ts';
 
 /**
  * A pasted item, read into the shape the Item tab holds.
@@ -153,15 +154,15 @@ export function readPastedItem(
   const base = tablet ? undefined : found;
 
   const rarity = parsed.rarity === 'rare' || parsed.rarity === 'magic' ? parsed.rarity : undefined;
-  if (parsed.rarity === 'unique') problems.push('Unique items cannot be crafted — no currency this app models can change a unique’s modifiers.');
-  else if (parsed.rarity === 'normal') problems.push('This is a white item with no modifiers. Use “Plan from scratch” instead.');
-  if (tablet) problems.push(`${baseName} is a Precursor Tablet — craft it on the Tablets tab.`);
+  if (parsed.rarity === 'unique') problems.push(t('Unique items cannot be crafted — no currency this app models can change a unique’s modifiers.'));
+  else if (parsed.rarity === 'normal') problems.push(t('This is a white item with no modifiers. Use “Plan from scratch” instead.'));
+  if (tablet) problems.push(t('{name} is a Precursor Tablet — craft it on the Tablets tab.', { name: baseName }));
   else if (!base) {
     problems.push(match.ids.length > 1
-      ? `“${baseName}” could be ${match.ids.join(' or ')} — pick the base by hand.`
-      : `“${baseName}” is not a base in the ${data.patch} data. It may be from a newer patch.`);
+      ? t('“{name}” could be {bases} — pick the base by hand.', { name: baseName, bases: match.ids.join(' or ') })
+      : t('“{name}” is not a base in the {patch} data. It may be from a newer patch.', { name: baseName, patch: data.patch }));
   }
-  if (parsed.corrupted) problems.push('This item is Corrupted, so no currency can modify it further.');
+  if (parsed.corrupted) problems.push(t('This item is Corrupted, so no currency can modify it further.'));
 
   const explicit = parsed.mods.filter((m) => m.kind === 'explicit');
   const skipped = (['implicit', 'rune', 'enchant'] as const)

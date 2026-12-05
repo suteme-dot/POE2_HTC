@@ -21,6 +21,7 @@ import { useSolveRunner } from '../engine/useSolveRunner';
 import { TabletModPicker } from './TabletModPicker';
 import { TabletResult, type SolvedTablet } from './TabletResult';
 import { PriceInput } from '../profit/PriceInput';
+import { t } from '../../i18n/index.ts';
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 const tabCls = (on: boolean): string => cn(
@@ -165,7 +166,7 @@ const TabletsTab: React.FC = () => {
     });
   };
 
-  if (loadErr) return <p className="text-sm text-amber-400">The tablet data could not be loaded: {loadErr}</p>;
+  if (loadErr) return <p className="text-sm text-amber-400">{t('The tablet data could not be loaded:')} {loadErr}</p>;
   if (!tablet) return <Spinner />;
 
   return (
@@ -191,8 +192,8 @@ const TabletsTab: React.FC = () => {
         <div className="flex flex-wrap items-end gap-4">
           {/* What the craft starts from, and buys again on every start over (2026-09-23). */}
           <div className="flex flex-col gap-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Start from</span>
-            <div role="group" aria-label="Start from" className="inline-flex rounded-md border border-border bg-muted/40 p-0.5 text-sm">
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('Start from')}</span>
+            <div role="group" aria-label={t('Start from')} className="inline-flex rounded-md border border-border bg-muted/40 p-0.5 text-sm">
               {(['plain', 'prefix', 'suffix'] as const).map((k) => (
                 <button
                   key={k}
@@ -201,7 +202,7 @@ const TabletsTab: React.FC = () => {
                   onClick={() => setStartKind(k)}
                   className={cn('rounded px-2.5 py-1', FOCUS, startKind === k ? 'bg-background font-medium shadow-sm' : 'text-muted-foreground hover:text-foreground')}
                 >
-                  {k === 'plain' ? 'Plain tablet' : `Magic · one ${k}`}
+                  {k === 'plain' ? t('Plain tablet') : t('Magic · one {k}', { k: k })}
                 </button>
               ))}
             </div>
@@ -232,16 +233,16 @@ const TabletsTab: React.FC = () => {
               rel="noopener noreferrer"
               className={cn('rounded border border-border px-2 py-1 text-xs hover:border-primary/60 hover:text-foreground', FOCUS)}
               title={startKind === 'plain'
-                ? `Opens the trade site: Normal ${tablet.name}s with all 10 uses, instant buyout, cheapest first`
-                : `Opens the trade site: Magic ${tablet.name}s holding only a ${startKind}, all 10 uses, instant buyout, cheapest first`}
+                ? t('Opens the trade site: Normal {v0}s with all 10 uses, instant buyout, cheapest first', { v0: tablet.name })
+                : t('Opens the trade site: Magic {v0}s holding only a {startKind}, all 10 uses, instant buyout, cheapest first', { v0: tablet.name, startKind: startKind })}
             >
-              {startKind === 'plain' ? 'Find a plain one on trade' : 'Find one on trade'}
+              {startKind === 'plain' ? t('Find a plain one on trade') : t('Find one on trade')}
             </a>
           )}
           <Button onClick={() => compute()} disabled={computing || chosen.length === 0} size="lg">
-            {computing ? 'Working…' : 'What does it cost?'}
+            {computing ? t('Working…') : t('What does it cost?')}
           </Button>
-          {chosen.length === 0 && <span className="text-xs text-muted-foreground">Pick at least one modifier.</span>}
+          {chosen.length === 0 && <span className="text-xs text-muted-foreground">{t('Pick at least one modifier.')}</span>}
         </div>
 
         {computing && <SolveProgressBar progress={progress} onCancel={runner.cancel} />}
@@ -266,10 +267,7 @@ const TabletsTab: React.FC = () => {
       )}
 
       <p className="text-xs text-muted-foreground">
-        Modifier odds: {ODDS_CREDIT.who}’s rolling data ({ODDS_CREDIT.rolls.toLocaleString()} modifiers seen) ·
-        trade searches use ids from Exiled Exchange 2 · prices are the ones you type, kept in this browser ·
-        plans never use an Annulment Orb.
-      </p>
+        {t('Modifier odds:')} {ODDS_CREDIT.who}{t('’s rolling data (')}{ODDS_CREDIT.rolls.toLocaleString()} {t('modifiers seen) · trade searches use ids from Exiled Exchange 2 · prices are the ones you type, kept in this browser · plans never use an Annulment Orb.')}</p>
     </div>
   );
 };

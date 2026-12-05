@@ -1,5 +1,6 @@
 import React from 'react';
 import { RUNES, type Rune } from '../../../packages/engine/src/runes.ts';
+import { t } from '../../i18n/index.ts';
 
 /**
  * Which runes are socketed in the item being crafted.
@@ -18,8 +19,8 @@ import { RUNES, type Rune } from '../../../packages/engine/src/runes.ts';
  * would be a second way to say something the plan already says.
  */
 const EFFECT: Readonly<Record<string, string>> = {
-  'astrids-creativity': 'a second crafted modifier — Essence, Perfect Essence or Alloy',
-  'serles-triumph': 'a fourth suffix',
+  'astrids-creativity': t('a second crafted modifier — Essence, Perfect Essence or Alloy'),
+  'serles-triumph': t('a fourth suffix'),
 };
 
 /** Title case for a pool's tag: `destruction` -> `Destruction`, as the rune's own text prints it. */
@@ -33,7 +34,9 @@ const titled = (tag: string): string => tag.charAt(0).toUpperCase() + tag.slice(
  * copy that eventually disagrees with it.
  */
 const effectOf = (rune: Rune): string =>
-  rune.effect.kind === 'pool' ? `${titled(rune.effect.tag)} modifiers to be rolled on it` : EFFECT[rune.id] ?? '';
+  rune.effect.kind === 'pool'
+    ? t('{tag} modifiers to be rolled on it', { tag: titled(rune.effect.tag) })
+    : EFFECT[rune.id] ?? '';
 
 const RunePicker: React.FC<{
   /** The base's category, which decides which runes fit it. */
@@ -51,11 +54,11 @@ const RunePicker: React.FC<{
   return (
     <fieldset className="flex flex-col gap-1">
       <legend className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        Runes socketed <span className="font-normal normal-case opacity-70">(optional)</span>
+        {t('Runes socketed')} <span className="font-normal normal-case opacity-70">{t('(optional)')}</span>
       </legend>
       <div className="flex flex-wrap items-center gap-3">
         {offered.map((r) => (
-          <label key={r.id} className="flex items-center gap-1.5 text-sm" title={`Allows ${effectOf(r)}.`}>
+          <label key={r.id} className="flex items-center gap-1.5 text-sm" title={t('Allows {v0}.', { v0: effectOf(r) })}>
             <input
               type="checkbox"
               checked={value.includes(r.id)}

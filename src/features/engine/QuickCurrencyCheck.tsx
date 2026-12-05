@@ -6,6 +6,7 @@ import {
 } from '../../lib/engine';
 import { exactExalts, formatChance, formatCost, type Rates } from '../../lib/currency';
 import { modSourceLabel } from '../../lib/engineMap';
+import { t } from '../../i18n/index.ts';
 
 const selectCls =
   'h-9 rounded-md border border-input bg-background px-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring';
@@ -23,12 +24,12 @@ const selectCls =
  * percentage sits on the line above, and only P=1 is ever allowed to say "guaranteed".
  */
 export function oddsText(p: number): string {
-  if (p >= 1) return 'guaranteed';
-  if (p <= 0) return '—';
-  if (p >= 0.95) return 'almost every orb';
+  if (p >= 1) return t('guaranteed');
+  if (p <= 0) return t('—');
+  if (p >= 0.95) return t('almost every orb');
   const n = 1 / p;
   const shown = n < 10 ? n.toFixed(1).replace(/\.0$/, '') : Math.round(n).toLocaleString();
-  return `≈ 1 in ${shown} each orb`;
+  return t('≈ 1 in {n} each orb', { n: shown });
 }
 
 /**
@@ -75,36 +76,34 @@ const QuickCurrencyCheck: React.FC<{
   return (
     <>
       <Card className="p-4 space-y-3">
-        <h3 className="text-sm font-bold">What do you want to do?</h3>
+        <h3 className="text-sm font-bold">{t('What do you want to do?')}</h3>
         <div className="flex flex-wrap gap-4">
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Mod to add</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('Mod to add')}</span>
             <select className={`${selectCls} min-w-72`} value={addModId ?? ''} onChange={(e) => setAddPick(e.target.value || null)}>
-              <option value="">— none —</option>
+              <option value="">{t('— none —')}</option>
               {addable.map((m) => (
                 <option key={m.id} value={m.id}>
-                  {m.type === 'prefix' ? 'P' : 'S'} · {m.text}{modSourceLabel(m.source)}
+                  {m.type === 'prefix' ? t('P') : t('S')} · {m.text}{modSourceLabel(m.source)}
                 </option>
               ))}
             </select>
           </label>
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Mod to sacrifice (Chaos / Annul)</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('Mod to sacrifice (Chaos / Annul)')}</span>
             <select className={`${selectCls} min-w-72`} value={removeModId ?? ''} onChange={(e) => setRemovePick(e.target.value || null)}>
-              <option value="">— none —</option>
-              {itemMods.map((m) => <option key={m.id} value={m.id}>{m.type === 'prefix' ? 'P' : 'S'} · {m.text}</option>)}
+              <option value="">{t('— none —')}</option>
+              {itemMods.map((m) => <option key={m.id} value={m.id}>{m.type === 'prefix' ? t('P') : t('S')} · {m.text}</option>)}
             </select>
           </label>
         </div>
         <p className="text-[11px] text-muted-foreground">
-          These odds are the chance of a <strong>single orb</strong> doing exactly what you asked. How many
-          orbs it takes in total depends on your retry strategy — that’s the “Full plan” tab.
-        </p>
+          {t('These odds are the chance of a')} <strong>{t('single orb')}</strong> {t('doing exactly what you asked. How many orbs it takes in total depends on your retry strategy — that’s the “Full plan” tab.')}</p>
       </Card>
 
       {actions.length > 0 ? (
         <div className="space-y-2">
-          <h2 className="text-lg font-bold">Currency options</h2>
+          <h2 className="text-lg font-bold">{t('Currency options')}</h2>
           {actions.map((a) => (
             // Key by label, not currency: Annulment appears twice (plain + Omen of Light) when the
             // sacrifice is a desecrated mod, and those must be distinct React keys.
@@ -121,19 +120,17 @@ const QuickCurrencyCheck: React.FC<{
                     <div className="text-[11px] text-muted-foreground">{oddsText(a.prob)}</div>
                   </div>
                   <div className="text-xs text-muted-foreground w-24 text-right" title={exactExalts(a.cost)}>
-                    {formatCost(a.cost, rates)} / orb
-                  </div>
+                    {formatCost(a.cost, rates)} {t('/ orb')}</div>
                 </>
               ) : (
-                <div className="text-sm text-muted-foreground italic">can’t apply — {a.reason}</div>
+                <div className="text-sm text-muted-foreground italic">{t('can’t apply —')} {a.reason}</div>
               )}
             </Card>
           ))}
         </div>
       ) : (
         <p className="text-sm text-muted-foreground px-1">
-          Pick a <strong>mod to add</strong> and/or a <strong>mod to sacrifice</strong> above to see what each currency can do.
-        </p>
+          {t('Pick a')} <strong>{t('mod to add')}</strong> {t('and/or a')} <strong>{t('mod to sacrifice')}</strong> {t('above to see what each currency can do.')}</p>
       )}
     </>
   );

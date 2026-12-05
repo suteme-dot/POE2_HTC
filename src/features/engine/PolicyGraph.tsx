@@ -5,6 +5,7 @@ import { changesBetween, mainLine, type JunkChange, type StepChanges } from '../
 import { cn } from '../../lib/utils';
 import type { Spare } from '../../../packages/optimizer/src/slots.ts';
 import { NO_SPARE } from '../../../packages/optimizer/src/slots.ts';
+import { t } from '../../i18n/index.ts';
 
 // The from-item MDP's optimal policy, shown two ways.
 //
@@ -308,13 +309,13 @@ const PositionList: React.FC<{ readonly items: readonly PolicyMod[]; readonly to
           )}
           title={m.type}
         >
-          {m.type === 'prefix' ? 'P' : 'S'}
+          {m.type === 'prefix' ? t('P') : t('S')}
         </span>
         {m.tier !== undefined && (
           <span className="mt-px shrink-0 tabular-nums text-[10px] font-semibold leading-4 text-muted-foreground"
-            title={`asked at tier ${m.tier} or better`}
+            title={t('asked at tier {v0} or better', { v0: m.tier })}
           >
-            T{m.tier}+
+            {t('T')}{m.tier}+
           </span>
         )}
         <span className={tone}>{m.text}</span>
@@ -339,47 +340,45 @@ const StateDetail: React.FC<{
     <div className="rounded-md border border-primary/40 bg-background p-3 space-y-2 text-sm">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h4 className="font-semibold">
-          {node.isStart ? startLabel : node.isGoal ? 'Target reached' : node.isRestart ? 'A fresh white base' : stateLabel(node)}
-          {count > 1 && <span className="ml-2 text-xs font-normal text-muted-foreground">one of {count} states that look alike here</span>}
+          {node.isStart ? startLabel : node.isGoal ? t('Target reached') : node.isRestart ? t('A fresh white base') : stateLabel(node)}
+          {count > 1 && <span className="ml-2 text-xs font-normal text-muted-foreground">{t('one of')} {count} {t('states that look alike here')}</span>}
         </h4>
         <button type="button" onClick={onClose} className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground">
-          Close
-        </button>
+          {t('Close')}</button>
       </div>
 
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
-        <dt className="text-muted-foreground">Target mods held</dt>
+        <dt className="text-muted-foreground">{t('Target mods held')}</dt>
         <dd>
           {node.present.length > 0
             ? <PositionList items={node.present} />
-            : <span className="text-muted-foreground">none yet</span>}
+            : <span className="text-muted-foreground">{t('none yet')}</span>}
         </dd>
         {node.blocked.length > 0 && (
           <>
-            <dt className="text-muted-foreground">Blocked</dt>
+            <dt className="text-muted-foreground">{t('Blocked')}</dt>
             {/* Worth spelling out: the family is occupied by another roll — the mod itself too low, or
                 a different mod of its family (Cold where you want Fire) — so it cannot be rolled onto
                 the item until that roll is annulled off. The tier beside each one is the ask. */}
             <dd>
               <PositionList items={node.blocked} />
               <span className="text-muted-foreground">
-                another roll holds its family — the mod below this tier, or another mod of the family — annul before re-adding
-              </span>
+                {t('another roll holds its family — the mod below this tier, or another mod of the family — annul before re-adding')}</span>
             </dd>
           </>
         )}
         {node.obstacles !== undefined && (
           <>
-            <dt className="text-muted-foreground">In the way</dt>
+            <dt className="text-muted-foreground">{t('In the way')}</dt>
             {/* A mod nobody asked for that shares a family with one they did, from the other side of
                 the item or across two targets (markovSiblings.ts). It is junk that also blocks. */}
             <dd>
               <PositionList items={node.obstacles} />
-              <span className="text-muted-foreground">not a target, and it holds a target’s family — annul it</span>
+              <span className="text-muted-foreground">{t('not a target, and it holds a target’s family — annul it')}</span>
             </dd>
           </>
         )}
-        <dt className="text-muted-foreground">Junk to clear</dt>
+        <dt className="text-muted-foreground">{t('Junk to clear')}</dt>
         <dd>
           {/* "To clear" is a CLAIM, and a free slot can make it false: junk inside the allowance may
               stay on the finished item. So the number is what actually has to go — junk above the
@@ -391,33 +390,31 @@ const StateDetail: React.FC<{
             const allowed = junk - goP - goS;
             return (
               <>
-                {goP + goS === 0 ? <span className="text-muted-foreground">none</span>
-                  : `${goP + goS} (${goP} prefix, ${goS} suffix)`}
+                {goP + goS === 0 ? <span className="text-muted-foreground">{t('none')}</span>
+                  : t('{v0} ({goP} prefix, {goS} suffix)', { v0: goP + goS, goP: goP, goS: goS })}
                 {allowed > 0 && (
                   <span className="text-muted-foreground">
-                    {goP + goS === 0 ? ' — ' : ' · '}{allowed} may stay, in the slot{allowed === 1 ? '' : 's'} you left free
-                  </span>
+                    {goP + goS === 0 ? ' — ' : ' · '}{allowed} {t('may stay, in the slot')}{allowed === 1 ? '' : t('s')} {t('you left free')}</span>
                 )}
               </>
             );
           })()}
-          {node.desecratedJunk && <span className="text-muted-foreground"> · one of them was placed by a Desecration, which blocks desecrating again until it goes</span>}
+          {node.desecratedJunk && <span className="text-muted-foreground"> {t('· one of them was placed by a Desecration, which blocks desecrating again until it goes')}</span>}
         </dd>
         {node.desecratedTarget !== undefined && (
           <>
-            <dt className="text-muted-foreground">Placed by a Desecration</dt>
+            <dt className="text-muted-foreground">{t('Placed by a Desecration')}</dt>
             <dd>
               {node.desecratedTarget}
-              <span className="text-muted-foreground"> · a mod you wanted, but while it is here the item
-                can’t be desecrated again</span>
+              <span className="text-muted-foreground"> {t('· a mod you wanted, but while it is here the item can’t be desecrated again')}</span>
             </dd>
           </>
         )}
-        <dt className="text-muted-foreground">Cost to finish</dt>
+        <dt className="text-muted-foreground">{t('Cost to finish')}</dt>
         <dd className="tabular-nums">{fmtCost(node.expectedCost)}</dd>
         {node.action && (
           <>
-            <dt className="text-muted-foreground">Best move</dt>
+            <dt className="text-muted-foreground">{t('Best move')}</dt>
             <dd className="font-medium text-primary">{node.action}</dd>
           </>
         )}
@@ -426,8 +423,7 @@ const StateDetail: React.FC<{
       {outcomes.length > 0 && (
         <div>
           <p className="text-xs text-muted-foreground mb-1">
-            What <span className="font-medium text-foreground">{node.action}</span> does from here
-            {count > 1 && ' (for this one of the states above)'}:
+            {t('What')} <span className="font-medium text-foreground">{node.action}</span> {t('does from here')}{count > 1 && t(' (for this one of the states above)')}:
           </p>
           <ul className="space-y-0.5">
             {outcomes.map(({ edge, to }) => (
@@ -442,10 +438,10 @@ const StateDetail: React.FC<{
                       same treatment the goal already gets on the next line. Two spellings of it: the
                       craft's own start when that IS a white base, and the fresh base a route from a
                       bought item ends at. A step back onto a bought item is a real diff, and reads as one. */}
-                  {to.isRestart ? 'start over from a new white base'
-                    : to.isStart && to.rarity === 'normal' ? 'back to the base you started from, nothing on it'
-                    : describeStep(changesBetween(node, to, edge)) || (to.isGoal ? 'reaches the target' : 'no change')}
-                  {edge.regress && <span className="text-amber-600 dark:text-amber-400"> — a step backwards</span>}
+                  {to.isRestart ? t('start over from a new white base')
+                    : to.isStart && to.rarity === 'normal' ? t('back to the base you started from, nothing on it')
+                    : describeStep(changesBetween(node, to, edge)) || (to.isGoal ? t('reaches the target') : t('no change'))}
+                  {edge.regress && <span className="text-amber-600 dark:text-amber-400"> {t('— a step backwards')}</span>}
                 </span>
               </li>
             ))}
@@ -575,17 +571,15 @@ const FullGraph: React.FC<{
         <p role="status">
           {route === null
             ? ''
-            : `Highlighting ${route.size} of ${placed.length} states — everything that reaches this one and everything it reaches.`}
+            : t('Highlighting {v0} of {v1} states — everything that reaches this one and everything it reaches.', { v0: route.size, v1: placed.length })}
         </p>
-        {route === null && <p>Click any state to highlight the route through it and dim the rest.</p>}
+        {route === null && <p>{t('Click any state to highlight the route through it and dim the rest.')}</p>}
         {/* Hiding must be SAID, not done quietly — the app's standing rule is that it announces where
             it stopped. The count names both numbers and the share of visits kept, so "12 of 86" reads
             as a deliberate cut rather than a graph that lost most of itself. */}
         {pruned.shown < pruned.total && (
           <p>
-            Showing <strong className="font-medium text-foreground">{pruned.shown}</strong> of {pruned.total} states
-            {' '}— {(pruned.covered * 100).toFixed(pruned.covered > 0.999 ? 2 : 1)}% of what a craft actually runs into.
-          </p>
+            {t('Showing')} <strong className="font-medium text-foreground">{pruned.shown}</strong> {t('of')} {pruned.total} {t('states')}{' '}— {(pruned.covered * 100).toFixed(pruned.covered > 0.999 ? 2 : 1)}{t('% of what a craft actually runs into.')}</p>
         )}
         {route !== null && (
           <button
@@ -593,14 +587,13 @@ const FullGraph: React.FC<{
             onClick={() => setSelected(null)}
             className="underline underline-offset-2 hover:text-foreground"
           >
-            Clear
-          </button>
+            {t('Clear')}</button>
         )}
       </div>
 
       {pruned.total > pruned.shown || coverage !== COVERAGE_STEPS[0] ? (
         <div className="flex flex-wrap items-center gap-2 px-1 text-[11px]">
-          <span className="text-muted-foreground">Detail</span>
+          <span className="text-muted-foreground">{t('Detail')}</span>
           {COVERAGE_STEPS.map((c) => (
             <button
               key={c}
@@ -614,7 +607,7 @@ const FullGraph: React.FC<{
                   : 'border-border text-muted-foreground hover:text-foreground',
               )}
             >
-              {c >= 1 ? `Every state (${pruned.total})` : `${c * 100}% of outcomes`}
+              {c >= 1 ? t('Every state ({v0})', { v0: pruned.total }) : t('{v0}% of outcomes', { v0: c * 100 })}
             </button>
           ))}
         </div>
@@ -632,7 +625,7 @@ const FullGraph: React.FC<{
       )}
 
       <div className="overflow-x-auto">
-      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="text-muted-foreground" role="img" aria-label="Optimal crafting policy graph">
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="text-muted-foreground" role="img" aria-label={t('Optimal crafting policy graph')}>
         <defs>
           <marker id="pg-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
             <path d="M0,0 L6,3 L0,6 Z" className="fill-muted-foreground" />
@@ -680,8 +673,8 @@ const FullGraph: React.FC<{
               role="button"
               tabIndex={0}
               aria-pressed={isSelected}
-              aria-label={`${stateLabel(node)}${count > 1 ? `, ${count} states` : ''}, ${node.action ?? 'target'}`
-                + `. Highlight the route through this state.`}
+              aria-label={`${stateLabel(node)}${count > 1 ? t(', {count} states', { count: count }) : ''}, ${node.action ?? t('target')}`
+                + t('. Highlight the route through this state.')}
               className="cursor-pointer focus:outline-none"
               opacity={onRoute(gk) ? 1 : DIM}
               onClick={() => setSelected(isSelected ? null : gk)}
@@ -697,13 +690,13 @@ const FullGraph: React.FC<{
                 strokeWidth={isSelected ? 3 : node.isStart || node.isGoal ? 2 : 1}
               />
               {node.isGoal ? (
-                <text x={x + W / 2} y={y + H / 2 + 4} textAnchor="middle" className="fill-emerald-600 dark:fill-emerald-400 text-[12px] font-semibold">✓ target</text>
+                <text x={x + W / 2} y={y + H / 2 + 4} textAnchor="middle" className="fill-emerald-600 dark:fill-emerald-400 text-[12px] font-semibold">{t('✓ target')}</text>
               ) : node.isRestart ? (
                 // The end of a route from a bought item, not a state on it: the policy bins the item and
                 // what follows is the from-scratch plan, which the Lab already shows. Its cost is that
                 // plan's — what finishing from a fresh base costs.
                 <text x={x + W / 2} y={y + H / 2 + 4} textAnchor="middle" className="fill-amber-600 dark:fill-amber-400 text-[12px] font-semibold">
-                  ↺ start over · {fmtCost(node.expectedCost)}
+                  {t('↺ start over ·')} {fmtCost(node.expectedCost)}
                 </text>
               ) : (
                 // HTML in a <foreignObject>, not SVG <text>. SVG text neither wraps nor truncates, so
@@ -734,7 +727,7 @@ const FullGraph: React.FC<{
                     <div className="flex items-baseline">
                       <span className="min-w-0 truncate text-[11px] font-semibold text-primary">{node.action}</span>
                     </div>
-                    {node.isStart && <span className="text-[9px] uppercase tracking-wider text-primary">start</span>}
+                    {node.isStart && <span className="text-[9px] uppercase tracking-wider text-primary">{t('start')}</span>}
                   </div>
                 </foreignObject>
               )}
@@ -812,32 +805,26 @@ const PolicyGraph: React.FC<{
               aria-pressed={!showAll}
               className={`${viewCls(!showAll)} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
             >
-              The route
-            </button>
+              {t('The route')}</button>
             <button
               type="button"
               onClick={() => setShowAll(true)}
               aria-pressed={showAll}
               className={`${viewCls(showAll)} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
             >
-              Full graph · {result.nodes.length} states
-            </button>
+              {t('Full graph ·')} {result.nodes.length} {t('states')}</button>
           </div>
           <span className="text-[11px] text-muted-foreground">
             {showAll
-              ? 'Every state the policy can reach, and how it moves between them. Click a box for its detail.'
-              : 'The way most crafts that finish go. Switch to the graph to see what happens when a roll misses.'}
+              ? t('Every state the policy can reach, and how it moves between them. Click a box for its detail.')
+              : t('The way most crafts that finish go. Switch to the graph to see what happens when a roll misses.')}
           </span>
         </div>
       )}
 
       {!reachesTarget && (
         <p className="rounded-md border border-amber-500/50 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-700 dark:text-amber-300">
-          <strong>No route to show yet.</strong> The solver stopped before its policy settled, and what
-          it had worked out does not reach your target — every state it explored still needs more mods
-          than it found a way to add. The states below are real, but they are a dead end, not a plan.
-          Raise <strong>Search effort</strong> and run it again.
-        </p>
+          <strong>{t('No route to show yet.')}</strong> {t('The solver stopped before its policy settled, and what it had worked out does not reach your target — every state it explored still needs more mods than it found a way to add. The states below are real, but they are a dead end, not a plan. Raise')}<strong>{t('Search effort')}</strong> {t('and run it again.')}</p>
       )}
 
       {reachesTarget && haveLine && !showAll && (
@@ -850,17 +837,17 @@ const PolicyGraph: React.FC<{
                 {describeStep(s.changes) || `${s.node.isStart ? startLabel.toLowerCase() : stateLabel(s.node)} → ${stateLabel(s.next)}`}
               </span>
               <span className="tabular-nums text-xs">
-                <span className="text-emerald-600 dark:text-emerald-400">{pct(s.advance)} onward</span>
-                {s.lands > 0 && <span className="text-emerald-600 dark:text-emerald-400"> · {pct(s.lands)} finishes it</span>}
-                {s.repeats > 0 && <span className="text-muted-foreground"> · {pct(s.repeats)} no change, again</span>}
+                <span className="text-emerald-600 dark:text-emerald-400">{pct(s.advance)} {t('onward')}</span>
+                {s.lands > 0 && <span className="text-emerald-600 dark:text-emerald-400"> · {pct(s.lands)} {t('finishes it')}</span>}
+                {s.repeats > 0 && <span className="text-muted-foreground"> · {pct(s.repeats)} {t('no change, again')}</span>}
                 {s.brick > 0 && (
-                  <span className="text-amber-600 dark:text-amber-400"> · {pct(s.brick)} back</span>
+                  <span className="text-amber-600 dark:text-amber-400"> · {pct(s.brick)} {t('back')}</span>
                 )}
               </span>
               <span className="tabular-nums text-xs text-muted-foreground w-20 text-right">{fmtCost(s.node.expectedCost)}</span>
             </li>
           ))}
-          <li className="px-3 py-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400">✓ target</li>
+          <li className="px-3 py-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400">{t('✓ target')}</li>
         </ol>
       )}
 
@@ -872,11 +859,7 @@ const PolicyGraph: React.FC<{
           which renders the same graph. */}
       {showGraph && (
         <p className="text-[11px] text-muted-foreground">
-          Each square is an item state, from {startLabel.toLowerCase()} (left) to the target (right). Solid arrows are
-          progress; dashed amber arrows are <strong>bricks</strong> — a bad roll (a miss, or a target
-          rolled <strong>below its tier</strong> so its family is blocked) that sends you back a step,
-          which the policy then digs out of.
-        </p>
+          {t('Each square is an item state, from')} {startLabel.toLowerCase()} {t('(left) to the target (right). Solid arrows are progress; dashed amber arrows are')}<strong>{t('bricks')}</strong> {t('— a bad roll (a miss, or a target rolled')}<strong>{t('below its tier')}</strong> {t('so its family is blocked) that sends you back a step, which the policy then digs out of.')}</p>
       )}
 
       {/*
@@ -886,46 +869,41 @@ const PolicyGraph: React.FC<{
         presentation of it. The ROUTE comes first, because that is the answer.
       */}
       <div className="sr-only">
-        <h4>Optimal policy, as text</h4>
+        <h4>{t('Optimal policy, as text')}</h4>
         {!reachesTarget && (
           <p>
-            No route to show: the solver stopped before its policy settled, and none of the states it
-            explored reaches the target. Raise the search effort and run it again.
-          </p>
+            {t('No route to show: the solver stopped before its policy settled, and none of the states it explored reaches the target. Raise the search effort and run it again.')}</p>
         )}
         {reachesTarget && haveLine && (
           <>
-            <p>The way most crafts that finish go, from {startLabel.toLowerCase()} to the target, {steps.length} step{steps.length === 1 ? '' : 's'}.</p>
+            <p>{t('The way most crafts that finish go, from')} {startLabel.toLowerCase()} {t('to the target,')} {steps.length} {t('step')}{steps.length === 1 ? '' : t('s')}.</p>
             <ol>
               {steps.map((s) => (
                 <li key={s.node.key}>
                   {`${s.action}. `}
                   {describeStep(s.changes) ? `${describeStep(s.changes)}. ` : ''}
-                  {`${pct(s.advance)} chance this moves you onward`}
-                  {s.lands > 0 ? `, ${pct(s.lands)} chance it finishes the item` : ''}
-                  {s.repeats > 0 ? `, ${pct(s.repeats)} chance nothing changes and you play it again` : ''}
-                  {s.brick > 0 ? `, ${pct(s.brick)} chance of going backwards` : ''}
-                  {`. Expected cost from here ${fmtCost(s.node.expectedCost)}.`}
+                  {t('{v0} chance this moves you onward', { v0: pct(s.advance) })}
+                  {s.lands > 0 ? t(', {v0} chance it finishes the item', { v0: pct(s.lands) }) : ''}
+                  {s.repeats > 0 ? t(', {v0} chance nothing changes and you play it again', { v0: pct(s.repeats) }) : ''}
+                  {s.brick > 0 ? t(', {v0} chance of going backwards', { v0: pct(s.brick) }) : ''}
+                  {t('. Expected cost from here {v0}.', { v0: fmtCost(s.node.expectedCost) })}
                 </li>
               ))}
             </ol>
           </>
         )}
         <p>
-          All {result.nodes.length} item state{result.nodes.length === 1 ? '' : 's'} the policy can
-          reach, ordered from {startLabel.toLowerCase()} to the target, grouped into {grouped.length} that differ on
-          screen.
-        </p>
+          {t('All')} {result.nodes.length} {t('item state')}{result.nodes.length === 1 ? '' : t('s')} {t('the policy can reach, ordered from')}{startLabel.toLowerCase()} {t('to the target, grouped into')} {grouped.length} {t('that differ on screen.')}</p>
         {/* Grouped exactly as the picture is, so this stops being a 262-item read-aloud of the same
             sentence — and so the two presentations cannot drift apart. */}
         <ol>
           {grouped.map(({ node: nd, count }) => (
             <li key={nd.key}>
-              {nd.isStart ? `${startLabel}: ` : nd.isGoal ? 'Target reached: ' : nd.isRestart ? 'Start over, with a fresh white base: ' : ''}
+              {nd.isStart ? `${startLabel}: ` : nd.isGoal ? t('Target reached: ') : nd.isRestart ? t('Start over, with a fresh white base: ') : ''}
               {stateLabel(nd)}
-              {count > 1 ? ` (${count} states like this)` : ''}
-              {`. Expected cost from here ${fmtCost(nd.expectedCost)}.`}
-              {nd.action ? ` Best action: ${nd.action}.` : ''}
+              {count > 1 ? t(' ({count} states like this)', { count: count }) : ''}
+              {t('. Expected cost from here {v0}.', { v0: fmtCost(nd.expectedCost) })}
+              {nd.action ? t(' Best action: {v0}.', { v0: nd.action }) : ''}
             </li>
           ))}
         </ol>

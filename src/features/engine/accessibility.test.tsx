@@ -48,10 +48,10 @@ import EngineLab from './EngineLab';
 
 async function lab() {
   render(<EngineLab />);
-  await screen.findByPlaceholderText(/Search modifiers to add as targets/i);
+  await screen.findByPlaceholderText(/ターゲットとして追加する Mod を検索/);
 }
 const addTarget = async (user: ReturnType<typeof userEvent.setup>, text: string) =>
-  user.click(screen.getByRole('button', { name: new RegExp(`Add ${text}`, 'i') }));
+  user.click(screen.getByRole('button', { name: new RegExp(`${text} を追加`, 'i') }));
 
 describe('controls are named by what they do, not by their icon', () => {
   it('the target-row buttons have real names', async () => {
@@ -59,9 +59,9 @@ describe('controls are named by what they do, not by their icon', () => {
     await lab();
     await addTarget(user, 'Normal Prefix');
 
-    expect(screen.getByRole('button', { name: /Fractured on the base: Normal Prefix/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Pin as non-negotiable: Normal Prefix/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Remove Normal Prefix from the target/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /ベースの Fractured: Normal Prefix/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /必須として固定: Normal Prefix/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /ターゲットから Normal Prefix を削除/ })).toBeInTheDocument();
     // The emoji must not be the name — that is exactly what it used to announce as.
     expect(screen.queryByRole('button', { name: '🔓' })).toBeNull();
     expect(screen.queryByRole('button', { name: '📌' })).toBeNull();
@@ -72,12 +72,12 @@ describe('controls are named by what they do, not by their icon', () => {
     const user = userEvent.setup();
     await lab();
     await addTarget(user, 'Normal Prefix');
-    expect(screen.getByRole('combobox', { name: /Target tier for Normal Prefix/i })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: /Normal Prefixにつき Target tier/ })).toBeInTheDocument();
   });
 
   it('the search box has a name that survives typing, unlike a placeholder', async () => {
     await lab();
-    expect(screen.getByRole('textbox', { name: /Search modifiers to add as targets/i })).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: /ターゲットとして追加する Mod を検索/ })).toBeInTheDocument();
   });
 });
 
@@ -87,32 +87,32 @@ describe('toggles report their state', () => {
   it('the crafts-to-try chips say which is shown, and the level box is named', async () => {
     const user = userEvent.setup();
     await lab();
-    const chips = within(screen.getByRole('group', { name: 'Crafts to try' }));
+    const chips = within(screen.getByRole('group', { name: '試すクラフト' }));
     expect(chips.getByRole('button', { name: 'Starter' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('spinbutton', { name: 'Item level of your base' })).toBeInTheDocument();
+    expect(screen.getByRole('spinbutton', { name: 'ベースのアイテムレベル（ilvl）' })).toBeInTheDocument();
     await user.click(chips.getByRole('button', { name: 'Caster' }));
     expect(chips.getByRole('button', { name: 'Starter' })).toHaveAttribute('aria-pressed', 'false');
     expect(chips.getByRole('button', { name: 'Caster' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.queryByRole('spinbutton', { name: 'Item level of your base' })).toBeNull();
+    expect(screen.queryByRole('spinbutton', { name: 'ベースのアイテムレベル（ilvl）' })).toBeNull();
   });
 
   it('the tab switcher says which tab is current', async () => {
     const user = userEvent.setup();
     await lab();
-    const plan = screen.getByRole('button', { name: /Plan from scratch/i });
-    const item = screen.getByRole('button', { name: /I have an item/i });
+    const plan = screen.getByRole('button', { name: /最初からプラン/ });
+    const item = screen.getByRole('button', { name: /アイテムを持っている/ });
     expect(plan).toHaveAttribute('aria-pressed', 'true');
     expect(item).toHaveAttribute('aria-pressed', 'false');
 
     await user.click(item);
-    expect(screen.getByRole('button', { name: /I have an item/i })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /アイテムを持っている/ })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('the fracture toggle flips aria-pressed, not just its colour', async () => {
     const user = userEvent.setup();
     await lab();
     await addTarget(user, 'Normal Prefix');
-    const lock = () => screen.getByRole('button', { name: /Fractured on the base: Normal Prefix/i });
+    const lock = () => screen.getByRole('button', { name: /ベースの Fractured: Normal Prefix/i });
     expect(lock()).toHaveAttribute('aria-pressed', 'false');
     await user.click(lock());
     expect(lock()).toHaveAttribute('aria-pressed', 'true');
@@ -130,14 +130,14 @@ describe('toggles report their state', () => {
     const user = userEvent.setup();
     await lab();
     await addTarget(user, 'Normal Prefix');
-    const pin = () => screen.getByRole('button', { name: /Pin as non-negotiable: Normal Prefix/i });
+    const pin = () => screen.getByRole('button', { name: /必須として固定: Normal Prefix/ });
     expect(pin()).toHaveAttribute('aria-pressed', 'false');
     await user.click(pin());
     expect(pin()).toHaveAttribute('aria-pressed', 'true');
     // Dormant, not absent — the title has to admit a pin does nothing until a budget is set.
     expect(pin().getAttribute('title')).toMatch(/when you set a budget/i);
     // …and the trade-off is stated in visible text, not only in a tooltip touch users never see.
-    expect(screen.getByText(/Pin everything and there’s nothing left for it to search/i))
+    expect(screen.getByText(/すべて固定すると/))
       .toBeInTheDocument();
     await user.click(pin());
     expect(pin()).toHaveAttribute('aria-pressed', 'false');
@@ -152,12 +152,12 @@ describe('a disabled control explains itself where it can be reached', () => {
     await lab();
     await addTarget(user, 'Normal Prefix');
 
-    const sibling = screen.getByRole('button', { name: /Add Sibling Prefix/i });
+    const sibling = screen.getByRole('button', { name: /Sibling Prefix を追加/ });
     expect(sibling).toBeDisabled();
     const describedBy = sibling.getAttribute('aria-describedby');
     expect(describedBy).toBeTruthy();
     expect(document.getElementById(describedBy!)?.textContent)
-      .toMatch(/family .* is already on the item/i);
+      .toMatch(/すでにアイテムに付いています/);
   });
 });
 
@@ -167,10 +167,10 @@ describe('a finished solve is announced', () => {
     mocks.optimize.mockReturnValue(okFrontier);
     await lab();
     await addTarget(user, 'Normal Prefix');
-    await user.click(screen.getByRole('button', { name: /Find plans/i }));
+    await user.click(screen.getByRole('button', { name: /プランを探す/ }));
 
     const status = await screen.findByRole('status');
-    expect(status.textContent).toMatch(/1 plan found/i);
+    expect(status.textContent).toMatch(/件のプランが見つかりました/);
     expect(status).toHaveAttribute('aria-live', 'polite');
   });
 
@@ -179,9 +179,9 @@ describe('a finished solve is announced', () => {
     mocks.optimize.mockReturnValue({ ...okFrontier, frontier: [] });
     await lab();
     await addTarget(user, 'Normal Prefix');
-    await user.click(screen.getByRole('button', { name: /Find plans/i }));
+    await user.click(screen.getByRole('button', { name: /プランを探す/ }));
 
-    expect((await screen.findByRole('status')).textContent).toMatch(/no achievable plan/i);
+    expect((await screen.findByRole('status')).textContent).toMatch(/達成可能なプランはありません/);
   });
 });
 
@@ -192,7 +192,7 @@ describe('header actions are reachable by name', () => {
   it('every action has a real name, not an emoji', async () => {
     const App = (await import('../../App')).default;
     render(<App />);
-    for (const name of [/Rate the app/i, /What do you want next/i, /Report a problem/i, /Join the Discord community/i, /Support the project/i]) {
+    for (const name of [/アプリを評価/, /次は何をしますか/, /問題を報告/, /Discord コミュニティに参加/, /プロジェクトを支援する/]) {
       expect(screen.getByRole('button', { name })).toBeInTheDocument();
     }
     // Nothing is named by an emoji alone.
@@ -204,7 +204,7 @@ describe('header actions are reachable by name', () => {
   it('the report trigger is a disclosure, and says which panel it controls', async () => {
     const App = (await import('../../App')).default;
     render(<App />);
-    const trigger = screen.getByRole('button', { name: /Report a problem/i });
+    const trigger = screen.getByRole('button', { name: /問題を報告/ });
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
     expect(trigger).toHaveAttribute('aria-controls');
   });
@@ -213,16 +213,16 @@ describe('header actions are reachable by name', () => {
     const App = (await import('../../App')).default;
     const user = userEvent.setup();
     render(<App />);
-    const trigger = screen.getByRole('button', { name: /Rate the app/i });
+    const trigger = screen.getByRole('button', { name: /アプリを評価/ });
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
     await user.click(trigger);
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    expect(document.getElementById(trigger.getAttribute('aria-controls')!)).toHaveTextContent(/Your rating helps me a lot/);
+    expect(document.getElementById(trigger.getAttribute('aria-controls')!)).toHaveTextContent(/あなたの評価は大きな助けになります/);
 
-    const next = screen.getByRole('button', { name: /What do you want next/i });
+    const next = screen.getByRole('button', { name: /次は何をしますか/ });
     await user.click(next);
     expect(next).toHaveAttribute('aria-expanded', 'true');
-    expect(document.getElementById(next.getAttribute('aria-controls')!)).toHaveTextContent(/in your own words/);
+    expect(document.getElementById(next.getAttribute('aria-controls')!)).toHaveTextContent(/ご自身の言葉で/);
   });
 });
 
@@ -237,9 +237,9 @@ describe('header actions are reachable by name', () => {
 describe('visible labels are part of the accessible name', () => {
   it('Search effort', () => {
     render(<SearchEffort />);
-    const select = screen.getByRole('combobox', { name: /Search effort/i });
+    const select = screen.getByRole('combobox', { name: /探索の強度/ });
     expect(select).toBeInTheDocument();
     // The explanation survives too — the point is both, not a swap.
-    expect(select.getAttribute('aria-label')).toMatch(/how hard the solver should look/i);
+    expect(select.getAttribute('aria-label')).toMatch(/諦めるまでにソルバーがどこまで探索するか/);
   });
 });

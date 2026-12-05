@@ -42,7 +42,7 @@ describe('the Item tab’s target item has a trade search before anything is com
     render(<ItemActions />);
     // By label, not role: the Item tab's modifier lists are thousands of options, and a role query
     // computes every one's accessible name on each poll.
-    const q = queryOf(await screen.findByLabelText('Search on trade for the target item', {}, { timeout: 5000 }));
+    const q = queryOf(await screen.findByLabelText('the target item をトレードで検索', {}, { timeout: 5000 }));
     expect(q.stats[1]!.filters[0]!.value).toEqual({ min: 105 });
   });
 });

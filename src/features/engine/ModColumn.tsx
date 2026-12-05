@@ -2,6 +2,7 @@ import React from 'react';
 import type { EngineMod } from '../../lib/engine';
 import { AnyModRow } from './FreeSlots';
 import { selectCls } from './ui';
+import { t } from '../../i18n/index.ts';
 
 // Tier label for the picker dropdown: "T1 · 165–179" — a compact tier name plus the roll range. Normal
 // mods use "T1"…"Tn" ("Tn · any" for the any-tier worst); essence mods use the level (Lesser/Normal/
@@ -57,7 +58,7 @@ const ModColumn: React.FC<ModColumnProps> = ({
     </div>
     <div className="max-h-64 overflow-y-auto rounded-md border border-border divide-y divide-border/50">
       {spare && <AnyModRow side={side} block={spare.block} onAdd={spare.onAdd} />}
-      {list.length === 0 && <p className="px-2 py-3 text-xs text-muted-foreground">No matches</p>}
+      {list.length === 0 && <p className="px-2 py-3 text-xs text-muted-foreground">{t('No matches')}</p>}
       {list.map((m) => {
         const isEssence = m.source === 'essence';
         const isPerfect = m.source === 'perfect';
@@ -75,10 +76,10 @@ const ModColumn: React.FC<ModColumnProps> = ({
             title={disabled ? reason : m.id}
           >
             <span className="flex-1 min-w-0 truncate text-sm">{m.text}</span>
-            {isEssence && <span className="shrink-0 rounded bg-purple-500/15 px-1 text-[10px] text-purple-600 dark:text-purple-300">ess</span>}
-            {isPerfect && <span className="shrink-0 rounded bg-fuchsia-500/15 px-1 text-[10px] text-fuchsia-600 dark:text-fuchsia-300">perf</span>}
-            {isAlloy && <span className="shrink-0 rounded bg-amber-500/15 px-1 text-[10px] text-amber-600 dark:text-amber-300">alloy</span>}
-            {m.source === 'desecrated' && <span className="shrink-0 rounded bg-rose-500/15 px-1 text-[10px] text-rose-600 dark:text-rose-300">desec</span>}
+            {isEssence && <span className="shrink-0 rounded bg-purple-500/15 px-1 text-[10px] text-purple-600 dark:text-purple-300">{t('ess')}</span>}
+            {isPerfect && <span className="shrink-0 rounded bg-fuchsia-500/15 px-1 text-[10px] text-fuchsia-600 dark:text-fuchsia-300">{t('perf')}</span>}
+            {isAlloy && <span className="shrink-0 rounded bg-amber-500/15 px-1 text-[10px] text-amber-600 dark:text-amber-300">{t('alloy')}</span>}
+            {m.source === 'desecrated' && <span className="shrink-0 rounded bg-rose-500/15 px-1 text-[10px] text-rose-600 dark:text-rose-300">{t('desec')}</span>}
             {reasonId && <span id={reasonId} className="sr-only">{reason}</span>}
             <select
               className={`${selectCls} h-7 py-0 pr-1 text-xs shrink-0`}
@@ -86,7 +87,7 @@ const ModColumn: React.FC<ModColumnProps> = ({
               disabled={disabled}
               onChange={(e) => onPickTier(m.id, Number(e.target.value))}
               // "T1 · 165–179" means nothing without knowing which mod it belongs to.
-              aria-label={`${isEssence ? 'Essence level' : 'Target tier'} for ${m.text}`}
+              aria-label={t('{v0} for {v1}', { v0: isEssence ? 'Essence level' : 'Target tier', v1: m.text })}
               {...(reasonId ? { 'aria-describedby': reasonId } : {})}
             >
               {m.tiers.map((ti) => <option key={ti.display} value={ti.display}>{tierOption(m, ti)}</option>)}
@@ -95,7 +96,7 @@ const ModColumn: React.FC<ModColumnProps> = ({
               onClick={() => onAdd(m, tier)}
               disabled={disabled}
               className="shrink-0 grid h-7 w-7 place-items-center rounded-md border border-border text-lg leading-none hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed"
-              aria-label={`Add ${m.text} at ${tierOption(m, m.tiers.find((x) => x.display === tier) ?? m.tiers[0]!)}`}
+              aria-label={t('Add {v0} at {v1}', { v0: m.text, v1: tierOption(m, m.tiers.find((x) => x.display === tier) ?? m.tiers[0]!) })}
               {...(reasonId ? { 'aria-describedby': reasonId } : {})}
             >
               <span aria-hidden="true">+</span>
