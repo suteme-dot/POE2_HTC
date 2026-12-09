@@ -60,7 +60,7 @@ describe('Craft along on a real craft', () => {
       spent += here.actionCost ?? 0;
       key = best.to;
     }
-    expect(screen.getByText(/完了しました。/)).toBeInTheDocument();
+    expect(document.body.textContent).toMatch(/完成です。/);
     const saved = readSession('lab', 'craft')!;
     expect(saved.key).toBe(key);
     expect(saved.spent).toBeCloseTo(spent, 9);
@@ -111,13 +111,13 @@ describe('Craft along on a ceiling', () => {
     render(<CraftAlong engine={engine} markov={mapMarkov(data, ceiling)} tab="lab" sig="ceiling" rates={undefined} plain="A white base" />);
     fireEvent.click(screen.getByRole('button', { name: /一緒にクラフト/ }));
     expect(screen.getByText(/最安であることを証明する前に停止/)).toBeInTheDocument();
-    expect(screen.getByRole('status').textContent).toMatch(/これから使う分 ≤ /);
+    expect(screen.getByRole('status').textContent).toMatch(/残りの支出は平均 ≤ /);
   });
 
   it('names the plan without Desecration when that is what answered', () => {
     render(<CraftAlong engine={engine} markov={{ ...mapMarkov(data, ceiling), withoutBones: true }} tab="lab" sig="ceiling" rates={undefined} plain="A white base" />);
     fireEvent.click(screen.getByRole('button', { name: /一緒にクラフト/ }));
-    expect(screen.getByText(/Desecrationなし/)).toBeInTheDocument();
+    expect(document.body.textContent).toMatch(/冒涜なし/);
   });
 
   it('says nothing of the kind on an exact plan', () => {
@@ -153,7 +153,7 @@ Item Level: 82
 
   it('moves to the pasted item and shows the plan\'s move for it, spend untouched', async () => {
     const user = await pasteInto(MAGIC_WAND);
-    await user.click(screen.getByRole('button', { name: 'This is my item now' }));
+    await user.click(screen.getByRole('button', { name: 'これが今のアイテム' }));
     const saved = readSession('lab', 'craft')!;
     const t = markov.routes!;
     expect(saved.key).not.toBe(t.keys[t.restartIdx]);
@@ -162,9 +162,9 @@ Item Level: 82
     // Spell Damage is position 0 and present; the item is Magic (rarity code 1); nothing else on it.
     const [present, blocked, jp, js, , rarity] = saved.key.split(':').map(Number);
     expect([present! & 1, blocked, jp, js, rarity]).toEqual([1, 0, 0, 0, 1]);
-    expect(screen.getByText(/Moved to the item you pasted/)).toBeInTheDocument();
+    expect(screen.getByText(/貼り付けたアイテムの位置に移動しました/)).toBeInTheDocument();
     // A paste is not a move: the count stays at what was clicked.
-    expect(screen.getAllByRole('status').map((n) => n.textContent).join(' ')).toMatch(/全体で 0 手/);
+    expect(screen.getAllByRole('status').map((n) => n.textContent).join(' ')).toMatch(/（0 手）/);
     if (here.action) expect(screen.getAllByText(here.action).length).toBeGreaterThan(0);
     // Undo goes back to where it was.
     await user.click(screen.getByRole('button', { name: '元に戻す' }));
@@ -179,7 +179,7 @@ Healthy Ruby Ring
 Item Level: 82
 --------
 +110 to maximum Life`);
-    await user.click(screen.getByRole('button', { name: 'This is my item now' }));
+    await user.click(screen.getByRole('button', { name: 'これが今のアイテム' }));
     expect(screen.getByText(/different kind of base/)).toBeInTheDocument();
     const t = markov.routes!;
     expect(readSession('lab', 'craft')!.key).toBe(t.keys[t.restartIdx]);
@@ -222,9 +222,9 @@ describe('Craft along on a Desecration', () => {
     render(<CraftAlong engine={{ data: synthetic, prices }} markov={mapMarkov(synthetic, res)} tab="item" sig="bone" rates={undefined} plain="x" />);
     fireEvent.click(screen.getByRole('button', { name: /一緒にクラフト/ }));
     const panel = screen.getByRole('region', { name: '一緒にクラフト' }).textContent;
-    expect(panel).toContain('Modが3つ提示され、1つを選んで残します');
+    expect(panel).toContain('Mod が3つ提示され、1つを選びます');
     const keep = panel.indexOf('DP1 が付きます — 完成');
-    const line = panel.indexOf('この線より下の3つがすべてそうですか');
+    const line = panel.indexOf('3つともこの線より下ですか');
     const junk = panel.indexOf('望まない');
     expect(keep).toBeGreaterThan(-1);
     expect(line).toBeGreaterThan(keep);
@@ -247,14 +247,14 @@ describe('Craft along on a plan counted in what drops', () => {
     expect(screen.getByRole('button', { name: /一緒にクラフト/ })).toHaveTextContent('次に使うものが表示され、起きた結果を選びます。');
     fireEvent.click(screen.getByRole('button', { name: /一緒にクラフト/ }));
     const panel = () => screen.getByRole('region', { name: '一緒にクラフト' });
-    expect(panel()).toHaveTextContent('0 手s ここまでで。');
+    expect(panel()).toHaveTextContent('ここまで 0 手。');
     expect(panel()).toHaveTextContent('次: Transmute');
-    const noCost = /\(about|Spent so far|still to spend|\d\s?(ex|chaos|div)\b/;
+    const noCost = /\(約|ここまでの支出|残りの支出|\d\s?(ex|chaos|div)\b/;
     expect(panel().textContent).not.toMatch(noCost);
     // A prefix nobody asked for (both recipe modifiers are prefixes), and the plan starts over.
     fireEvent.click(button('望まないプレフィックスが付与されます'));
-    expect(panel()).toHaveTextContent('次: このアイテムを捨てて、新しいベースからやり直す — ドロップするものを考えると、これを仕上げるよりそのほうが有利です。');
-    expect(panel()).toHaveTextContent('1 手 ここまでで。');
+    expect(panel()).toHaveTextContent('次: このアイテムを捨てて、新しいベースでやり直す');
+    expect(panel()).toHaveTextContent('ここまで 1 手。');
     expect(panel().textContent).not.toMatch(noCost);
   });
 });

@@ -11,6 +11,7 @@ import PolicyGraph from './PolicyGraph';
 import { GearTradeLink } from './GearTradeLink';
 import { slotsOfHolding } from '../../lib/gearTrade';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /**
  * "Which item should I buy to start from — and how do I finish it from there?"
@@ -37,7 +38,7 @@ const worthNothing = (o: StartOption, scratch: number): boolean => o.worthUpTo <
  * modifiers, which made a one-modifier row read as two.
  */
 const modText = (m: string): string => m.split('\n').join(' / ');
-const nameOf = (r: StartOption): string => `${r.rarity === 'magic' ? 'Magic' : 'Rare'} · ${r.present.map(modText).join(' + ')}`;
+const nameOf = (r: StartOption): string => `${r.rarity === 'magic' ? t('Magic') : t('Rare')} · ${r.present.map(modText).join(' + ')}`;
 
 /** The game's colours for the two rarities, so a row's kind of item reads before its modifiers do. */
 const RARITY_CLS: Record<StartOption['rarity'], string> = {
@@ -107,7 +108,7 @@ const StartFromItem: React.FC<Props> = ({ markov, engine, rates, carved, ranAt, 
   // Every key typed in a price box re-renders this panel, and the route under it stays the same. On a
   // big craft that graph is thousands of states, so it is built once per route, not once per key.
   const graph = React.useMemo(
-    () => (route === null ? null : <PolicyGraph result={route} rates={rates} startLabel="The item you buy" />),
+    () => (route === null ? null : <PolicyGraph result={route} rates={rates} startLabel={t('The item you buy')} />),
     [route, rates],
   );
 
@@ -156,7 +157,7 @@ const StartFromItem: React.FC<Props> = ({ markov, engine, rates, carved, ranAt, 
           </div>
         ) : (
           <p className="text-xs text-muted-foreground">
-            {t('This is')} <strong>{TOP_EFFORT.label}</strong> {t('already — the craft is beyond what the solver can settle.')}</p>
+            {tx("This is <0>{v}</0> already — the craft is beyond what the solver can settle.", [<strong key="0">{null}</strong>], { v: TOP_EFFORT.label })}</p>
         )}
       </>,
     );
@@ -194,8 +195,8 @@ const StartFromItem: React.FC<Props> = ({ markov, engine, rates, carved, ranAt, 
         <span className="text-muted-foreground">{t('Crafting from scratch costs')}</span>
         <strong className="text-sm tabular-nums" title={exactExalts(scratch)}>{fmt(scratch)}</strong>
         {base > 0
-          ? <span className="text-muted-foreground">{t('— a white base (')}{fmt(base)}{t(') plus the craft')}</span>
-          : <span className="text-muted-foreground">{t('— the white base counted as free; set')} <strong>{t('Base cost')}</strong> {t('if it is not')}</span>}
+          ? <span className="text-muted-foreground">{tx("— a white base ({v}) plus the craft", [], { v: fmt(base) })}</span>
+          : <span className="text-muted-foreground">{tx("— the white base counted as free; set <0>Base cost</0> if it is not", [<strong key="0">{null}</strong>])}</span>}
       </p>
 
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
@@ -328,18 +329,16 @@ const StartFromItem: React.FC<Props> = ({ markov, engine, rates, carved, ranAt, 
         >
           {wins ? (
             <span>
-              {t('Best of the items you priced:')} <strong>{nameOf(best)}</strong> — {fmt(best.total)} {t('in total,')}{' '}
-              <strong>{fmt(scratch - best.total)} {t('less')}</strong> {t('than crafting from scratch.')}</span>
+              {tx("Best of the items you priced: <0>{v}</0> — {v2} in total, <1>{v3} less</1> than crafting from scratch.", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>], { v: nameOf(best), v2: fmt(best.total), v3: fmt(scratch - best.total) })}</span>
           ) : (
             <span>
-              {t('None of the items you priced beats crafting from scratch: the cheapest,')}{' '}
-              <strong>{nameOf(best)}</strong>{t(', comes to')} {fmt(best.total)}, {fmt(best.total - scratch)} {t('more.')}</span>
+              {tx("None of the items you priced beats crafting from scratch: the cheapest, <0>{v}</0>, comes to {v2}, {v3} more.", [<strong key="0">{null}</strong>], { v: nameOf(best), v2: fmt(best.total), v3: fmt(best.total - scratch) })}</span>
           )}
         </p>
       )}
 
       <p className="text-[11px] text-muted-foreground">
-        {t('The price sheet has no prices for items with specific modifiers, so type what you find on trade — a dot or a comma both work (0.5 or 0,5). Each row assumes the')}<strong>{t('rest of the item is empty')}</strong>{t(': a listing that also carries modifiers you do not want costs more to finish, because they have to come off first. If a bought item goes badly, the plan may drop it and start over from a white base when that is cheaper than fixing it — what you paid is spent either way.')}</p>
+        {tx("The price sheet has no prices for items with specific modifiers, so type what you find on trade — a dot or a comma both work (0.5 or 0,5). Each row assumes the<0>rest of the item is empty</0>: a listing that also carries modifiers you do not want costs more to finish, because they have to come off first. If a bought item goes badly, the plan may drop it and start over from a white base when that is cheaper than fixing it — what you paid is spent either way.", [<strong key="0">{null}</strong>])}</p>
 
       {picked && (
         <div className="space-y-2 border-t border-border pt-3">

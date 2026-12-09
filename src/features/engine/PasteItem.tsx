@@ -128,7 +128,7 @@ const PasteItem: React.FC<{
    * item holds that the plan would not see, and so the wrong place in the plan.
    */
   requireSettled?: boolean;
-}> = ({ data, onApply, inputId = 'paste-item', applyLabel = 'Use this item', applyNote, requireSettled = false }) => {
+}> = ({ data, onApply, inputId = 'paste-item', applyLabel = i18nT('Use this item'), applyNote, requireSettled = false }) => {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
   const [choices, setChoices] = useState<PasteChoices>(NO_CHOICES);

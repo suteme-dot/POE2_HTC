@@ -1,6 +1,7 @@
 import React from 'react';
 import { RUNES, type Rune } from '../../../packages/engine/src/runes.ts';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /**
  * Which runes are socketed in the item being crafted.
@@ -54,7 +55,7 @@ const RunePicker: React.FC<{
   return (
     <fieldset className="flex flex-col gap-1">
       <legend className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        {t('Runes socketed')} <span className="font-normal normal-case opacity-70">{t('(optional)')}</span>
+        {tx("Runes socketed <0>(optional)</0>", [<span key="0" className="font-normal normal-case opacity-70">{null}</span>])}
       </legend>
       <div className="flex flex-wrap items-center gap-3">
         {offered.map((r) => (

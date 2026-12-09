@@ -30,14 +30,14 @@ describe('the unit ladder', () => {
 
   // The case this was built for: a hopeless craft used to read as a wall of digits.
   it('turns a wall of digits into a quantity a player can picture', () => {
-    expect(formatCost(8_219_067, rates)).toBe('22.6K div');
+    expect(formatCost(8_219_067, rates)).toBe('2.3万 div');
   });
 
   // The top of the ladder: past 10,000 divine no unit brings the figure back under the ceiling, and
   // that is where True expected cost lives on a long-shot craft. It read "6.8B div" — a suffix the
   // reader has to decode — before words started at a million.
   it('says a figure past the end of the ladder in words', () => {
-    expect(formatCost(2.46e12, rates)).toMatch(/^[\d.,]+ billion div$/);
+    expect(formatCost(2.46e12, rates)).toMatch(/^[\d.,]+億 div$/);
     expect(formatCost(2.46e12, rates)).not.toMatch(/[BMKT] div/);
     // …and the exact figure is never thrown away, only moved into the title.
     expect(exactExalts(8_219_067)).toContain('8,219,067');
@@ -104,15 +104,15 @@ describe('formatCount — readable at every scale', () => {
   // Was "1050000000000.0 attempts" on the reported 6-mod T1 Wand, then "1.1e+12" once separators
   // stopped helping. An exponent is not a form a player reads; the word is.
   it('says the magnitude in words rather than an exponent', () => {
-    expect(formatCount(1.05e12)).toBe('1.1 trillion');
-    expect(formatCount(2.6e11)).toBe('260 billion');
-    expect(formatCount(5.1e9)).toBe('5.1 billion');
-    expect(formatCount(2.5e6)).toBe('2.5 million');
+    expect(formatCount(1.05e12)).toBe('1.1兆');
+    expect(formatCount(2.6e11)).toBe('2,600億');
+    expect(formatCount(5.1e9)).toBe('51億');
+    expect(formatCount(2.5e6)).toBe('250万');
   });
 
   // Intl stops at "trillion" and lets the mantissa run, so grouping has to stay on above it.
   it('groups the mantissa where Intl runs out of words', () => {
-    expect(formatCount(2.4728e15)).toBe('2,472.8 trillion');
+    expect(formatCount(2.4728e15)).toBe('2,472.8兆');
   });
 
   it('says infinity rather than NaN', () => {
@@ -130,8 +130,8 @@ describe('formatChance — a percentage until a percentage stops reading', () =>
   // THE string this was built for. `toPrecision(2)` gives up below 1e-7 and emits "3.9e-10%" — the
   // form a 6-mod T1 Wand's chance per attempt actually rendered in.
   it('never emits an exponent', () => {
-    expect(formatChance(3.9e-12)).toBe('256.4 billion 回に1回');
-    expect(formatChance(1.9e-7)).toBe('5.3 million 回に1回');
+    expect(formatChance(3.9e-12)).toBe('2,564.1億 回に1回');
+    expect(formatChance(1.9e-7)).toBe('526.3万 回に1回');
     for (const p of [1e-3, 1e-5, 1e-8, 1e-11, 1e-14, 3.9e-12, 1.77e-7]) {
       expect(formatChance(p)).not.toMatch(/e[+-]/);
     }
@@ -140,7 +140,7 @@ describe('formatChance — a percentage until a percentage stops reading', () =>
   it('reciprocates without losing the value', () => {
     for (const p of [1e-5, 4.2e-7, 3.9e-12]) {
       const shown = Number(/([\d.,]+)/.exec(formatOdds(p))![1]!.replace(/,/g, ''));
-      const scale = { thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 };
+      const scale = { '万': 1e4, '億': 1e8, '兆': 1e12, '京': 1e16 };
       const word = Object.keys(scale).find((w) => formatOdds(p).includes(w));
       const n = shown * (word ? scale[word as keyof typeof scale] : 1);
       expect(Math.abs(n - 1 / p) / (1 / p)).toBeLessThan(0.01);

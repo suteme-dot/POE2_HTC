@@ -3,6 +3,7 @@ import { Badge } from '../../components/ui/badge';
 import { cn } from '../../lib/utils';
 import { PER_SIDE, THIN_EVIDENCE, type TabletBase, type TabletMod } from '../../lib/tablets';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /** "1 in 7" — the rolls it takes, on average, for one roll on that side to be this modifier. */
 export const oneIn = (share: number): string =>
@@ -52,8 +53,8 @@ const Row: React.FC<{ mod: TabletMod; picked: boolean; reason: string | undefine
       <span className="min-w-0 flex-1">
         <span className={cn('block', picked && 'font-medium')}>{mod.text}</span>
         <span className="block text-xs text-muted-foreground">
-          <span className="tabular-nums">{oneIn(mod.share)}</span> {t('rolls on this side')}{mod.seen < THIN_EVIDENCE && (
-            <span title={t('Read from few sightings, so the odds are rough')}> {t('· seen')} {mod.seen} {t('times')}</span>
+          {tx("<0>{v}</0> rolls on this side", [<span key="0" className="tabular-nums">{null}</span>], { v: oneIn(mod.share) })}{mod.seen < THIN_EVIDENCE && (
+            <span title={t('Read from few sightings, so the odds are rough')}> {tx(" · seen {v} times", [], { v: mod.seen })}</span>
           )}
           {reasonId && <span id={reasonId}> · {reason}</span>}
         </span>
@@ -75,7 +76,7 @@ const Column: React.FC<{
     <div className="mb-1 flex items-center justify-between">
       <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{title}</h4>
       <span className={cn('text-xs tabular-nums', count >= PER_SIDE ? 'text-primary' : 'text-muted-foreground')}>
-        {count} {t('of')} {PER_SIDE} {t('picked')}{count >= PER_SIDE ? t(' — full') : ''}
+        {tx("{v} of {v2} picked{v3}", [], { v: count, v2: PER_SIDE, v3: count >= PER_SIDE ? t(' — full') : '' })}
       </span>
     </div>
     <div className="max-h-80 divide-y divide-border/50 overflow-y-auto rounded-md border border-border">
@@ -108,7 +109,7 @@ export const TabletModPicker: React.FC<{
   // A picked modifier is never blocked — it has to stay clickable to come off again.
   const blockFor = (mods: readonly TabletMod[]) => (m: TabletMod): string | undefined =>
     picked.has(m.id) ? undefined
-      : ruledOut.get(m.id) ?? (count(mods) >= PER_SIDE ? 'this side is full — click a picked one to remove it first' : undefined);
+      : ruledOut.get(m.id) ?? (count(mods) >= PER_SIDE ? t('this side is full — click a picked one to remove it first') : undefined);
   const all = [...tablet.prefixes, ...tablet.suffixes];
 
   return (

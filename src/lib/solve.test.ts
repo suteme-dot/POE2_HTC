@@ -139,7 +139,7 @@ describe('runSolve — dispatches to the same planners the UI called inline', ()
     const dear = solveAt(50);
     expect(dear.expectedCost).toBeGreaterThan(free.expectedCost);
     const binning = (m: typeof free) =>
-      m.nodes.filter((n) => n.action?.startsWith('Start over')).length;
+      m.nodes.filter((n) => n.action === '新しいベースでやり直す').length;
     expect(binning(dear)).toBeLessThan(binning(free));
     // Omitted ⇒ WHITE_BASE_COST, which is 0 — so the default must agree with an explicit 0 rather
     // than quietly being some other number.
@@ -287,7 +287,7 @@ describe('runSolve — dispatches to the same planners the UI called inline', ()
       expect(seen[seen.length - 1]).toEqual({ phase: 'playout', fraction: 1 });
       if (req.kind === 'lab') {
         expect(m.expectedCost).toBeCloseTo(plain.markov.expectedCost, 9);
-        expect(r.spendByMove.find((l) => l.label === 'Start over with a new base')?.count).toBeGreaterThan(0);
+        expect(r.spendByMove.find((l) => l.label === '新しいベースでやり直す')?.count).toBeGreaterThan(0);
       }
     }
   });
@@ -577,7 +577,7 @@ describe('a planner that declines does not delete the other one', () => {
     if (got.kind !== 'lab') throw new Error('wrong kind');
     // The step planner refused the shape…
     expect(got.result.frontier).toEqual([]);
-    expect(got.result.reason).toMatch(/step planner can.t lay out this craft/i);
+    expect(got.result.reason).toMatch(/ステップのプランナーはこのクラフトを組み立てられません/);
     expect(got.result.reason).toMatch(/rollable mod/i); // …carrying its OWN sentence, not a generic one
     // …and the model answered anyway, which is the whole point.
     expect(got.markov?.feasible).toBe(true);
@@ -606,7 +606,7 @@ describe('a planner that declines does not delete the other one', () => {
     const got = runSolve(eng, { ...essenceOnly(), budget: 600 } as SolveRequest);
     if (got.kind !== 'lab') throw new Error('wrong kind');
     expect(got.markov?.feasible).toBe(true);
-    expect(got.result.reason).toMatch(/step planner can.t lay out this craft/i);
+    expect(got.result.reason).toMatch(/ステップのプランナーはこのクラフトを組み立てられません/);
   }, 120_000);
 });
 

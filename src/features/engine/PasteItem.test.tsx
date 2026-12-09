@@ -59,7 +59,7 @@ describe('the paste panel', () => {
   it('applies nothing until "Use this item" is pressed', async () => {
     const { user, onApply } = await paste(HELMET);
     expect(onApply).not.toHaveBeenCalled();
-    await user.click(screen.getByRole('button', { name: /Use this item/i }));
+    await user.click(screen.getByRole('button', { name: /このアイテムを使う/ }));
     expect(onApply).toHaveBeenCalledTimes(1);
     expect(onApply.mock.calls[0]![0]).toMatchObject({
       baseId: 'Helmets_str', level: 81, rarity: 'rare',
@@ -89,7 +89,7 @@ describe('the paste panel', () => {
   it('leaves an undecidable modifier off, and says one still needs an answer', async () => {
     const { user, onApply } = await paste(HELMET);
     expect(shown(/まだ回答が必要/)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Use this item/i }));
+    await user.click(screen.getByRole('button', { name: /このアイテムを使う/ }));
     expect(onApply.mock.calls[0]![0].prefixes).toEqual([
       { modId: 'Helmets_str/LocalPhysicalDamageReductionRating', tierDisplay: 1 },
     ]);
@@ -102,7 +102,7 @@ describe('the paste panel', () => {
       screen.getByRole('combobox', { name: /どの Mod/ }),
       'Helmets_str/ItemFoundRarityIncreasePrefix',
     );
-    await user.click(screen.getByRole('button', { name: /Use this item/i }));
+    await user.click(screen.getByRole('button', { name: /このアイテムを使う/ }));
     expect(onApply.mock.calls[0]![0].prefixes).toEqual([
       { modId: 'Helmets_str/LocalPhysicalDamageReductionRating', tierDisplay: 1 },
       { modId: 'Helmets_str/ItemFoundRarityIncreasePrefix', tierDisplay: 1 },
@@ -112,7 +112,7 @@ describe('the paste panel', () => {
   it('refuses to apply a corrupted item, and says why', async () => {
     const { onApply } = await paste(`${HELMET}\n--------\nCorrupted`);
     expect(shown(/Corrupted のため/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Use this item/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /このアイテムを使う/ })).toBeDisabled();
     expect(onApply).not.toHaveBeenCalled();
   });
 

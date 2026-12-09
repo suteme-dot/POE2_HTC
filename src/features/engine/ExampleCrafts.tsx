@@ -16,8 +16,6 @@ const STARTER = 'starter';
 type Chip = typeof STARTER | ExampleCategory;
 const CHIPS: readonly { readonly id: Chip; readonly label: string }[] = [{ id: STARTER, label: t('Starter') }, ...CATEGORIES];
 
-/** "a Gemling Legionnaire", "an Invoker" — every class name in the streamer data reads as it is spelt. */
-const withArticle = (name: string) => `${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`;
 
 /**
  * The ready crafts, at the TOP of an empty Plan tab: each loaded and solved in one click (`tryExample`,
@@ -98,7 +96,7 @@ const ExampleCrafts: React.FC<{ lab: LabCraft }> = ({ lab }) => {
           >
             <span className="block text-sm font-medium">{e.name}</span>
             <span className="block text-[11px] text-muted-foreground">{e.mods}</span>
-            <span className="block text-[11px] text-muted-foreground">{t('From')} {withArticle(e.build)} {t('build')}</span>
+            <span className="block text-[11px] text-muted-foreground">{/^[aeiou]/i.test(e.build) ? t('From an {build} build', { build: e.build }) : t('From a {build} build', { build: e.build })}</span>
           </button>
         ))}
       </div>

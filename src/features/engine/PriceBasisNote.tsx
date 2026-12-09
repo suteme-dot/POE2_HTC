@@ -1,6 +1,7 @@
 import React from 'react';
 import type { EnginePriceBasis } from '../../lib/engine';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /**
  * The honesty label for every cost figure in the app.
@@ -41,16 +42,13 @@ const PriceBasisNote: React.FC<{
   // socketed pool rune changes the denominator of every weighted draw, so nothing in the craft is
   // left exact and saying otherwise would be the more comfortable lie.
   const oddsLine = exactOdds ? (
-    <> {t('The')} <strong>{t('odds are exact')}</strong> {t('— use costs to compare plans, not to budget precisely.')}</>
+    <> {tx(" The <0>odds are exact</0> — use costs to compare plans, not to budget precisely.", [<strong key="0">{null}</strong>])}</>
   ) : assumedFrom === 'rune-pool' ? (
-    <> {t('A')} <strong>{t('rune\'s own modifier pool')}</strong> {t('is socketed here, and the data source publishes no spawn weight for those modifiers, so the app assumes one. That changes the odds of')}{' '}
-      <strong>{t('every')}</strong> {t('random step in this craft, not just the ones that land a rune modifier — treat the probabilities as ballpark.')}</>
+    <> {tx(" A <0>rune's own modifier pool</0> is socketed here, and the data source publishes no spawn weight for those modifiers, so the app assumes one. That changes the odds of <1>every</1> random step in this craft, not just the ones that land a rune modifier — treat the probabilities as ballpark.", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>])}</>
   ) : assumedFrom === 'both' ? (
-    <> {t('Two numbers here are')} <strong>{t('assumed')}</strong> {t('rather than published: the spawn weight for desecrated modifiers, and the one for the socketed rune\'s pool. The rune\'s affects')}{' '}
-      <strong>{t('every')}</strong> {t('random step in this craft — treat the probabilities as ballpark.')}</>
+    <> {tx(" Two numbers here are <0>assumed</0> rather than published: the spawn weight for desecrated modifiers, and the one for the socketed rune's pool. The rune's affects <1>every</1> random step in this craft — treat the probabilities as ballpark.", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>])}</>
   ) : (
-    <> {t('This plan uses a')} <strong>{t('Desecration without a boss omen')}</strong>{t(', whose odds rest on an')}{' '}
-      <strong>{t('assumed')}</strong> {t('spawn weight for desecrated mods — the data source publishes none. Treat those steps as an estimate; every other probability here is exact.')}</>
+    <> {tx(" This plan uses a <0>Desecration without a boss omen</0>, whose odds rest on an <1>assumed</1> spawn weight for desecrated mods — the data source publishes none. Treat those steps as an estimate; every other probability here is exact.", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>])}</>
   );
   // The found sheet: the plan counts what it uses and prices nothing, so the note says where the plan
   // comes from in a beginner's words. It is the sheet's own caveat (data/found/prices.json: a judgement
@@ -75,8 +73,8 @@ const PriceBasisNote: React.FC<{
   // correctly while the caveat happened to be a lowercase fragment — the moment the sheet described
   // itself in a full sentence the line became "…but All prices are live market data, except …." with
   // a capital mid-clause and a date stranded after the full stop.
-  const caveat = basis.caveat ?? 'These prices are hand-authored estimates, not live market data.';
-  const asOf = [basis.asOf, basis.patch ? `patch ${basis.patch}` : null].filter(Boolean).join(', ');
+  const caveat = basis.caveat ?? t('These prices are hand-authored estimates, not live market data.');
+  const asOf = [basis.asOf, basis.patch ? t('patch {patch}', { patch: basis.patch }) : null].filter(Boolean).join(', ');
   return (
     <p
       className={`text-[11px] text-amber-300 ${className ?? ''}`}

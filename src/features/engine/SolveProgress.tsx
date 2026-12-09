@@ -12,15 +12,15 @@ import { t } from '../../i18n/index.ts';
  * not from a timer pretending.
  */
 const PHASE_LABEL: Record<Progress['phase'], string> = {
-  actions: 'Mapping out every move…',
-  compile: 'Preparing the solver…',
-  solve: 'Finding the cheapest route…',
-  replay: 'Counting what else can land…',
-  playout: 'Playing the plan out…',
-  smaller: 'Solving smaller crafts first…',
-  withoutBones: 'Solving it without Desecration first…',
-  plan: 'Weighing every crafting order…',
-  alternatives: 'Checking what your budget buys…',
+  actions: t('Mapping out every move…'),
+  compile: t('Preparing the solver…'),
+  solve: t('Finding the cheapest route…'),
+  replay: t('Counting what else can land…'),
+  playout: t('Playing the plan out…'),
+  smaller: t('Solving smaller crafts first…'),
+  withoutBones: t('Solving it without Desecration first…'),
+  plan: t('Weighing every crafting order…'),
+  alternatives: t('Checking what your budget buys…'),
 };
 
 const SolveProgress: React.FC<{ progress: Progress | null; onCancel: () => void }> = ({ progress, onCancel }) => {

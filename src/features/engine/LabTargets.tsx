@@ -11,6 +11,7 @@ import RuneHint from './RuneHint';
 import { FOCUS_RING, selectCls } from './ui';
 import type { LabCraft } from './useLabCraft';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /** The Plan tab's second card: the item being aimed at, slot by slot, and what each choice means. */
 const LabTargets: React.FC<{ lab: LabCraft }> = ({ lab }) => {
@@ -31,16 +32,16 @@ const LabTargets: React.FC<{ lab: LabCraft }> = ({ lab }) => {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-bold">
           {targets.length === slots.length && freeSlots === 0
-            ? t('Target item ({v0} mod{v1})', { v0: targets.length, v1: targets.length !== 1 ? 's' : '' })
-            : t('Target item ({v0} slot{v1}, ', { v0: slots.length + freeSlots, v1: slots.length + freeSlots !== 1 ? 's' : '' })
-              + t('{v0} mod{v1}{v2})', { v0: targets.length, v1: targets.length !== 1 ? 's' : '', v2: freeSlots > 0 ? ' named' : '' })}
+            ? t('Target item ({v0} mod)', { v0: targets.length })
+            : t('Target item ({v0} slot, ', { v0: slots.length + freeSlots })
+              + (freeSlots > 0 ? t('{v0} mods named)', { v0: targets.length }) : t('{v0} mods)', { v0: targets.length }))}
         </h3>
         {/* The item as it stands in the list, before any solve: what it goes for, ready made. Not for a
             craft counted in what drops — a starter recipe is the weapon a player makes without trading. */}
         {engine && targets.length > 0 && !craftFound && (
           <GearTradeLink
             data={engine.data} league={priceBasis(engine).league} baseId={baseId}
-            slots={slotsOfTargets(targets)} rarity="nonunique" label="the target item"
+            slots={slotsOfTargets(targets)} rarity="nonunique" label={t('the target item')}
           />
         )}
       </div>
@@ -54,7 +55,7 @@ const LabTargets: React.FC<{ lab: LabCraft }> = ({ lab }) => {
       )}
       {addingTo !== null && (
         <p className="flex flex-wrap items-center gap-2 rounded-md border border-sky-500/50 bg-sky-500/10 px-2 py-1.5 text-[11px] text-sky-700 dark:text-sky-300">
-          <span>{t('Pick a mod above to add as an')} <strong>{t('alternative')}</strong> {t('— the slot is filled by whichever one lands.')}</span>
+          <span>{tx("Pick a mod above to add as an <0>alternative</0> — the slot is filled by whichever one lands.", [<strong key="0">{null}</strong>])}</span>
           <button
             onClick={() => setAddingTo(null)}
             className={`underline ${FOCUS_RING}`}
@@ -97,7 +98,7 @@ const LabTargets: React.FC<{ lab: LabCraft }> = ({ lab }) => {
                 value={row.tierDisplay}
                 disabled={isFractured}
                 onChange={(e) => patchTarget(row.modId, { tierDisplay: Number(e.target.value) })}
-                aria-label={t('{v0} for {v1}', { v0: mod.source === 'essence' ? 'Essence level' : 'Target tier', v1: mod.text })}
+                aria-label={(mod.source === 'essence' ? t('Essence level for {mod}', { mod: mod.text }) : t('Target tier for {mod}', { mod: mod.text }))}
                 title={mod.source === 'essence' ? t('Essence level (fixes value, ilvl gate, and price)') : t('Target tier (or better)')}
               >
                 {mod.tiers.map((ti) => (
@@ -109,9 +110,9 @@ const LabTargets: React.FC<{ lab: LabCraft }> = ({ lab }) => {
                 // starts); an already-locked one can still be unlocked to resolve the conflict.
                 const lockBlocked = !isFractured && regularEssenceUsed;
                 const why = lockBlocked
-                  ? 'Can’t fracture with an essence in the craft — an essence needs a Magic start, a fracture forces a Rare'
-                  : isFractured ? 'Fractured (carved on the base) — click to unlock'
-                  : 'Mark as already fractured on the base (locked; the craft starts from a Rare holding it)';
+                  ? t('Can’t fracture with an essence in the craft — an essence needs a Magic start, a fracture forces a Rare')
+                  : isFractured ? t('Fractured (carved on the base) — click to unlock')
+                  : t('Mark as already fractured on the base (locked; the craft starts from a Rare holding it)');
                 // A disabled control can't be focused, so its reason has to exist as text elsewhere.
                 const whyId = lockBlocked ? `why-fracture-${row.modId}` : undefined;
                 return (
@@ -174,7 +175,7 @@ const LabTargets: React.FC<{ lab: LabCraft }> = ({ lab }) => {
               className={`shrink-0 rounded border border-dashed border-border px-1.5 py-0.5 text-[11px] text-muted-foreground hover:text-foreground hover:border-foreground/50 ${FOCUS_RING}`}
               title={t('Add an alternative: this slot is filled by whichever of its mods lands, so you don’t have to pick one')}
             >
-              <span aria-hidden="true">⊕ </span>{t('or…')}</button>
+              {tx("<0>⊕ </0>or…", [<span key="0" aria-hidden="true">{null}</span>])}</button>
           );
           if (!isGroup) {
             return (
@@ -214,11 +215,11 @@ const LabTargets: React.FC<{ lab: LabCraft }> = ({ lab }) => {
            target with six of them gains far less than a small one. Measured on Wands from white —
            a three-way slot took a 4-slot craft 62% cheaper and a 6-slot craft 23% cheaper. */
         <p className="text-[11px] text-muted-foreground">
-          {t('⊕ An alternative slot is filled by whichever of its mods lands, so it never costs you a choice. It eases ')}<strong>{t('one')}</strong> {t('slot, though — expect a bigger saving on a short target than on a full six-mod one.')}</p>
+          {tx("⊕ An alternative slot is filled by whichever of its mods lands, so it never costs you a choice. It eases <0>one</0> slot, though — expect a bigger saving on a short target than on a full six-mod one.", [<strong key="0">{null}</strong>])}</p>
       )}
       {essenceFractureConflict && (
         <p className="rounded-md border border-amber-500/50 bg-amber-500/10 px-2 py-1.5 text-[11px] text-amber-700 dark:text-amber-300">
-          {t('⚠ This craft can’t be planned: a regular')} <strong>{t('essence')}</strong> {t('needs a')} <strong>{t('Magic')}</strong> {t('item, but a ')}<strong>{t('fractured')}</strong> {t('mod makes the craft start from a ')} <strong>{t('Rare')}</strong>{t('. Unlock the fractured mod (🔒→🔓) or remove the essence-only mod. To end up with a fractured mod, craft the item from white first, then fracture it — that last step doesn’t change this plan’s odds.')}</p>
+          {tx("⚠ This craft can’t be planned: a regular <0>essence</0> needs a <1>Magic</1> item, but a <2>fractured</2> mod makes the craft start from a <3>Rare</3>. Unlock the fractured mod (🔒→🔓) or remove the essence-only mod. To end up with a fractured mod, craft the item from white first, then fracture it — that last step doesn’t change this plan’s odds.", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>, <strong key="2">{null}</strong>, <strong key="3">{null}</strong>])}</p>
       )}
       {regularEssenceUsed && (
         <p className="text-[11px] text-muted-foreground">
@@ -230,22 +231,21 @@ const LabTargets: React.FC<{ lab: LabCraft }> = ({ lab }) => {
           (pin everything) is the one setting that breaks the panel: all three relaxation moves skip a
           pinned slot, so a fully pinned target collapses the frontier to the exact item alone. */}
       <p className="text-[11px] text-muted-foreground">
-        {t('📌 Pins a mod as')} <strong>{t('non-negotiable')}</strong>{t('. Given a budget, the search relaxes, swaps or drops ')}<strong>{t('unpinned')}</strong> {t('mods to find something you can actually afford — so pin only what you’d never trade away. Pin everything and there’s nothing left for it to search.')}</p>
+        {tx("📌 Pins a mod as <0>non-negotiable</0>. Given a budget, the search relaxes, swaps or drops <1>unpinned</1> mods to find something you can actually afford — so pin only what you’d never trade away. Pin everything and there’s nothing left for it to search.", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>])}</p>
       {fractured.size > 0 && (
         <p className="text-[11px] text-muted-foreground">
           {t('🔒 Fractured mods are treated as already carved on the base — the plan starts from a Rare holding them and rolls the rest around them (using the keep-your-item cost model). They’re never rerolled and are excluded from what an Annulment / Chaos can hit.')}</p>
       )}
       {desecratedUsed && (
         <p className="text-[11px] text-muted-foreground">
-          <span className="text-rose-600 dark:text-rose-300">{t('desecrated')}</span> {t('mods are added by a Desecration. A bone offers ')}<strong>{t('three')}</strong> {t('modifiers and you keep one — you can’t decline, so if all three are bad you still take one.')}{' '}
+          {tx("<0>desecrated</0> mods are added by a Desecration. A bone offers <1>three</1> modifiers and you keep one — you can’t decline, so if all three are bad you still take one. ", [<span key="0" className="text-rose-600 dark:text-rose-300">{null}</span>, <strong key="1">{null}</strong>])}
           {bossTargetable ? (
             <>{t('The boss omen that targets this mod narrows each of the three to a count-uniform 1-in-N over that boss’s pool (weights are unknown, so this is an approximation).')}</>
           ) : (
-            <>{t('The boss omens are')} <strong>{t('Weapon or Jewellery only')}</strong>{t(', so on this base the draw can’t be narrowed — and it isn’t over desecrated mods alone, since')}{' '}
-            <strong>{t('ordinary mods sit in the same pool')}</strong>{t('. On a Body Armour the desecrated mod you asked for turns up in the offer about ')}<strong>{t('1 time in 45')}</strong>{t('; you are only stuck with a desecrated mod you didn’t want when all three are, about 1 in 3,300.')}</>
+            <>{tx("The boss omens are <0>Weapon or Jewellery only</0>, so on this base the draw can’t be narrowed — and it isn’t over desecrated mods alone, since <1>ordinary mods sit in the same pool</1>. On a Body Armour the desecrated mod you asked for turns up in the offer about <2>1 time in 45</2>; you are only stuck with a desecrated mod you didn’t want when all three are, about 1 in 3,300.", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>, <strong key="2">{null}</strong>])}</>
           )}
           {normalTargets < 3 && fractured.size === 0 && (
-            <> {t('From scratch, a Desecration needs a Rare first, so include')} <strong>{t('3 rollable mods')}</strong> {t('(or start from an item) — otherwise this search comes back empty. (In game you could instead roll three throwaway mods and annul them off; the planner doesn’t look for that.)')}</>
+            <> {tx(" From scratch, a Desecration needs a Rare first, so include <0>3 rollable mods</0> (or start from an item) — otherwise this search comes back empty. (In game you could instead roll three throwaway mods and annul them off; the planner doesn’t look for that.)", [<strong key="0">{null}</strong>])}</>
           )}
         </p>
       )}

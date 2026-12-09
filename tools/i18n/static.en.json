@@ -11,5 +11,14 @@
   "True expected cost — what the craft costs playing optimally, recovering after a bad roll rather than starting over",
   "Budget mode, currency you do not own, and shareable links",
   "Free, no account, nothing to install — the whole engine runs in your browser.",
-  "It needs JavaScript enabled."
+  "It needs JavaScript enabled.",
+  "Bow",
+  "Crossbow",
+  "Quarterstaff",
+  "Spear",
+  "One Hand Mace",
+  "Two Hand Mace",
+  "Wand",
+  "Staff",
+  "Sceptre"
 ]

@@ -3,7 +3,7 @@ import type { PatchData } from '../../../packages/engine/src/types.ts';
 import { runeHint } from '../../lib/engine';
 import { formatCost, type Rates } from '../../lib/currency';
 import type { TargetInput } from '../../lib/engineTypes';
-import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /**
  * "These three become one modifier, three times over."
@@ -43,10 +43,7 @@ const RuneHint: React.FC<{
   return (
     <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 rounded-md border border-sky-500/50 bg-sky-500/10 px-2 py-1.5 text-[11px] text-sky-700 dark:text-sky-300">
       <span>
-        <strong>{o.count}× {o.element}</strong> {t('is reachable: these')} {o.count} {t('are different families, so they can all sit on one item. Socket')}{' '}
-        <strong>{o.rune}</strong>{cost ? ` (${cost})` : ''} {t('afterwards and every one of them becomes')}{' '}
-        {o.element}.
-      </span>
+        {tx("<0>{v}× {v2}</0> is reachable: these {v3} are different families, so they can all sit on one item. Socket <1>{v4}</1>{v5} afterwards and every one of them becomes {v6}.", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>], { v: o.count, v2: o.element, v3: o.count, v4: o.rune, v5: cost ? ` (${cost})` : '', v6: o.element })}</span>
       <span className="opacity-80">{o.caveat}</span>
     </p>
   );

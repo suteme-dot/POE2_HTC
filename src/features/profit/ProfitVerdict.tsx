@@ -1,6 +1,7 @@
 import React from 'react';
 import { cn } from '../../lib/utils';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /**
  * Is it worth crafting — at a glance. Two bars on one scale, what you SPEND against what you
@@ -17,7 +18,7 @@ export const ProfitVerdict: React.FC<{
   fmt: (ex: number) => string;
   /** What is crafted: "tablet" on the Tablets tab, "item" on the gear tabs. */
   noun?: string;
-}> = ({ spend, salePrice, salesOnWay, fmt, noun = 'tablet' }) => {
+}> = ({ spend, salePrice, salesOnWay, fmt, noun = t('one tablet') }) => {
   const get = (salePrice ?? 0) + salesOnWay;
   const profit = salePrice === undefined ? undefined : get - spend;
   const scale = Math.max(spend, get, 1e-9);
@@ -31,7 +32,7 @@ export const ProfitVerdict: React.FC<{
       role="img"
       aria-label={profit === undefined
         ? t('You spend about {v0} a craft. Type what it sells for to see if it pays.', { v0: fmt(spend) })
-        : t('You spend about {v0} and get about {v1}: a {v2} of {v3} per {noun}.', { v0: fmt(spend), v1: fmt(get), v2: profit >= 0 ? 'profit' : 'loss', v3: fmt(Math.abs(profit)), noun: noun })}
+        : t('You spend about {v0} and get about {v1}: a {v2} of {v3} per {noun}.', { v0: fmt(spend), v1: fmt(get), v2: profit >= 0 ? t('profit') : t('loss'), v3: fmt(Math.abs(profit)), noun: noun })}
     >
       <p
         key={`verdict-${key}`}
@@ -50,10 +51,10 @@ export const ProfitVerdict: React.FC<{
         )}
       </p>
 
-      <Bar label="You spend" value={fmt(spend)} tone="spend">
+      <Bar label={t('You spend')} value={fmt(spend)} tone="spend">
         <Fill key={`s-${key}`} width={pct(spend)} className="bg-gradient-to-r from-amber-600 to-amber-400" />
       </Bar>
-      <Bar label="You get" value={profit === undefined && salesOnWay === 0 ? '—' : fmt(get)} tone="get">
+      <Bar label={t('You get')} value={profit === undefined && salesOnWay === 0 ? '—' : fmt(get)} tone="get">
         {salePrice !== undefined && (
           <Fill key={`p-${key}`} width={pct(salePrice)} className="bg-gradient-to-r from-emerald-600 to-emerald-400" />
         )}
@@ -68,7 +69,7 @@ export const ProfitVerdict: React.FC<{
       </Bar>
       {salesOnWay > 0 && (
         <p className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="inline-block h-2 w-4 rounded-sm bg-emerald-500" /> {t('the')} {noun} {t('you asked for')}<span className="inline-block h-2 w-4 rounded-sm bg-emerald-300/60" /> {t('what you sell on the way')}</p>
+          <span className="inline-block h-2 w-4 rounded-sm bg-emerald-500" /> {tx(" the {v} you asked for<0/> what you sell on the way", [<span key="0" className="inline-block h-2 w-4 rounded-sm bg-emerald-300/60" />], { v: noun })}</p>
       )}
     </div>
   );

@@ -11,6 +11,7 @@ import BuilderColumn from './BuilderColumn';
 import { FOCUS_RING, selectCls } from './ui';
 import type { ItemCraft } from './useItemCraft';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /** The Item tab's first card: the item you hold — pasted or built — with its tiers and marks. */
 const YourItemCard: React.FC<{ it: ItemCraft }> = ({ it }) => {
@@ -145,11 +146,11 @@ const YourItemCard: React.FC<{ it: ItemCraft }> = ({ it }) => {
           )}
           {fracturedIds.size > 0 && (
             <p className="text-[11px] text-muted-foreground">
-              {t('🔒 Fractured mods are locked — the planner keeps them, never removes them, and they’re excluded from what an Annulment / Chaos / Essence can randomly remove (so those odds go up). An item holds')}<strong>{t('one')}</strong>{t(': a Fracturing Orb locks a random modifier and can’t be used on an item that already has one, so marking a second here clears the first.')}</p>
+              {tx("🔒 Fractured mods are locked — the planner keeps them, never removes them, and they’re excluded from what an Annulment / Chaos / Essence can randomly remove (so those odds go up). An item holds<0>one</0>: a Fracturing Orb locks a random modifier and can’t be used on an item that already has one, so marking a second here clears the first.", [<strong key="0">{null}</strong>])}</p>
           )}
           {itemMods.some((m) => m.source === 'desecrated') && (
             <p className="text-[11px] text-muted-foreground">
-              <span className="text-rose-600 dark:text-rose-300">{t('desecrated')}</span> {t('mods occupy a slot and a family like any other mod — that alone shifts your other currency odds. Pick one as the mod to sacrifice below and you’ll get an')}<strong>{t('Annulment + Omen of Light')}</strong> {t('option that removes it for certain (a plain Annulment only hits it 1-in-N at random).')}</p>
+              {tx("<0>desecrated</0> mods occupy a slot and a family like any other mod — that alone shifts your other currency odds. Pick one as the mod to sacrifice below and you’ll get an<1>Annulment + Omen of Light</1> option that removes it for certain (a plain Annulment only hits it 1-in-N at random).", [<span key="0" className="text-rose-600 dark:text-rose-300">{null}</span>, <strong key="1">{null}</strong>])}</p>
           )}
         </>
       )}

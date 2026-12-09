@@ -98,11 +98,11 @@ test('2b — craft along: the plan is followed one move at a time from the resul
   await expect(along).toBeVisible({ timeout: 60_000 });
   await along.click();
   const panel = page.getByRole('region', { name: '一緒にクラフト' });
-  await expect(panel.getByText(/全体で 0 手/)).toBeVisible();
+  await expect(panel.getByText(/（0 手）/)).toBeVisible();
 
   // Pick the first outcome offered: the move is counted and the panel moves on to the next one.
   await panel.getByRole('button').filter({ hasNotText: /^(元に戻す|やり直す|非表示)$/ }).first().click();
-  await expect(panel.getByText(/全体で 1 手/)).toBeVisible();
+  await expect(panel.getByText(/（1 手）/)).toBeVisible();
 
   expect(errors.filter(cspish), 'CSP refusals').toEqual([]);
 });
@@ -113,10 +113,10 @@ test('2c — an example craft on the empty Plan tab loads and solves in one clic
   await waitForReady(page);
 
   // The card opens on Starter: the build-type crafts are a chip away.
-  await page.getByRole('group', { name: '試すクラフト' }).getByRole('button', { name: 'Caster' }).click();
+  await page.getByRole('group', { name: '試すクラフト' }).getByRole('button', { name: 'キャスター' }).click();
   await page.getByRole('button', { name: /キャスター向け Wand/ }).click();
   // Its targets fill the card, and the true cost answers — exactly, with no bound marker.
-  await expect(page.getByText(/目標アイテム（3 Mods）/)).toBeVisible();
+  await expect(page.getByText(/目標アイテム（Mod 3 個）/)).toBeVisible();
   const cost = page.getByText('真の期待コスト').locator('xpath=following-sibling::span');
   await expect(cost).toBeVisible({ timeout: 60_000 });
   await expect(cost).not.toHaveText(/[≤≥]/);
@@ -131,12 +131,12 @@ test('2d — a build-type chip swaps the example crafts, and one of its crafts s
 
   // The card opens on Starter; the Defence chip swaps it for the Defence crafts.
   const chips = page.getByRole('group', { name: '試すクラフト' });
-  await chips.getByRole('button', { name: 'Defence' }).click();
-  await expect(chips.getByRole('button', { name: 'Defence' })).toHaveAttribute('aria-pressed', 'true');
+  await chips.getByRole('button', { name: '防御' }).click();
+  await expect(chips.getByRole('button', { name: '防御' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: /キャスター向け Wand/ })).toHaveCount(0);
 
   await page.getByRole('button', { name: /^Armour 靴/ }).click();
-  await expect(page.getByText(/目標アイテム（3 Mods）/)).toBeVisible();
+  await expect(page.getByText(/目標アイテム（Mod 3 個）/)).toBeVisible();
   const cost = page.getByText('真の期待コスト').locator('xpath=following-sibling::span');
   await expect(cost).toBeVisible({ timeout: 60_000 });
   await expect(cost).not.toHaveText(/[≤≥]/);
@@ -177,15 +177,15 @@ test('2e — a starter recipe loads at the typed item level and reads as what yo
   await waitForReady(page);
 
   const chips = page.getByRole('group', { name: '試すクラフト' });
-  await expect(chips.getByRole('button', { name: 'Starter' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(chips.getByRole('button', { name: '初心者向け' })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('spinbutton', { name: 'ベースのアイテムレベル（ilvl）' }).fill('16');
-  await page.getByRole('button', { name: /^高火力のBow/ }).click();
+  await page.getByRole('button', { name: /^高火力の弓/ }).click();
 
   // Its two slots fill the targets card, the second one of alternatives, and the rest of the item is
   // left free — "the others can be anything" — on both sides.
-  await expect(page.getByText(/目標アイテム（\d+ スロットs、6 Mods named\)/)).toBeVisible();
-  await expect(page.getByRole('button', { name: 'prefix を空けておくのをやめる' }).first()).toBeVisible();
-  await expect(page.getByRole('button', { name: 'suffix を空けておくのをやめる' }).first()).toBeVisible();
+  await expect(page.getByText(/目標アイテム（\d+ スロット、指定 Mod 6 個）/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'プレフィックスを空けておくのをやめる' }).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'サフィックスを空けておくのをやめる' }).first()).toBeVisible();
   const uses = page.getByRole('list', { name: '使用するもの' });
   await expect(uses).toBeVisible({ timeout: 60_000 });
   await expect(uses.getByText('Orb of Transmutation')).toBeVisible();
@@ -195,7 +195,7 @@ test('2e — a starter recipe loads at the typed item level and reads as what yo
   await expect(page.getByText(/\d\s?(ex|chaos|div)\b/)).toHaveCount(0);
 
   await page.getByRole('button', { name: /一緒にクラフト/ }).click();
-  await expect(page.getByRole('region', { name: '一緒にクラフト' }).getByText('0 手s ここまでで。')).toBeVisible();
+  await expect(page.getByRole('region', { name: '一緒にクラフト' }).getByText('ここまで 0 手。')).toBeVisible();
 
   expect(errors.filter(cspish), 'CSP refusals').toEqual([]);
 });
@@ -212,7 +212,7 @@ test('3 — item compute: the from-item planner answers on a held item', async (
   // Target one mod. The Item tab picks a target from a <select>, not from the "Add …" buttons the Lab
   // uses — those buttons here build the item you HOLD, which is why an unscoped click left
   // `Compute plan` disabled on "Pick at least one target mod above".
-  const picker = page.getByRole('combobox', { name: /目標の mod を追加/ });
+  const picker = page.getByRole('combobox', { name: /目標の Mod を追加/ });
   await expect(picker).toBeVisible();
 
   // The list opens with the two FREE-SLOT options ("Any prefix / Any suffix"), which are positions on
@@ -221,9 +221,9 @@ test('3 — item compute: the from-item planner answers on a held item', async (
   // around it: a craft of nothing but free slots has nothing to aim at, and Compute stays disabled.
   const compute = page.getByRole('button', { name: 'プランを計算' });
   await picker.selectOption('any:suffix');
-  await expect(page.getByRole('button', { name: /suffix を空けておくのをやめる/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /サフィックスを空けておくのをやめる/ })).toBeVisible();
   await expect(compute).toBeDisabled();
-  await page.getByRole('button', { name: /suffix を空けておくのをやめる/ }).click();
+  await page.getByRole('button', { name: /サフィックスを空けておくのをやめる/ }).click();
 
   const firstEnabled = await picker
     .locator('option:not([disabled]):not([value=""]):not([value^="any:"])')
@@ -386,7 +386,7 @@ test('8 — streamer gear loads over the network and lands on the Item tab', asy
 
   // The Item tab is showing (its sub-tabs are), and the gear's modifiers are on the item — a Remove
   // control exists only for a modifier the item actually holds.
-  await expect(page.getByRole('button', { name: '軽快な通貨チェック' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('button', { name: '簡易通貨チェック' })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole('button', { name: /アイテムから .* を削除/ }).first()).toBeVisible();
 
   expect(errors, 'console errors while loading streamer gear').toEqual([]);

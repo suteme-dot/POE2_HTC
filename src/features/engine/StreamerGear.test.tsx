@@ -67,7 +67,7 @@ describe('the streamer gear tab', () => {
     const staff = file.characters[0]!.items.find((i) => i.familyConflict.length > 0)!;
     await user.click(screen.getByRole('button', { name: new RegExp(staff.name) }));
 
-    expect(await screen.findByText(/同じファミリーのModが2つ/)).toBeInTheDocument();
+    expect(await screen.findByText(/ファミリーの Mod が2つ付いています/)).toBeInTheDocument();
     expect(screen.getByText(new RegExp(`${staff.mods.length} 個中 ${staff.mods.length - 1} 個の Mod`)))
       .toBeInTheDocument();
   });
@@ -76,7 +76,7 @@ describe('the streamer gear tab', () => {
     const { user } = await open();
     const helm = file.characters[0]!.items.find((i) => i.slot === 'Helm')!;
     await user.click(screen.getByRole('button', { name: new RegExp(helm.name) }));
-    expect(await screen.findByText(new RegExp(`${helm.mods.length} の modifier はすべて引き継がれます`))).toBeInTheDocument();
+    expect(await screen.findByText(new RegExp(`${helm.mods.length} の Mod はすべて引き継がれます`))).toBeInTheDocument();
   });
 
   /**
@@ -113,12 +113,12 @@ describe('the streamer gear tab', () => {
     const { user } = await open();
     const helm = file.characters[0]!.items.find((i) => i.slot === 'Helm')!;
     await user.click(screen.getByRole('button', { name: new RegExp(helm.name) }));
-    expect(await screen.findByText(/whiteのベース上でプランを立てます/)).toBeInTheDocument();
-    expect(screen.getByText(/現在の内容を置き換えます/)).toBeInTheDocument();
+    expect(await screen.findByText(/白の .* から計画し/)).toBeInTheDocument();
+    expect(screen.getByText(/今あるものを置き換えます/)).toBeInTheDocument();
     // Spelled out in full, because JSX drops the space between an element and text across a line
     // break and this shipped reading "I have an itemand leaves your own item alone".
-    expect(screen.getByText(/これを目標にして/).textContent)
-      .toMatch(/自分のアイテムには手を加えない/);
+    expect(screen.getByText(/の目標に設定し/).textContent)
+      .toMatch(/お持ちのアイテムはそのまま/);
   });
 
   it('says so, rather than hanging, when the gear file cannot be fetched', async () => {
@@ -162,11 +162,11 @@ describe('an item a rune made', () => {
   it('says a rune finishes the craft, and which one', async () => {
     const { user } = await open();
     await user.click(screen.getByRole('button', { name: new RegExp(staffOf().name) }));
-    const note = (await screen.findByText(/rune で作られました/)).closest('p')!;
+    const note = (await screen.findByText(/ルーンを使って作られています/)).closest('p')!;
     // Named twice on purpose — once as the step that finishes the craft, once in the caveat about
     // what it converts — so this asserts the paragraph, not a unique node.
     expect(note.textContent).toMatch(/passion-of-aldur/);
-    expect(note.textContent).toMatch(/family をまたぐ modifiers/);
+    expect(note.textContent).toMatch(/ファミリーの異なる/);
   });
 });
 
@@ -192,8 +192,8 @@ describe('items the character wears that the tab does not show', () => {
     ]));
     await open();
     const note = screen.getByText(/非表示:/).closest('div')!;
-    expect(note.textContent).toMatch(/Unique はクラフトできません/);
-    expect(note.textContent).toMatch(/このアプリはまだ読み取れません/);
+    expect(note.textContent).toMatch(/ユニークはクラフトできません/);
+    expect(note.textContent).toMatch(/このアプリでまだ読み取れない/);
     expect(note.textContent).toMatch(/Doom Shell \(BodyArmour\) — “Grand Regalia” is not a base in the 0\.5\.0 data/);
   });
 

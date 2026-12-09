@@ -16,6 +16,7 @@ import { useDefaultBase, useEngine } from './useEngine';
 import { useSolveRunner } from './useSolveRunner';
 import type { SolveRequest } from '../../lib/solve';
 import { craftSig } from '../../lib/craftAlong';
+import { t } from '../../i18n/index.ts';
 
 /** Rarity → per-side slot cap (magic = 1 prefix + 1 suffix, rare = 3 + 3). */
 export const CAP: Record<'magic' | 'rare', number> = { magic: 1, rare: 3 };
@@ -316,7 +317,7 @@ export function useItemCraft() {
    * from a broken one.
    */
   const blockedBy: string | null = target.length === 0
-    ? 'Pick at least one target mod above.'
+    ? t('Pick at least one target mod above.')
     : null;
   /**
    * Did the true-cost model actually answer? ONE predicate, because two things hang off it and they
@@ -347,7 +348,7 @@ export function useItemCraft() {
   const spareBlock = (side: 'prefix' | 'suffix'): string | null =>
     (roomOnSide(side, target, modById, { limits, spare }) > 0
       ? null
-      : `this side is full (max ${side === 'prefix' ? limits.prefixes : limits.suffixes})`);
+      : t('this side is full (max {n})', { n: side === 'prefix' ? limits.prefixes : limits.suffixes }));
   const addSpare = (side: 'prefix' | 'suffix') => {
     if (spareBlock(side) !== null) return;
     setSpare(withSpare(spare, side, 1));

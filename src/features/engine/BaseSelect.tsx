@@ -21,8 +21,8 @@ function variantSuffix(base: EngineBase): string {
   return base.id.startsWith(base.category) ? base.id.slice(base.category.length).replace(/^_/, '') : '';
 }
 
-const ATTR: Record<string, string> = { str: 'Str', dex: 'Dex', int: 'Int' };
-const DEFENCE: Record<string, string> = { str: 'Armour', dex: 'Evasion', int: 'ES' };
+const ATTR: Record<string, string> = { str: t('Str'), dex: t('Dex'), int: t('Int') };
+const DEFENCE: Record<string, string> = { str: t('Armour'), dex: t('Evasion'), int: t('ES') };
 // Show single attributes first (Str/Dex/Int), then the hybrids, in a stable, intuitive order.
 const VARIANT_RANK = ['str', 'dex', 'int', 'str_dex', 'str_int', 'dex_int'];
 
@@ -36,7 +36,7 @@ const VARIANT_RANK = ['str', 'dex', 'int', 'str_dex', 'str_int', 'dex_int'];
  */
 const ELEMENT_RANK = ['', 'fire', 'cold', 'lightning', 'physical', 'chaos'];
 const ELEMENT: Record<string, string> = {
-  fire: 'Fire', cold: 'Cold', lightning: 'Lightning', physical: 'Physical', chaos: 'Chaos',
+  fire: t('Fire'), cold: t('Cold'), lightning: t('Lightning'), physical: t('Physical'), chaos: t('Chaos'),
 };
 
 /**
@@ -58,7 +58,7 @@ function shortNames(name: string): string {
 function variantLabel(base: EngineBase, elementSplit: boolean): string {
   const suffix = variantSuffix(base);
   if (elementSplit) {
-    const head = suffix === '' ? 'Any element' : `${ELEMENT[suffix] ?? suffix} only`;
+    const head = suffix === '' ? t('Any element') : t('{element} only', { element: ELEMENT[suffix] ?? suffix });
     return base.name && base.name !== base.id ? `${head} · ${shortNames(base.name)}` : head;
   }
   const parts = suffix.split('_').filter(Boolean);

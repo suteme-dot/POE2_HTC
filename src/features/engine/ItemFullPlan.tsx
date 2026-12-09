@@ -15,6 +15,7 @@ import RuneHint from './RuneHint';
 import { FOCUS_RING, selectCls } from './ui';
 import type { ItemCraft } from './useItemCraft';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /**
  * Adding a FREE slot, from the same `<select>` the mods come from.
@@ -42,7 +43,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
           {t('Copy my current mods')}</Button>
       </div>
       <p className="text-[11px] text-muted-foreground">
-        {t('Pick the')} <strong>{t('final')}</strong> {t('mods you want. Any mod on your item that isn’t in this list is treated as junk and removed')}{freeSlots > 0 ? t(' — except for the free slots below, which may keep one') : ''}{t('. The plan below keeps everything you already have that’s in the target.')}</p>
+        {tx("Pick the <0>final</0> mods you want. Any mod on your item that isn’t in this list is treated as junk and removed{v}. The plan below keeps everything you already have that’s in the target.", [<strong key="0">{null}</strong>], { v: freeSlots > 0 ? t(' — except for the free slots below, which may keep one') : '' })}</p>
 
       <div className="flex flex-wrap gap-3">
         <label className="flex flex-col gap-1">
@@ -64,7 +65,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
               const why = spareBlock(side);
               return (
                 <option key={side} value={`any:${side}`} disabled={why !== null}>
-                  {side === 'prefix' ? t('P') : t('S')} {t('· Any')} {side} {t('— I don’t care what lands here')}{why ? ` — ${why}` : ''}
+                  {tx("{v} · Any {v2} — I don’t care what lands here{v3}", [], { v: side === 'prefix' ? t('P') : t('S'), v2: side === 'prefix' ? t('prefix') : t('suffix'), v3: why ? ` — ${why}` : '' })}
                 </option>
               );
             })}
@@ -93,7 +94,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
       </div>
       {addingTo !== null && (
         <p className="flex flex-wrap items-center gap-2 rounded-md border border-sky-500/50 bg-sky-500/10 px-2 py-1.5 text-[11px] text-sky-700 dark:text-sky-300">
-          <span>{t('Choose a mod above to add as an')} <strong>{t('alternative')}</strong> {t('— the slot is filled by whichever one lands.')}</span>
+          <span>{tx("Choose a mod above to add as an <0>alternative</0> — the slot is filled by whichever one lands.", [<strong key="0">{null}</strong>])}</span>
           <button onClick={() => setAddingTo(null)} className={`underline ${FOCUS_RING}`}>{t('Cancel')}</button>
         </p>
       )}
@@ -109,16 +110,16 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
         });
         const n = (k: string): number => per.filter((x) => x === k).length;
         const parts: React.ReactNode[] = [];
-        if (n('have') > 0) parts.push(<span key="h" className="text-emerald-600 dark:text-emerald-400"><strong>{n('have')}</strong> {t('already on your item')}</span>);
-        if (n('reroll') > 0) parts.push(<span key="r" className="text-amber-700 dark:text-amber-300"><strong>{n('reroll')}</strong> {t('to re-roll')}</span>);
-        if (n('add') > 0) parts.push(<span key="a" className="text-sky-700 dark:text-sky-300"><strong>{n('add')}</strong> {t('to add')}</span>);
+        if (n('have') > 0) parts.push(<span key="h" className="text-emerald-600 dark:text-emerald-400">{tx("<0>{v}</0> already on your item", [<strong key="0">{null}</strong>], { v: n('have') })}</span>);
+        if (n('reroll') > 0) parts.push(<span key="r" className="text-amber-700 dark:text-amber-300">{tx("<0>{v}</0> to re-roll", [<strong key="0">{null}</strong>], { v: n('reroll') })}</span>);
+        if (n('add') > 0) parts.push(<span key="a" className="text-sky-700 dark:text-sky-300">{tx("<0>{v}</0> to add", [<strong key="0">{null}</strong>], { v: n('add') })}</span>);
         // A free slot is in none of the three states above: nothing has to be there, so it is
         // neither held, nor to re-roll, nor to add. Left out of them and counted here instead.
-        if (freeSlots > 0) parts.push(<span key="f" className="text-muted-foreground"><strong>{freeSlots}</strong> {t('free')}</span>);
+        if (freeSlots > 0) parts.push(<span key="f" className="text-muted-foreground">{tx("<0>{v}</0> free", [<strong key="0">{null}</strong>], { v: freeSlots })}</span>);
         return (
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md border border-border bg-muted/40 px-3 py-2 text-xs">
             <span className="font-semibold text-foreground">
-              {targetSlots.length + freeSlots} {t('slot')}{targetSlots.length + freeSlots === 1 ? '' : t('s')}:
+              {t('{n} slots:', { n: targetSlots.length + freeSlots })}
             </span>
             {parts.map((el, i) => (
               <React.Fragment key={i}>{i > 0 && <span className="text-muted-foreground">·</span>}{el}</React.Fragment>
@@ -132,7 +133,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
         <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           {t('The target item, already made:')}<GearTradeLink
             data={engine.data} league={priceBasis(engine).league} baseId={baseId}
-            slots={slotsOfTargets(target)} rarity="nonunique" label="the target item"
+            slots={slotsOfTargets(target)} rarity="nonunique" label={t('the target item')}
           />
         </p>
       )}
@@ -198,7 +199,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
                     className="shrink-0 rounded bg-amber-500/15 px-1.5 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300"
                     title={t('Your item has this at {heldLabel}, below the tier you want — the planner has to strip it and re-roll the slot, which costs more than an empty slot would', { heldLabel: heldLabel })}
                   >
-                    {t('↻ yours is')} {heldLabel} {t('— must re-roll')}</span>
+                    {tx("↻ yours is {v} — must re-roll", [], { v: heldLabel })}</span>
                 )}
                 {state === 'add' && (
                   <span
@@ -233,7 +234,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
                 className={`shrink-0 rounded border border-dashed border-border px-1.5 py-0.5 text-[11px] text-muted-foreground hover:text-foreground hover:border-foreground/50 ${FOCUS_RING}`}
                 title={t('Add an alternative: this slot is filled by whichever of its mods lands, so you don’t have to pick one')}
               >
-                <span aria-hidden="true">⊕ </span>{t('or…')}</button>
+                {tx("<0>⊕ </0>or…", [<span key="0" aria-hidden="true">{null}</span>])}</button>
             );
             if (slot.members.length === 1) {
               return (
@@ -270,7 +271,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
       <FreeSlotNote spare={spare} fromWhite={false} />
       {targetSlots.some((sl) => sl.members.length > 1) && (
         <p className="text-[11px] text-muted-foreground">
-          {t('⊕ An alternative slot is filled by whichever of its mods lands, so it never costs you a choice. It eases ')}<strong>{t('one')}</strong> {t('slot, though — expect a bigger saving on a short target than on a full six-mod one.')}</p>
+          {tx("⊕ An alternative slot is filled by whichever of its mods lands, so it never costs you a choice. It eases <0>one</0> slot, though — expect a bigger saving on a short target than on a full six-mod one.", [<strong key="0">{null}</strong>])}</p>
       )}
 
       <CurrencyExclusions />
@@ -298,8 +299,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
           <SearchEffortHint />
           {tookMs !== null && (
             <p className="text-[11px] text-muted-foreground" role="status">
-              {t('Last solve took')} <strong className="tabular-nums">{(tookMs / 1000).toFixed(1)}{t('s')}</strong>.
-            </p>
+              {tx("Last solve took <0>{v}s</0>.", [<strong key="0" className="tabular-nums">{null}</strong>], { v: (tookMs / 1000).toFixed(1) })}</p>
           )}
         </>
       )}

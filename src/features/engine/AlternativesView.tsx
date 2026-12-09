@@ -4,6 +4,7 @@ import { Badge } from '../../components/ui/badge';
 import type { EngineAlternative, EngineAlternatives, EngineSlot } from '../../lib/engine';
 import { exactExalts, formatChance, formatIn, formatOdds, pickUnit, type CostUnit, type Rates } from '../../lib/currency';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /**
  * Odds of FINISHING inside the budget. Small values still matter here (row 0 is often ~0.1%).
@@ -112,9 +113,7 @@ const Row: React.FC<{ alt: EngineAlternative; budget: number; best: boolean; uni
               of this sequence does, next to the in-budget odds that are this panel's whole point. */}
           <li className="pt-1 text-[11px] text-muted-foreground">
             {alt.plan.probability > 0 && (
-              <>{t('One clean run lands')} {formatChance(alt.plan.probability)} {t('and costs')}{' '}
-                <span title={exactExalts(alt.plan.perAttempt)}>{formatIn(unit, alt.plan.perAttempt)}</span>
-                {' '}{t('— that’s a')} {fmtPct(alt.inBudget)} {t('chance of getting there for ≤')} {formatIn(unit, budget)}.</>
+              <>{tx("One clean run lands {v} and costs <0>{v2}</0> — that’s a {v3} chance of getting there for ≤ {v4}.", [<span key="0" title={exactExalts(alt.plan.perAttempt)}>{null}</span>], { v: formatChance(alt.plan.probability), v2: formatIn(unit, alt.plan.perAttempt), v3: fmtPct(alt.inBudget), v4: formatIn(unit, budget) })}</>
             )}
           </li>
         </ol>
@@ -150,7 +149,7 @@ const AlternativesView: React.FC<{ alts: EngineAlternatives; budget: number; rat
       <Card className="p-6 text-center text-sm text-muted-foreground space-y-1">
         <p className="font-medium text-foreground">{t('No craftable alternative found.')}</p>
         <p>
-          {t('This isn’t about the')} {formatIn(unit, budget)} {t('— the closest item is always listed, however long the odds. Nothing in this target’s neighbourhood could be planned at all, which usually means a target tier gated above the item level, or a mod that can’t roll on this base. If neither applies, the craft may still be reachable by a route the planner doesn’t explore.')}</p>
+          {tx("This isn’t about the {v} — the closest item is always listed, however long the odds. Nothing in this target’s neighbourhood could be planned at all, which usually means a target tier gated above the item level, or a mod that can’t roll on this base. If neither applies, the craft may still be reachable by a route the planner doesn’t explore.", [], { v: formatIn(unit, budget) })}</p>
       </Card>
     );
   }
@@ -165,11 +164,11 @@ const AlternativesView: React.FC<{ alts: EngineAlternatives; budget: number; rat
             <Badge variant="outline" title={t('The node cap stopped the search early — farther alternatives may exist. The ends of this list are solid; the middle is sampled.')}>
               {t('stopped early')}</Badge>
           )}
-          <span>{t('checked')} {alts.nodesEvaluated.toLocaleString()} {t('items')}</span>
+          <span>{tx("checked {v} items", [], { v: alts.nodesEvaluated.toLocaleString() })}</span>
         </div>
       </div>
       <p className="text-xs text-muted-foreground">
-        {t('Each row is a real item and your chance of')} <strong>{t('finishing it')}</strong> {t('for ≤')} {formatIn(unit, budget)} {t('— not an average cost, which busts about half the time. Ranked closest to what you asked for first, so the odds rise as you read down.')}</p>
+        {tx("Each row is a real item and your chance of <0>finishing it</0> for ≤ {v} — not an average cost, which busts about half the time. Ranked closest to what you asked for first, so the odds rise as you read down.", [<strong key="0">{null}</strong>], { v: formatIn(unit, budget) })}</p>
       <div className="space-y-2">
         {alts.rows.map((a, i) => <Row key={i} alt={a} budget={budget} best={i === bestIdx} unit={unit} />)}
       </div>

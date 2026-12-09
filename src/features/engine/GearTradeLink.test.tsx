@@ -67,10 +67,10 @@ describe('the items to buy instead', () => {
         recompute={() => {}} solvedFor={{ baseId: 'Wands', targets }}
       />,
     );
-    const magic = searchOf(await screen.findByRole('link', { name: /Magic · #% increased Spell Damage をトレードで検索/ }));
+    const magic = searchOf(await screen.findByRole('link', { name: /マジック · #% increased Spell Damage をトレードで検索/ }));
     expect(magic.filters.type_filters.filters['rarity']).toEqual({ option: 'magic' });
     expect(magic.stats[1]!.filters[0]).toEqual({ id: 'explicit.stat_2974417149', value: { min: 105 }, disabled: false });
-    const rare = searchOf(screen.getByRole('link', { name: /Rare · \+# to maximum Mana をトレードで検索/ }));
+    const rare = searchOf(screen.getByRole('link', { name: /レア · \+# to maximum Mana をトレードで検索/ }));
     expect(rare.filters.type_filters.filters['rarity']).toEqual({ option: 'rare' });
     expect(screen.getAllByRole('link', { name: /をトレードで検索/ })).toHaveLength(3);
   });
@@ -86,7 +86,7 @@ describe('what to look for when you buy one (the Item tab)', () => {
       holdings: [h([], [], 100), h([[SPELL]], ['#% increased Spell Damage'], 60), h([[SPELL], [MANA]], ['#% increased Spell Damage', '+# to maximum Mana'], 0)],
     };
     render(<WhatToBuy markov={markov} trade={{ data, league: LEAGUE, baseId: 'Wands', targets }} />);
-    const q = searchOf(await screen.findByRole('link', { name: 'a Rare with #% increased Spell Damage をトレードで検索' }));
+    const q = searchOf(await screen.findByRole('link', { name: '#% increased Spell Damage が付いたレア をトレードで検索' }));
     expect(q.filters.type_filters.filters['rarity']).toEqual({ option: 'rare' });
     expect(q.stats[1]!.filters[0]!.value).toEqual({ min: 105 });
   });

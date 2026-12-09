@@ -61,7 +61,7 @@ describe('AlternativesView', () => {
     render(<AlternativesView alts={alts} budget={30} />);
     expect(screen.queryByText(/Transmut/)).not.toBeInTheDocument();
     await user.click(screen.getAllByTitle(/このアイテムに到達する最安の方法を表示/)[0]!);
-    expect(screen.getByText(/到達できる確率（コスト ≤/)).toBeInTheDocument();
+    expect(screen.getByText(/以下で到達できる確率は/)).toBeInTheDocument();
     expect(screen.getAllByText(/Transmut|Exalted|Chaos|Alchemy|Regal|Augment/).length).toBeGreaterThan(0);
   });
 
@@ -98,7 +98,7 @@ describe('AlternativesView — the empty frontier', () => {
   it('does not blame the budget', () => {
     const { container } = render(<AlternativesView alts={empty} budget={5} />);
     const text = (container.textContent ?? '').replace(/\s+/g, ' ');
-    expect(text).toMatch(/これは次に関するものではありません/);
+    expect(text).toMatch(/の問題ではありません/);
     expect(text).not.toMatch(/nothing fits|too low|raise your budget|afford/i);
   });
 
@@ -130,7 +130,7 @@ describe('AlternativesView — what an expanded plan may claim', () => {
     const user = userEvent.setup();
     render(<AlternativesView alts={alts} budget={30} />);
     await user.click(screen.getAllByTitle(/このアイテムに到達する最安の方法を表示/)[0]!);
-    expect(screen.getByText(/順調に進んだ1回で到達するのは/)).toBeInTheDocument();
+    expect(screen.getByText(/一発で成功すると/)).toBeInTheDocument();
     expect(screen.queryByText(/expected/)).toBeNull();
     expect(screen.queryByText(/attempts/)).toBeNull();
   });

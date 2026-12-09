@@ -16,6 +16,7 @@ import type {
   TargetInput, AltTargetInput,
 } from './engineTypes.ts';
 import { t } from '../i18n/index.ts';
+import { START_OVER } from './stateWords';
 
 // ── Labels ────────────────────────────────────────────────────────────────────
 
@@ -48,7 +49,7 @@ const CURRENCY_LABEL: Record<Exclude<PlanStep['currency'], 'throwaway'>, string>
 };
 
 function tierLabel(display: number, tierCount: number, name: string, ilvl: number, range: string): string {
-  const head = display === tierCount ? `T${display} · any` : `T${display}`;
+  const head = display === tierCount ? t('T{n} · any', { n: display }) : `T${display}`;
   return t('{head} · {name} · ilvl {ilvl}{range}', { head: head, name: name, ilvl: ilvl, range: range });
 }
 
@@ -215,7 +216,7 @@ export function buildItemState(data: PatchData, item: ExistingItem): ItemState {
 export function addBlockedReason(data: PatchData, state: ItemState, mod: Mod): string {
   const onSide = mod.type === 'prefix' ? state.prefixes.length : state.suffixes.length;
   const cap = state.rarity === 'magic' ? 1 : 3;
-  if (onSide >= cap) return t('the {v0} side is full', { v0: mod.type });
+  if (onSide >= cap) return mod.type === 'prefix' ? t('the prefix side is full') : t('the suffix side is full');
   if (!familyAvailable(data, state, mod)) return t('its “{v0}” family is already on the item', { v0: mod.family });
   // A carved or essence-only mod IS craftable on this base — just not by the orb being asked about.
   // The catch-all below said "it can’t roll on this base", which is false for these three and sends
@@ -238,7 +239,7 @@ export function mapFrontier(data: PatchData, res: ParetoResult, poolAssumed = fa
       (s.currency === 'throwaway' ? [[s.throwaway.id, s.throwaway.side] as const] : [])));
     const removed = (id: string): string => {
       const side = throwaways.get(id);
-      return side === undefined ? text(id) : t('the throwaway {side}', { side: side });
+      return side === undefined ? text(id) : side === 'prefix' ? t('the throwaway prefix') : t('the throwaway suffix');
     };
     return {
     probability: plan.probability,
@@ -277,9 +278,9 @@ export function mapFrontier(data: PatchData, res: ParetoResult, poolAssumed = fa
       const target = step.currency === 'alchemy' ? step.adds.map(text).join(' + ')
         : step.currency === 'greater-exalt' ? step.adds.map((a) => `+${text(a.modId)}`).join('  ')
         : step.currency === 'chaos' ? `−${text(step.remove)}  +${text(step.add)}`
-        : step.currency === 'perfect-essence' ? `+${text(step.add)}  −${removed(step.remove)} (random)`
-        : step.currency === 'annul' ? `removes ${text(step.remove)}`
-        : step.currency === 'throwaway' ? `any ${step.throwaway.side} — a throwaway for the next step to remove`
+        : step.currency === 'perfect-essence' ? t('+{add}  −{removed} (random)', { add: text(step.add), removed: removed(step.remove) })
+        : step.currency === 'annul' ? t('removes {mod}', { mod: text(step.remove) })
+        : step.currency === 'throwaway' ? (step.throwaway.side === 'prefix' ? t('any prefix — a throwaway for the next step to remove') : t('any suffix — a throwaway for the next step to remove'))
         : text(sr.target);
       return { n: i + 1, currency: step.currency, orb, label, target, prob: sr.prob };
     }),
@@ -386,7 +387,7 @@ function actionLabel(data: PatchData, action: McAction): string {
   }
   // Not a currency: abandoning the craft and buying another base. Named for what the player does, not
   // for what it costs — "Restart" beside a 0ex price would read as a bug rather than as a free reroll.
-  if (action.currency === 'restart') return 'Start over with a new base';
+  if (action.currency === 'restart') return START_OVER;
   if (action.currency === 'perfect-essence') {
     const sideLabel = action.side === 'prefix' ? 'Sinistral' : action.side === 'suffix' ? 'Dextral' : null;
     return sideLabel ? t('Perfect Essence ({sideLabel})', { sideLabel: sideLabel }) : 'Perfect Essence';

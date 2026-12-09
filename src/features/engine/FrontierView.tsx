@@ -6,6 +6,7 @@ import { Badge } from '../../components/ui/badge';
 import type { EngineResult } from '../../lib/engine';
 import { exactExalts, formatChance, formatIn, pickUnit } from '../../lib/currency';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /** The (expected cost ↔ success probability) frontier: one card per non-dominated plan. */
 const FrontierView: React.FC<{
@@ -19,7 +20,7 @@ const FrontierView: React.FC<{
   // Likeliest first: the frontier is built cheapest-run → surest-run, and the route a player reaches
   // for is the one that lands, not the one that is cheap to fail at.
   const ordered = [...result.frontier].reverse();
-  const heading = title ?? 'Your options — likeliest first';
+  const heading = title ?? t('Your options — likeliest first');
 
   return (
   <div className="space-y-3">
@@ -37,8 +38,7 @@ const FrontierView: React.FC<{
             reader looking at "how hard did it try" is already looking, and it is stated only when a
             search actually ran: a planner that DECLINED reports 0 plans and gets no claim at all. */}
         <span>
-          {t('checked')} {result.plansEvaluated.toLocaleString()} {t('plan')}{result.plansEvaluated === 1 ? '' : t('s')}
-          {result.plansEvaluated > 0 && t(' · every orb strength')}
+          {tx("checked {v} plan{v3}", [], { v: result.plansEvaluated.toLocaleString(), v3: result.plansEvaluated > 0 && t(' · every orb strength') })}
         </span>
       </div>
     </div>
@@ -64,7 +64,7 @@ const FrontierView: React.FC<{
           <>
             <p className="font-medium text-foreground">{t('No step-by-step route for this craft.')}</p>
             <p>{result.reason}</p>
-            <p>{t('The')} <strong>{t('true expected cost')}</strong> {t('above is worked out a different way and isn’t limited to fixed routes: if it shows a number, the craft is reachable.')}</p>
+            <p>{tx("The <0>true expected cost</0> above is worked out a different way and isn’t limited to fixed routes: if it shows a number, the craft is reachable.", [<strong key="0">{null}</strong>])}</p>
           </>
         ) : (
           <>

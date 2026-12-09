@@ -3,6 +3,7 @@ import { Card } from '../../components/ui/card';
 import { Button } from '../../components/ui/button';
 import { BotTrap, MAX_MESSAGE, SendFailed, sendFeedback, startBotCheck, type SendStatus } from './feedbackForm';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 export const WHAT_NEXT_PANEL_ID = 'what-next-panel';
 
@@ -43,7 +44,7 @@ const WhatNext: React.FC<{ version: string; open: boolean; onClose: () => void }
 
       {status.kind === 'sent' ? (
         <p role="status" className="text-sm">
-          <strong>{t('Thank you!')}</strong> {t('It helps decide what comes next.')}</p>
+          {tx("<0>Thank you!</0> It helps decide what comes next.", [<strong key="0">{null}</strong>])}</p>
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); if (canSend) void send(); }} className="space-y-3">
           <label htmlFor={field} className="block text-xs text-muted-foreground">

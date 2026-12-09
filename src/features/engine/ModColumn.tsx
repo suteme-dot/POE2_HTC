@@ -8,12 +8,12 @@ import { t } from '../../i18n/index.ts';
 // mods use "T1"…"Tn" ("Tn · any" for the any-tier worst); essence mods use the level (Lesser/Normal/
 // Greater). The full name/ilvl label is shown in the target list once added.
 function tierHead(mod: EngineMod, ti: EngineMod['tiers'][number]): string {
-  if (mod.source === 'desecrated') return 'desecrated';
+  if (mod.source === 'desecrated') return t('desecrated');
   if (mod.source === 'essence') {
     const m = ti.name.match(/^(Lesser|Greater) Essence of/);
-    return m ? m[1]! : 'Normal';
+    return m ? (m[1] === 'Lesser' ? t('Lesser') : t('Greater')) : t('Normal');
   }
-  return ti.display === mod.tiers.length ? `T${ti.display} · any` : `T${ti.display}`;
+  return ti.display === mod.tiers.length ? t('T{n} · any', { n: ti.display }) : `T${ti.display}`;
 }
 function tierOption(mod: EngineMod, ti: EngineMod['tiers'][number]): string {
   const head = tierHead(mod, ti);
@@ -87,7 +87,7 @@ const ModColumn: React.FC<ModColumnProps> = ({
               disabled={disabled}
               onChange={(e) => onPickTier(m.id, Number(e.target.value))}
               // "T1 · 165–179" means nothing without knowing which mod it belongs to.
-              aria-label={t('{v0} for {v1}', { v0: isEssence ? 'Essence level' : 'Target tier', v1: m.text })}
+              aria-label={(isEssence ? t('Essence level for {mod}', { mod: m.text }) : t('Target tier for {mod}', { mod: m.text }))}
               {...(reasonId ? { 'aria-describedby': reasonId } : {})}
             >
               {m.tiers.map((ti) => <option key={ti.display} value={ti.display}>{tierOption(m, ti)}</option>)}

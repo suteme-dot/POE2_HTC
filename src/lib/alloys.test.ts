@@ -53,7 +53,7 @@ describe('Alloys — identity', () => {
     const listed = listPerfectEssences(data, 'Wands');
     expect(listed.some((m) => m.source === 'alloy')).toBe(true);
     expect(listed.some((m) => m.source === 'perfect')).toBe(true);
-    expect(modSourceLabel('alloy')).toBe(' · Alloy');
+    expect(modSourceLabel('alloy')).toBe(' · 合金');
   });
 });
 
@@ -107,13 +107,13 @@ describe('Alloys — the rule that had to be preserved on purpose', () => {
   it('still refuses a second crafted modifier when the first is an Alloy', () => {
     const a = mod('a', 'alloy');
     const b = mod('b', 'perfect');
-    expect(whyNotAdd(b, [{ modId: 'a', tierDisplay: 1 }], byId(a, b))).toMatch(/crafted modifier は1つ/);
+    expect(whyNotAdd(b, [{ modId: 'a', tierDisplay: 1 }], byId(a, b))).toMatch(/クラフト Mod は1つ/);
   });
 
   it('refuses an Alloy on top of a regular essence too', () => {
     const e = mod('e', 'essence');
     const a = mod('a', 'alloy');
-    expect(whyNotAdd(a, [{ modId: 'e', tierDisplay: 1 }], byId(e, a))).toMatch(/crafted modifier は1つ/);
+    expect(whyNotAdd(a, [{ modId: 'e', tierDisplay: 1 }], byId(e, a))).toMatch(/クラフト Mod は1つ/);
   });
 
   it('allows an Alloy beside an ordinary mod', () => {

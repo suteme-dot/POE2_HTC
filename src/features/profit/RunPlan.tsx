@@ -2,6 +2,7 @@ import React from 'react';
 import { cn } from '../../lib/utils';
 import type { RunPlan } from '../../lib/profit';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 const pct = (x: number): string => (x >= 0.995 ? '100%' : x < 0.005 ? 'under 1%' : `${Math.round(x * 100)}%`);
 
@@ -17,31 +18,28 @@ export const RunPlanView: React.FC<{
   fmt: (ex: number) => string;
   /** What is crafted, one and many: a tablet on the Tablets tab, an item on the gear tabs. */
   noun?: readonly [string, string];
-}> = ({ plan, perCraft, fmt, noun: [one, many] = ['tablet', 'tablets'] }) => {
+}> = ({ plan, perCraft, fmt, noun: [one, many] = [t('tablet'), t('tablets')] }) => {
   if (plan.rows.length === 0) return null;
   const best = plan.rows.find((r) => r.crafts === plan.best);
-  const tablets = (n: number): string => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
+  const tablets = (n: number): string => t('{n} {noun}', { n: n.toLocaleString('en'), noun: n === 1 ? one : many });
   return (
     <div className="space-y-2 rounded-lg border border-border/70 bg-background/40 p-3">
       <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('Plan a run')}</h4>
       <p className="text-sm">
         {best ? (
           <>
-            {t('Craft')} <strong className="text-emerald-400">{tablets(best.crafts)}</strong> {t('and you come out ahead')}{' '}
-            <strong>{pct(best.ahead)}</strong> {t('of the time — about')}{' '}
-            <strong className="tabular-nums text-emerald-400">{fmt(best.profit)}</strong> {t('over the run. Have about')}{' '}
-            <strong className="tabular-nums">{fmt(best.bankroll)}</strong> {t('on hand: the deepest a run that long goes before its sales pay you back, 9 times in 10.')}</>
+            {tx("Craft <0>{v}</0> and you come out ahead <1>{v2}</1> of the time — about <2>{v3}</2> over the run. Have about <3>{v4}</3> on hand: the deepest a run that long goes before its sales pay you back, 9 times in 10.", [<strong key="0" className="text-emerald-400">{null}</strong>, <strong key="1">{null}</strong>, <strong key="2" className="tabular-nums text-emerald-400">{null}</strong>, <strong key="3" className="tabular-nums">{null}</strong>], { v: tablets(best.crafts), v2: pct(best.ahead), v3: fmt(best.profit), v4: fmt(best.bankroll) })}</>
         ) : perCraft > 0 ? (
-          <>{t('It pays on average, but no run up to 500')} {many} {t('comes out ahead 9 times in 10 — at any size you would craft, it stays a gamble.')}</>
+          <>{tx("It pays on average, but no run up to 500 {v} comes out ahead 9 times in 10 — at any size you would craft, it stays a gamble.", [], { v: many })}</>
         ) : (
-          <>{t('No number of crafts turns this into a profit: each loses about')} <strong className="tabular-nums text-amber-400">{fmt(-perCraft)}</strong> {t('on average, and more crafts only add the losses up.')}</>
+          <>{tx("No number of crafts turns this into a profit: each loses about <0>{v}</0> on average, and more crafts only add the losses up.", [<strong key="0" className="tabular-nums text-amber-400">{null}</strong>], { v: fmt(-perCraft) })}</>
         )}
       </p>
       <div className="overflow-x-auto">
         <table className="w-full text-xs tabular-nums">
           <thead>
             <tr className="text-left text-muted-foreground">
-              <th className="pb-1 font-normal">{many.charAt(0).toUpperCase() + many.slice(1)} {t('crafted')}</th>
+              <th className="pb-1 font-normal">{t('{noun} crafted', { noun: many.charAt(0).toUpperCase() + many.slice(1) })}</th>
               <th className="pb-1 text-right font-normal">{t('Ahead at the end')}</th>
               <th className="pb-1 text-right font-normal">{t('Profit on average')}</th>
               <th className="pb-1 text-right font-normal" title={t('What to have on hand so 9 runs in 10 never run dry before a sale pays back')}>{t('Have on hand')}</th>
@@ -62,8 +60,7 @@ export const RunPlanView: React.FC<{
         </table>
       </div>
       <p className="text-[11px] text-muted-foreground">
-        {t('Each run crafts one')} {one} {t('after another, selling each as it is done — played out thousands of times from the crafts above. More')}{many} {t('make the average more certain, never bigger per')} {one}.
-      </p>
+        {tx("Each run crafts one {v} after another, selling each as it is done — played out thousands of times from the crafts above. More{v2} make the average more certain, never bigger per {v3}.", [], { v: one, v2: many, v3: one })}</p>
     </div>
   );
 };

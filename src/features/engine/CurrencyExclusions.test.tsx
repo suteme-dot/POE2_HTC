@@ -21,10 +21,10 @@ describe('the cross-cutting strength row explains itself', () => {
 
     // The label has to say WHICH currencies, because the row spans several listed separately below.
     expect(screen.getByLabelText(STRENGTH_GROUP.label)).toBeInTheDocument();
-    expect(STRENGTH_GROUP.label).toMatch(/orb と essence/);
+    expect(STRENGTH_GROUP.label).toMatch(/オーブとエッセンス/);
 
     // And the effect is stated without needing to tick it first — an unticked row teaches nothing.
-    expect(screen.getByText(/下のすべての Orb と Essence で Greater/)).toBeInTheDocument();
+    expect(screen.getByText(/下のすべての Orb とエッセンスで Greater/)).toBeInTheDocument();
   });
 
   // Only a row that needs one gets one; a hint on "Chaos Orbs" would be noise in a 12-row list.

@@ -21,6 +21,7 @@ import { planRuns, shareWithin } from '../../lib/profit';
 import { RiskChart } from '../profit/RiskChart';
 import { TradePrice } from './TradePrice';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /** One solve and everything it was asked: the tablet, the modifiers wanted, the watch list replayed. */
 export interface SolvedTablet {
@@ -36,11 +37,11 @@ export interface SolvedTablet {
 }
 
 const TIER_TITLE: Record<WatchTier, string> = {
-  yours: 'Yours',
-  superJackpot: 'Super jackpot',
-  jackpot: 'Jackpot',
-  veryGood: 'Very good',
-  good: 'Good',
+  yours: t('Yours'),
+  superJackpot: t('Super jackpot'),
+  jackpot: t('Jackpot'),
+  veryGood: t('Very good'),
+  good: t('Good'),
 };
 
 /** Each tier's colour — its heading, its dot, and the bar of how often a row turns up. */
@@ -114,7 +115,7 @@ export const TabletResult: React.FC<{
       units={units}
       price={prices[keyOf(mods)]}
       onPrice={(p) => onPrice(keyOf(mods), p)}
-      label={`Price of a ${tablet.name} with ${label(mods).join(', ')}`}
+      label={t('Price of a {tablet} with {mods}', { tablet: tablet.name, mods: label(mods).join(', ') })}
     />
   );
 
@@ -143,7 +144,7 @@ export const TabletResult: React.FC<{
             // Only a settled plan is played out: a bound's policy is not one anybody should follow. When the
             // replay declined, the reason is said once, under the cost.
             : markov.bound === 'exact' ? t('odds not played out') : t('no odds while the cost is only a bound')}
-          {single && <> · <span className="tabular-nums">{oneIn(single.share)}</span> {t('rolls on that side')}</>}
+          {single && <> {tx(" · <0>{v}</0> rolls on that side", [<span key="0" className="tabular-nums">{null}</span>], { v: oneIn(single.share) })}</>}
         </span>
         {/* Once priced, what the plan does with it: sells it whenever that beats carrying on. */}
         {price && sold !== undefined && (
@@ -188,7 +189,7 @@ export const TabletResult: React.FC<{
       ...watch.flatMap((e, i) => {
         const each = prices[keyOf(e.mods)]?.ex;
         const n = sales?.perEntry[i] ?? 0;
-        return each !== undefined && n > 0 ? [{ name: `Sold on the way: ${label(e.mods).join(' + ')}`, count: n, each, total: n * each }] : [];
+        return each !== undefined && n > 0 ? [{ name: t('Sold on the way: {mods}', { mods: label(e.mods).join(' + ') }), count: n, each, total: n * each }] : [];
       }),
     ],
   } : undefined;
@@ -209,15 +210,10 @@ export const TabletResult: React.FC<{
   }, [sale, markov.replay, plainCost, revenue]);
   // Why the plan goes the way it does, in the terms a player weighs: the prices of the alternatives.
   const why: Record<NonNullable<typeof plan>['strategy'], string> = {
-    fresh: `It starts a fresh tablet whenever a roll misses. At these prices that is cheaper than repairing a wrong roll with Chaos `
-      + `Orbs: each costs ${price(orbPrices.chaos)} and swaps a random modifier — maybe one you wanted — so a wrong roll usually takes `
-      + `several to fix, while a new ${startOne} costs ${price(plainCost)}.`,
-    chaos: `It keeps one tablet and rerolls it with Chaos Orbs. At these prices a Chaos Orb (${price(orbPrices.chaos)}) costs less than `
-      + `starting over on a new ${startOne} (${price(plainCost)}) and rolling it back up.`,
-    mixed: `It mixes the two, taking whichever costs less from where the tablet stands: starting over on a new ${startOne} `
-      + `(${price(plainCost)}), or rerolling it with a Chaos Orb (${price(orbPrices.chaos)}).`,
-    direct: 'What you asked for is common enough that most crafts land it on the way up — Transmute, Augment, Regal, Exalt — '
-      + 'without starting over or rerolling.',
+    fresh: t('It starts a fresh tablet whenever a roll misses. At these prices that is cheaper than repairing a wrong roll with Chaos Orbs: each costs {chaos} and swaps a random modifier — maybe one you wanted — so a wrong roll usually takes several to fix, while a new {start} costs {plain}.', { chaos: price(orbPrices.chaos), start: startOne, plain: price(plainCost) }),
+    chaos: t('It keeps one tablet and rerolls it with Chaos Orbs. At these prices a Chaos Orb ({chaos}) costs less than starting over on a new {start} ({plain}) and rolling it back up.', { chaos: price(orbPrices.chaos), start: startOne, plain: price(plainCost) }),
+    mixed: t('It mixes the two, taking whichever costs less from where the tablet stands: starting over on a new {start} ({plain}), or rerolling it with a Chaos Orb ({chaos}).', { chaos: price(orbPrices.chaos), start: startOne, plain: price(plainCost) }),
+    direct: t('What you asked for is common enough that most crafts land it on the way up — Transmute, Augment, Regal, Exalt — without starting over or rerolling.'),
   };
   return (
     <>
@@ -243,21 +239,14 @@ export const TabletResult: React.FC<{
         ) : (
           <>
             <p className="text-sm">
-              {t('Crafting it costs')}{' '}
-              <strong className="tabular-nums">
-                {markov.bound === 'lower' ? '≥ ' : markov.bound === 'upper' ? '≤ ' : ''}{formatIn(unit, cost)}
-              </strong>{' '}
-              {t('on average, following the plan below — the')} {startOne} {t('you start from and the Exalts that fill it to four modifiers included.')}</p>
+              {tx("Crafting it costs <0>{v}{v2}</0> on average, following the plan below — the {v3} you start from and the Exalts that fill it to four modifiers included.", [<strong key="0" className="tabular-nums">{null}</strong>], { v: markov.bound === 'lower' ? '≥ ' : markov.bound === 'upper' ? '≤ ' : '', v2: formatIn(unit, cost), v3: startOne })}</p>
             {!markov.replay && markov.replayReason && (
               <p className="text-sm text-muted-foreground">
-                {t('Not played out:')} {markov.replayReason}{t('. So there is no spread, no odds of what else lands and nothing sold on the way — the cost above stands on its own.')}</p>
+                {tx("Not played out: {v}. So there is no spread, no odds of what else lands and nothing sold on the way — the cost above stands on its own.", [], { v: markov.replayReason })}</p>
             )}
             {spread && (
               <p className="text-sm text-muted-foreground">
-                {t('Half the crafts cost less than')} <span className="tabular-nums text-foreground">{formatIn(unit, spread[50]!)}</span>;
-                {' '}{t('1 in 10 costs more than')} <span className="tabular-nums text-foreground">{formatIn(unit, spread[90]!)}</span>
-                {' '}({markov.replay!.runs.toLocaleString()} {t('crafts played out')}{markov.replay!.runs < 500 ? t(' — a long craft, so a rough read') : ''}).
-              </p>
+                {tx("Half the crafts cost less than <0>{v}</0>; 1 in 10 costs more than <1>{v2}</1> ({v3} crafts played out{v4}).", [<span key="0" className="tabular-nums text-foreground">{null}</span>, <span key="1" className="tabular-nums text-foreground">{null}</span>], { v: formatIn(unit, spread[50]!), v2: formatIn(unit, spread[90]!), v3: markov.replay!.runs.toLocaleString(), v4: markov.replay!.runs < 500 ? t(' — a long craft, so a rough read') : '' })}</p>
             )}
             {plan && (
               <div className="space-y-1 rounded-md border border-border/60 bg-muted/30 p-3 text-sm">
@@ -277,7 +266,7 @@ export const TabletResult: React.FC<{
                   ))}
                 </div>
                 <p className="text-muted-foreground">
-                  {t('No Annulment Orbs (')}{price(orbPrices.annul)} {t('each): on a tablet they rarely pay for themselves.')}</p>
+                  {tx("No Annulment Orbs ({v} each): on a tablet they rarely pay for themselves.", [], { v: price(orbPrices.annul) })}</p>
               </div>
             )}
             <TabletMoves markov={markov} startName={startOne} fmt={(ex) => formatIn(unit, ex)} />
@@ -292,9 +281,9 @@ export const TabletResult: React.FC<{
               <div className="space-y-1 rounded-md border border-emerald-500/30 bg-emerald-500/5 p-3 text-sm">
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('Selling what lands on the way')}</h4>
                 <p>
-                  {t('About')} <strong className="tabular-nums">{formatIn(unit, revenue)}</strong> {t('a craft. Whenever the tablet holds one of the sets you priced below and selling it beats carrying on, fill it to four modifiers first — a third or fourth good one can only raise its price — then sell it and start a fresh tablet.')}</p>
+                  {tx("About <0>{v}</0> a craft. Whenever the tablet holds one of the sets you priced below and selling it beats carrying on, fill it to four modifiers first — a third or fourth good one can only raise its price — then sell it and start a fresh tablet.", [<strong key="0" className="tabular-nums">{null}</strong>], { v: formatIn(unit, revenue) })}</p>
                 <p className="text-muted-foreground">
-                  {t('Played out that way, the craft costs about')} <span className="tabular-nums text-foreground">{formatIn(unit, net)}</span> {t('net —')}{formatIn(unit, plainCost + markov.replay!.meanCost)} {t('spent (the filling included), less what you sell.')}</p>
+                  {tx("Played out that way, the craft costs about <0>{v}</0> net —{v2} spent (the filling included), less what you sell.", [<span key="0" className="tabular-nums text-foreground">{null}</span>], { v: formatIn(unit, net), v2: formatIn(unit, plainCost + markov.replay!.meanCost) })}</p>
               </div>
             )}
             <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -319,19 +308,11 @@ export const TabletResult: React.FC<{
                     {most === undefined
                       ? <>{t('No plain-tablet price makes it pay: the orbs alone cost more than it brings back.')}</>
                       : <>
-                          {t('Pays while a')} {startOne} {t('costs')}{' '}
-                          <strong className="tabular-nums text-emerald-400">{formatIn(unit, most)} {t('or less')}</strong>
-                          {' '}{t('— you typed')}{' '}
-                          <span className={cn('tabular-nums', plainCost <= most ? 'text-emerald-300' : 'text-amber-300')}>{formatIn(unit, plainCost)}</span>.
-                          {' '}<span className="text-xs text-muted-foreground">{t('At a dearer or cheaper tablet the plan adapts, so the real line may sit a little higher.')}</span>
+                          {tx("Pays while a {v} costs <0>{v2} or less</0> — you typed <1>{v3}</1>. <2>At a dearer or cheaper tablet the plan adapts, so the real line may sit a little higher.</2>", [<strong key="0" className="tabular-nums text-emerald-400">{null}</strong>, <span key="1" className={cn('tabular-nums', plainCost <= most ? 'text-emerald-300' : 'text-amber-300')}>{null}</span>, <span key="2" className="text-xs text-muted-foreground">{null}</span>], { v: startOne, v2: formatIn(unit, most), v3: formatIn(unit, plainCost) })}
                         </>}
                   </p>
                   <p>
-                    {t('Or while it sells for')}{' '}
-                    <strong className="tabular-nums text-emerald-400">{formatIn(unit, least)} {t('or more')}</strong>
-                    {' '}{t('— you typed')}{' '}
-                    <span className={cn('tabular-nums', sale >= least ? 'text-emerald-300' : 'text-amber-300')}>{formatIn(unit, sale)}</span>.
-                  </p>
+                    {tx("Or while it sells for <0>{v} or more</0> — you typed <1>{v2}</1>.", [<strong key="0" className="tabular-nums text-emerald-400">{null}</strong>, <span key="1" className={cn('tabular-nums', sale >= least ? 'text-emerald-300' : 'text-amber-300')}>{null}</span>], { v: formatIn(unit, least), v2: formatIn(unit, sale) })}</p>
                 </div>
               );
             })()}
@@ -347,9 +328,7 @@ export const TabletResult: React.FC<{
             )}
             {targetPrice && spread && (
               <p className="text-sm text-muted-foreground">
-                {t('Spend up to what it sells for, and you finish')}{' '}
-                <span className="tabular-nums text-foreground">{Math.round(shareWithin(spread, targetPrice.ex) * 100)}%</span>
-                {' '}{t('of the time.')}</p>
+                {tx("Spend up to what it sells for, and you finish <0>{v}%</0> of the time.", [<span key="0" className="tabular-nums text-foreground">{null}</span>], { v: Math.round(shareWithin(spread, targetPrice.ex) * 100) })}</p>
             )}
             {spread && (
               <RiskChart percentiles={spread} mean={cost} salePrice={targetPrice?.ex} fmt={(ex) => formatIn(unit, ex)} />
@@ -385,12 +364,12 @@ export const TabletResult: React.FC<{
             })}
             {markov.replay && (
               <p className="text-xs text-muted-foreground">
-                {t('Played out')} {markov.replay.runs.toLocaleString()} {t('times, following the plan below.')}</p>
+                {tx("Played out {v} times, following the plan below.", [], { v: markov.replay.runs.toLocaleString() })}</p>
             )}
             <AddWatch tablet={tablet} chosen={chosen} onAdd={(mods) => onWatch({ add: mods })} />
             {hiddenCount > 0 && (
               <button type="button" onClick={() => onWatch({ showHidden: true })} className="text-xs text-muted-foreground underline hover:text-foreground">
-                {hiddenCount} {t('hidden — show')} {hiddenCount === 1 ? t('it') : t('them')} {t('again')}</button>
+                {tx("{v} hidden — show {v2} again", [], { v: hiddenCount, v2: hiddenCount === 1 ? t('it') : t('them') })}</button>
             )}
           </div>
         )}

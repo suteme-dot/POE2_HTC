@@ -107,18 +107,18 @@ describe('every string the panel quotes is still on screen somewhere', () => {
       'I have an item': 'アイテムを持っている',
       'Variant': 'バリアント',
       'Item level': 'アイテムレベル（ilvl）',
-      'Rarity': 'Rarity',
+      'Rarity': 'レアリティ',
       'Find plans': 'プランを探す',
       'Compute plan': 'プランを計算',
-      'Quick currency check': '軽快な通貨チェック',
+      'Quick currency check': '簡易通貨チェック',
       'Full plan to a target': '目標までの完全なプラン',
       'chance per attempt': '試行ごとの成功率',
       'what one run costs': '1回の実行にかかるコスト',
       'True expected cost': '真の期待コスト',
       'Search effort': '探索の強度',
-      'Quick': '軽快な',
-      'Standard': 'Standard',
-      'Exhaustive': '網羅的',
+      'Quick': '高速',
+      'Standard': '標準',
+      'Exhaustive': '徹底',
     };
     for (const label of QUOTED_UI) expect(both).toContain(shown[label] ?? label);
   });
@@ -139,14 +139,14 @@ describe('the steps follow the tab underneath', () => {
     expect(text).toContain('プランを探す');
     // The other tab's controls are not on screen competing for attention.
     expect(text).not.toContain('プランを計算');
-    expect(text).not.toContain('軽快な通貨チェック');
+    expect(text).not.toContain('簡易通貨チェック');
   });
 
   it('walks through a held item on the I have an item tab', async () => {
     onTab('item');
     const text = await openPanel();
     expect(text).toContain('アイテムを持っている — 最初から最後まで');
-    expect(text).toContain('軽快な通貨チェック');
+    expect(text).toContain('簡易通貨チェック');
     expect(text).toContain('プランを計算');
     expect(text).not.toContain('プランを探す');
   });
@@ -171,7 +171,7 @@ describe('the mod flags are explained before you have used them', () => {
   it('covers fractured, alternatives and pinning on the lab tab', async () => {
     const text = await openPanel();
     expect(text).toContain('🔒');
-    expect(text).toContain('fractured');
+    expect(text).toContain('フラクチャー');
     expect(text).toContain('⊕ または…');
     expect(text).toContain('📌');
   });
@@ -181,7 +181,7 @@ describe('the mod flags are explained before you have used them', () => {
     const text = await openPanel();
     expect(text).toContain('🔒');
     expect(text).toContain('💀');
-    expect(text).toContain('Desecration');
+    expect(text).toContain('冒涜');
   });
 });
 
@@ -200,7 +200,7 @@ describe('the Search effort block', () => {
   it('names the signal that means "raise it"', async () => {
     const text = await openPanel();
     expect(text).toContain('≥');
-    expect(text).toContain('No route to show yet');
+    expect(text).toContain('表示できるルートはまだありません');
   });
 
   it('is on both tabs, because the control is', async () => {

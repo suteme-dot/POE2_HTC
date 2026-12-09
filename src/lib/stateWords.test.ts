@@ -13,15 +13,15 @@ describe('what the item is, in words', () => {
   it('names a bare start, and otherwise its rarity, the mods wanted and the ones not', () => {
     expect(describeItem(node({ isStart: true, rarity: 'normal' }), 'A white base')).toBe('A white base');
     expect(describeItem(node({ present: [mod('Spell Damage')], junkSuffixes: 1 }), 'x'))
-      .toBe('Rare · Spell Damage、および指定していないone サフィックス');
-    expect(describeItem(node({ rarity: 'magic', junkPrefixes: 1 }), 'x')).toBe('Magic · one プレフィックス（いずれも不要）');
+      .toBe('レア · Spell Damage、および指定していないサフィックス1つ');
+    expect(describeItem(node({ rarity: 'magic', junkPrefixes: 1 }), 'x')).toBe('マジック · プレフィックス1つ（いずれも不要）');
   });
 
   it('says what has to come off first — unless asked not to, as the Tablets tab does', () => {
     const stuck = node({ blocked: [mod('Cast Speed', 'suffix')], desecratedJunk: 'prefix', junkPrefixes: 1 });
     expect(describeItem(stuck, 'x')).toBe(
-      'Rare · one プレフィックス（いずれも不要）；Cast Speed は指定した Tier を下回っています；不要な prefix は Desecration によるものです');
-    expect(describeItem(stuck, 'x', false)).toBe('Rare · one プレフィックス（いずれも不要）');
+      'レア · プレフィックス1つ（いずれも不要）；Cast Speed は指定した Tier を下回っています；不要なプレフィックスは冒涜で付いたものです');
+    expect(describeItem(stuck, 'x', false)).toBe('レア · プレフィックス1つ（いずれも不要）');
   });
 });
 

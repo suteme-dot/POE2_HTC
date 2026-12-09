@@ -46,7 +46,7 @@ export const PriceBox: React.FC<{
       {unreadable && <span className="text-xs text-amber-400">{t('not a number')}</span>}
       {!unreadable && price !== undefined && daysOld(price) > 0 && (
         <span className="text-xs text-muted-foreground">
-          {t('typed')} {daysOld(price)} {t('day')}{daysOld(price) === 1 ? '' : t('s')} {t('ago')}</span>
+          {t('typed {v} day ago', { v: daysOld(price) })}</span>
       )}
     </>
   );

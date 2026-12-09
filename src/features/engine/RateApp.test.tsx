@@ -44,7 +44,7 @@ describe('Rate the app', () => {
     expect(sendButton()).toBeDisabled();
     await user.click(star(4));
     expect(sendButton()).toBeEnabled();
-    expect(screen.getByText('Good')).toBeInTheDocument();
+    expect(screen.getByText('良い')).toBeInTheDocument();
   });
 
   it('sends the stars, the words and the version — nothing that identifies the player', async () => {
@@ -67,10 +67,10 @@ describe('Rate the app', () => {
   });
 
   it.each([
-    [503, /switched on/],
-    [403, /bot check/],
-    [429, /few minutes/],
-    [500, /went wrong on my side/],
+    [503, /メッセージ機能はオフ/],
+    [403, /ボットチェック/],
+    [429, /数分後/],
+    [500, /こちら側で問題が起きました/],
   ])('says what to do when the server answers %i', async (status, words) => {
     answer(status);
     const user = userEvent.setup();
@@ -89,7 +89,7 @@ describe('Rate the app', () => {
     show();
     await user.click(star(3));
     await user.click(sendButton());
-    expect(await screen.findByRole('alert')).toHaveTextContent(/Couldn’t send it .* ad blocker/);
+    expect(await screen.findByRole('alert')).toHaveTextContent(/送信できませんでした.*広告ブロッカー/);
   });
 
   // The trap works only while a PERSON cannot reach it: off-screen, out of the tab order, silent to a

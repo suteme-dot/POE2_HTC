@@ -7,6 +7,7 @@ import type { CraftGoal, ImportedItem, ItemModInput, TargetInput } from './engin
 // Fetched by URL rather than imported as a value, exactly as `loadEngine` fetches the patch — so the
 // bytes are a separate request nobody pays for until they open the panel.
 import streamersUrl from '../../data/streamers/0.5.0.json?url';
+import { t } from '../i18n/index.ts';
 
 /**
  * A streamer's real gear, offered as a starting point for a craft.
@@ -159,7 +160,7 @@ function place(data: PatchData, mods: readonly { modId: string; tierDisplay: num
   for (const m of mods) {
     const mod = data.mods.get(m.modId);
     if (!mod) {
-      omitted.push(`${m.modId} — this app’s ${data.patch} data has no such modifier, so the gear file is out of date.`);
+      omitted.push(t('{mod} — this app’s {patch} data has no such modifier, so the gear file is out of date.', { mod: m.modId, patch: data.patch }));
       continue;
     }
     const label = mod.text ?? m.modId;
@@ -171,14 +172,14 @@ function place(data: PatchData, mods: readonly { modId: string; tierDisplay: num
     const clash = families.find((f) => seen.has(f));
     if (clash !== undefined) {
       omitted.push(
-        `${label} — the item holds two modifiers of the ${clash} family. The game allows it; this planner cannot represent an item that does, so the second is left off here.`,
+        t('{label} — the item holds two modifiers of the {clash} family. The game allows it; this planner cannot represent an item that does, so the second is left off here.', { label, clash }),
       );
       continue;
     }
 
     const into = mod.type === 'prefix' ? prefixes : suffixes;
     if (into.length >= SIDE_CAP) {
-      omitted.push(`${label} — that is a ${SIDE_CAP + 1}th ${mod.type}, and an item holds ${SIDE_CAP}.`);
+      omitted.push(mod.type === 'prefix' ? t('{label} — that is prefix number {n}, and an item holds {cap}.', { label, n: SIDE_CAP + 1, cap: SIDE_CAP }) : t('{label} — that is suffix number {n}, and an item holds {cap}.', { label, n: SIDE_CAP + 1, cap: SIDE_CAP }));
       continue;
     }
     for (const f of families) seen.add(f);
@@ -224,7 +225,7 @@ export function readGear(data: PatchData, it: StreamerItem): GearReading {
   const held = place(data, it.mods);
   const omitted = [...held.omitted];
   for (const u of it.unresolved) {
-    omitted.push(`${u} — the gear reader could not match this line to a craftable modifier.`);
+    omitted.push(t('{line} — the gear reader could not match this line to a craftable modifier.', { line: u }));
   }
 
   const item: ImportedItem = {
@@ -233,7 +234,7 @@ export function readGear(data: PatchData, it: StreamerItem): GearReading {
   const blocked = it.corrupted
     // A Corrupted item takes no further currency, so importing it would offer a craft that cannot be
     // performed. Reported rather than hidden: the gear is still worth looking at.
-    ? { blocked: 'Corrupted — no currency can modify it further.' }
+    ? { blocked: t('Corrupted — no currency can modify it further.') }
     : {};
 
   // ── The goal: the same item, reached the way it was really made ─────────────

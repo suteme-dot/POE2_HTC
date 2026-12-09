@@ -117,7 +117,7 @@ describe('EngineLab — target picker rules', () => {
     const user = userEvent.setup();
     await loaded();
     await user.click(addButton('Normal Prefix'));
-    expect(screen.getByText(/目標アイテム（1 Mod）/)).toBeInTheDocument();
+    expect(screen.getByText(/目標アイテム（Mod 1 個）/)).toBeInTheDocument();
   });
 
   it('family exclusion: adding a mod disables its same-family sibling in the picker', async () => {
@@ -167,8 +167,8 @@ describe('EngineLab — fracture toggle', () => {
     await user.click(addButton('Normal Prefix'));
     // The target row now has a 🔓 toggle; click it to fracture.
     const targetRow = screen.getByText('Normal Prefix').closest('div') as HTMLElement;
-    await user.click(within(targetRow).getByTitle(/Mark as already fractured/i));
-    expect(screen.getByText('fractured')).toBeInTheDocument();
+    await user.click(within(targetRow).getByTitle(/ベースですでにフラクチャー済みとして指定/));
+    expect(screen.getByText('フラクチャー')).toBeInTheDocument();
   });
 });
 
@@ -178,7 +178,7 @@ describe('EngineLab — essence ↔ fracture are mutually exclusive', () => {
     await loaded();
     await user.click(addButton('Normal Prefix'));
     const targetRow = screen.getByText('Normal Prefix').closest('div') as HTMLElement;
-    await user.click(within(targetRow).getByTitle(/Mark as already fractured/i));
+    await user.click(within(targetRow).getByTitle(/ベースですでにフラクチャー済みとして指定/));
     // Now fractured ⇒ essence mods can't be added.
     expect(addButton('Essence Prefix')).toBeDisabled();
   });
@@ -190,7 +190,7 @@ describe('EngineLab — essence ↔ fracture are mutually exclusive', () => {
     await user.click(addButton('Essence Prefix'));
     const targetRow = screen.getByText('Normal Prefix').closest('div') as HTMLElement;
     // The lock is disabled (can't fracture while an essence is in the craft).
-    expect(within(targetRow).getByTitle(/Can’t fracture with an essence/i)).toBeDisabled();
+    expect(within(targetRow).getByTitle(/クラフトにエッセンスがあるとフラクチャーにできません/)).toBeDisabled();
   });
 });
 
@@ -252,11 +252,11 @@ describe('EngineLab — the empty state gives the real reason', () => {
 
     // A phrase unique to the empty state: "a Desecration needs a Rare" also appears in the picker's
     // explainer above, so matching that would pass before the solve had even finished.
-    expect(await screen.findByText(/その3つを使う先がありません/)).toBeInTheDocument();
+    expect(await screen.findByText(/その3回を使う先がありません/)).toBeInTheDocument();
     // …and must NOT offer the misleading tier/ilvl advice for this case.
     expect(screen.queryByText(/gated above the item level/i)).toBeNull();
     // …and must own this as a planner limit, not tell the player the craft can't be done.
-    expect(screen.getByText(/ゲーム内では、これを行うこともできます/)).toBeInTheDocument();
+    expect(screen.getByText(/ゲーム内ではそれでも可能です/)).toBeInTheDocument();
   });
 
   // A planner that DECLINED scored nothing. The live region used to announce every such craft as
@@ -322,7 +322,7 @@ describe('EngineLab — reset and compute routing', () => {
   // the panel beside it existed — a table of items to buy, all for a craft no longer on the screen.
   it('marks the Tablets tab as new', async () => {
     await loaded();
-    expect(screen.getByRole('button', { name: 'Tablets 新規' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '石板 新規' })).toBeInTheDocument();
   });
 
   it('reset clears the true cost of the craft it removed', async () => {
@@ -355,7 +355,7 @@ describe('EngineLab — reset and compute routing', () => {
     await user.click(addButton('Normal Prefix'));
     await user.click(screen.getByRole('button', { name: /プランを探す/ }));
     expect(await screen.findByText(/代わりに購入したアイテムから始める/)).toBeInTheDocument();
-    const price = () => screen.getByRole('textbox', { name: /Rare · Normal Prefix の trade 価格/ });
+    const price = () => screen.getByRole('textbox', { name: /レア · Normal Prefix のトレード価格/ });
     await user.type(price(), '12');
     expect(price()).toHaveValue('12');
     await user.click(screen.getByRole('button', { name: /プランを探す/ }));
@@ -378,7 +378,7 @@ describe('EngineLab — reset and compute routing', () => {
 
     // Fracture it and recompute → optimizeItem (from the carved Rare).
     const targetRow = screen.getByText('Normal Prefix').closest('div') as HTMLElement;
-    await user.click(within(targetRow).getByTitle(/Mark as already fractured/i));
+    await user.click(within(targetRow).getByTitle(/ベースですでにフラクチャー済みとして指定/));
     await user.click(screen.getByRole('button', { name: /プランを探す/ }));
     await waitFor(() => expect(mocks.optimizeItem).toHaveBeenCalledTimes(1));
   });
@@ -412,8 +412,8 @@ describe('EngineLab — the true cost of a craft from scratch', () => {
     await user.click(addButton('Normal Prefix'));
     await user.click(screen.getByRole('button', { name: /プランを探す/ }));
     expect(await screen.findByText(/^≤\s/)).toBeInTheDocument();
-    expect(screen.getByText(/上限/)).toBeInTheDocument();
-    expect(screen.queryByText(/下限/)).toBeNull();
+    expect(screen.getByText('上限')).toBeInTheDocument();
+    expect(screen.queryByText('下限')).toBeNull();
   });
 
   /**
@@ -427,9 +427,9 @@ describe('EngineLab — the true cost of a craft from scratch', () => {
     await user.click(addButton('Normal Prefix'));
     await user.click(screen.getByRole('button', { name: /プランを探す/ }));
     expect(await screen.findByText(/^≤\s/)).toBeInTheDocument();
-    expect(screen.getByText(/最良のプランから始めても/)).toHaveTextContent(
-      /Desecrationなし.*上限.*bonesはクラフトを安くするだけです/);
-    expect(screen.queryByText(/stopped before this number settled/)).toBeNull();
+    expect(screen.getByText(/最良プランから始めても/)).toHaveTextContent(
+      /冒涜なし.*上限.*骨を使えばクラフトは安くなる一方です/);
+    expect(screen.queryByText(/この数値が確定する前にソルバーが止まった/)).toBeNull();
     // The solve was asked to go without bones first, on a clock of its own.
     expect(mocks.optimizeItemMarkov.mock.calls.at(-1)![4]).toMatchObject({ maxMillis: expect.any(Number) });
   });
@@ -441,8 +441,8 @@ describe('EngineLab — the true cost of a craft from scratch', () => {
     await user.click(addButton('Normal Prefix'));
     await user.click(screen.getByRole('button', { name: /プランを探す/ }));
     expect(await screen.findByText(/^≥\s/)).toBeInTheDocument();
-    expect(screen.getByText(/下限/)).toBeInTheDocument();
-    expect(screen.queryByText(/上限/)).toBeNull();
+    expect(screen.getByText('下限')).toBeInTheDocument();
+    expect(screen.queryByText('上限')).toBeNull();
   });
 
   /** The start panel answers a solve that 途中で停止 with the next Search effort, in one click. */
@@ -478,7 +478,7 @@ describe('EngineLab — the true cost of a craft from scratch', () => {
     // `ceiling` is inside a <strong>; the advice is its sibling text, so assert on the paragraph.
     const warning = (await screen.findByText(/上限/)).closest('p')!;
     expect(warning.textContent).not.toMatch(/raise|上げて/i);
-    expect(warning.textContent).toMatch(/最も厳密な結果です/);
+    expect(warning.textContent).toMatch(/最も絞り込んだ値です/);
     // It must NAME the top preset, not a word. This said "Maximum", which matched no rung on the
     // ladder — it was Patient, and is now Exhaustive — so the app sent people looking for a setting
     // that did not exist. Derived from the list, so renaming or adding a rung cannot re-break it.
@@ -507,7 +507,7 @@ describe('EngineLab — the true cost of a craft from scratch', () => {
     // The exact string FrontierView puts on the card for this probability — same scale, same idiom.
     // It read "0.0000063%" until `formatChance` started reciprocating below a hundredth of a percent:
     // a screen reader voices that as seven zeros, which is worse aloud than it is on screen.
-    expect(said).toHaveTextContent('最も可能性が高い結果：1試行あたり15.9 million 回に1回です。');
+    expect(said).toHaveTextContent('最も可能性が高い結果：1試行あたり1,587.3万 回に1回です。');
     expect(said).not.toHaveTextContent(/0\.0%/);
     expect(said).not.toHaveTextContent(/e[+-]/); // …and never an exponent, which is unvoiceable.
     // …and it makes no claim the cards have stopped making. It announced "Best value: …" while that
@@ -530,7 +530,7 @@ describe('EngineLab — the true cost of a craft from scratch', () => {
     await loaded();
     await user.click(addButton('Normal Prefix'));
     await user.click(screen.getByRole('button', { name: /プランを探す/ }));
-    expect(await screen.findByText(/今あるものを捨ててやり直す/)).toBeInTheDocument();
+    expect(await screen.findByText(/今のアイテムを捨ててやり直す/)).toBeInTheDocument();
   });
 
   // The frontier is what the user asked for and is already computed by the time the model runs. A
@@ -563,7 +563,7 @@ describe('EngineLab — the true cost of a craft from scratch', () => {
     // /true expected cost/i would match and quietly invert this assertion.
     expect(screen.queryByText('真の期待コスト')).toBeNull();
     // …and the throw is reported rather than swallowed.
-    expect(screen.getByText(/couldn’t handle this craft/i)).toBeInTheDocument();
+    expect(screen.getByText(/真のコストのモデルはこのクラフトを扱えませんでした/)).toBeInTheDocument();
   });
 });
 
@@ -597,13 +597,13 @@ describe('EngineLab — a slot with alternatives', () => {
     expect(addButton('Sibling Prefix')).toBeDisabled();
 
     await user.click(orButton());
-    expect(screen.getByText(/上から Mod を選んで追加/)).toBeInTheDocument();
+    expect(screen.getByText(/どれが付いてもスロットは埋まります/)).toBeInTheDocument();
     expect(addButton('Sibling Prefix')).not.toBeDisabled();
 
     await user.click(addButton('Sibling Prefix'));
     expect(screen.getByText(/次のいずれか/)).toBeInTheDocument();
     // One position on the item, two mods that can fill it — and the heading has to say both.
-    expect(document.body.textContent).toContain('目標アイテム（1 スロット、2 Mods)');
+    expect(document.body.textContent).toContain('目標アイテム（1 スロット、Mod 2 個）');
   });
 
   // Vocabulary only changes for someone who has just made a slot mean something; everyone else keeps
@@ -612,7 +612,7 @@ describe('EngineLab — a slot with alternatives', () => {
     const user = userEvent.setup();
     await loaded();
     await user.click(addButton('Normal Prefix'));
-    expect(screen.getByText(/目標アイテム（1 Mod）/i)).toBeInTheDocument();
+    expect(screen.getByText(/目標アイテム（Mod 1 個）/)).toBeInTheDocument();
   });
 
   it('takes one pick per invitation, then returns to adding ordinary targets', async () => {
@@ -649,7 +649,7 @@ describe('EngineLab — a slot with alternatives', () => {
 
     await user.click(screen.getByRole('button', { name: /ターゲットから Sibling Prefix を削除/ }));
     expect(screen.queryByText(/次のいずれか/)).toBeNull();
-    expect(screen.getByText(/目標アイテム（1 Mod）/i)).toBeInTheDocument();
+    expect(screen.getByText(/目標アイテム（Mod 1 個）/)).toBeInTheDocument();
   });
 
   // The saving depends on how many slots the target has, and that is worth saying before someone
@@ -661,7 +661,7 @@ describe('EngineLab — a slot with alternatives', () => {
     expect(screen.queryByText(/eases/i)).toBeNull();
     await user.click(orButton());
     await user.click(addButton('Sibling Prefix'));
-    expect(screen.getByText(/次を緩和します/)).toBeInTheDocument();
+    expect(screen.getByText(/楽になるのは/)).toBeInTheDocument();
   });
 });
 
@@ -670,7 +670,7 @@ describe('EngineLab — a slot with alternatives', () => {
 // modifier" and "cannot be used on Fractured items". The Lab let you mark every target as already
 // fractured, which describes a base that cannot exist.
 describe('EngineLab — a base holds one fractured mod', () => {
-  const lock = (name: RegExp) => screen.getByLabelText(new RegExp(`ベースの Fractured: ${name.source}`));
+  const lock = (name: RegExp) => screen.getByLabelText(new RegExp(`ベースのフラクチャー: ${name.source}`));
 
   it('marking a second clears the first', async () => {
     const user = userEvent.setup();
@@ -704,9 +704,9 @@ describe('EngineLab — a base holds one fractured mod', () => {
  */
 describe('EngineLab — a free slot', () => {
   const anyRow = (side: 'prefix' | 'suffix'): HTMLElement =>
-    screen.getByRole('button', { name: new RegExp(`${side}を1つ空けておく`) });
+    screen.getByRole('button', { name: new RegExp(`${side === 'prefix' ? 'プレフィックス' : 'サフィックス'}を1つ空けておく`) });
   const dropRow = (side: 'prefix' | 'suffix'): HTMLElement =>
-    screen.getByRole('button', { name: new RegExp(`${side} を空けておくのをやめる`, 'i') });
+    screen.getByRole('button', { name: new RegExp(`${side === 'prefix' ? 'プレフィックス' : 'サフィックス'}を空けておくのをやめる`) });
 
   it('adds one from the picker and lists it as a position on the item', async () => {
     const user = userEvent.setup();
@@ -715,7 +715,7 @@ describe('EngineLab — a free slot', () => {
     await user.click(anyRow('suffix'));
     // Counted as a SLOT, and the mods are counted separately — "2 mods" would be a claim that the free
     // one is a modifier you asked for.
-    expect(document.body.textContent).toContain('目標アイテム（2 スロットs、1 Mod named)');
+    expect(document.body.textContent).toContain('目標アイテム（2 スロット、指定 Mod 1 個）');
     expect(dropRow('suffix')).toBeInTheDocument();
   });
 
@@ -726,7 +726,7 @@ describe('EngineLab — a free slot', () => {
     await user.click(anyRow('prefix'));
     await user.click(dropRow('prefix'));
     // Back to the words a craft without free slots has always had.
-    expect(screen.getByText(/目標アイテム（1 Mod）/i)).toBeInTheDocument();
+    expect(screen.getByText(/目標アイテム（Mod 1 個）/)).toBeInTheDocument();
   });
 
   /** It fills a position, so the side runs out one mod sooner — and the picker says so, rather than
@@ -751,7 +751,7 @@ describe('EngineLab — a free slot', () => {
     await loaded();
     await user.click(addButton('Normal Prefix'));
     await user.click(anyRow('suffix'));
-    expect(screen.getByText(/以下は使用しません/)).toBeInTheDocument();
+    expect(screen.getByText(/はこれを使いません/)).toBeInTheDocument();
     expect(screen.getByText(/Exalt/)).toBeInTheDocument();
   });
 
@@ -823,8 +823,8 @@ describe('EngineLab — what a craft can cost, and whether it pays', () => {
     expect(again![2]).toEqual(first![2]);
     expect((first![3] as { replay?: unknown }).replay).toBeUndefined();
     expect((again![3] as { replay?: unknown }).replay).toMatchObject({ watch: [], maxMillis: 4_000 });
-    expect(await screen.findByText(/クラフトの半数のコストは次を下回ります/)).toHaveTextContent(
-      'クラフトの半数のコストは次を下回ります 501 ex。運が良い10回に1回は次未満で済みます: 101 ex、運が悪い場合（10回に1回）は次を超えます: 901 ex.');
+    expect(await screen.findByText(/クラフトの半分は/)).toHaveTextContent(
+      'クラフトの半分は 501 ex 未満で済みます。運の良い10回に1回は 101 ex 未満、運の悪い10回に1回は 901 ex を超えます。');
     expect(screen.queryByRole('button', { name: '試行してみる' })).toBeNull();
   });
 
@@ -836,23 +836,23 @@ describe('EngineLab — what a craft can cost, and whether it pays', () => {
     await user.click(addButton('Normal Prefix'));
     await user.click(screen.getByRole('button', { name: /プランを探す/ }));
     // 501 ex covers the crafts up to the 50th percentile, the base included.
-    expect(await screen.findByText(/予算:/)).toHaveTextContent('予算: 501 ex カバー 50% のクラフト。');
+    expect(await screen.findByText(/をまかなえます/)).toHaveTextContent('予算 501 ex で、クラフトの 50% をまかなえます。');
 
-    await user.type(screen.getByRole('textbox', { name: 'What the finished item sells for' }), '800');
+    await user.type(screen.getByRole('textbox', { name: '完成品の売値' }), '800');
     await user.tab();
     // The white base and the solver's 499: 800 − 500.
-    expect(await screen.findByText(/item あたりの利益/)).toHaveTextContent('item あたりの利益: 平均約 300 ex');
-    expect(screen.getByText(/クラフト1回で元が取れます/)).toHaveTextContent(
-      'クラフト1回で元が取れます 79% の確率 — クラフトのコストが次を下回る頻度: 800 ex 売却価格です。');
-    expect(screen.getByText(/収支はプラスになります/)).toBeInTheDocument();
+    expect(await screen.findByText(/アイテム1個あたりの利益/)).toHaveTextContent('アイテム1個あたりの利益: 平均約 300 ex');
+    expect(screen.getByText(/1回のクラフトで元が取れる確率は/)).toHaveTextContent(
+      '1回のクラフトで元が取れる確率は 79% です（クラフトのコストが売値 800 ex を下回る割合）。');
+    expect(screen.getByText(/の確率で黒字になり/)).toBeInTheDocument();
     await user.click(screen.getByText('これはどのように計算されますか？'));
     const bill = screen.getByText('これはどのように計算されますか？').closest('details')!.textContent;
     expect(bill).toMatch(/Transmute \(Greater\)30/);
     expect(bill).toMatch(/Start over with a new base20/);
-    expect(bill).toMatch(/出発点となる white ベース1/);
+    expect(bill).toMatch(/出発点となる白ベース1/);
     // The moves and the first base: 501, against the solver's exact 500.
-    expect(bill).toContain('シミュレートしたクラフトの消費: 501 ex 平均です');
-    expect(bill).toContain('800 ex − 500 ex = 300 ex 利益 an item');
+    expect(bill).toContain('シミュレーションしたクラフトの平均支出は 501 ex です');
+    expect(bill).toContain('800 ex − 500 ex = 300 ex 利益 （アイテム1個あたり）');
     // Kept for this item, whatever order its modifiers were picked in.
     expect(JSON.parse(localStorage.getItem('poe2htc.gearPrices')!)).toMatchObject({ 'Wands|np@1': { ex: 800 } });
   });
@@ -872,13 +872,13 @@ describe('EngineLab — what a craft can cost, and whether it pays', () => {
     await loaded();
     await user.click(addButton('Normal Prefix'));
     await user.click(screen.getByRole('button', { name: /プランを探す/ }));
-    const price = () => screen.getByRole('textbox', { name: /Rare · Normal Prefix の trade 価格/ });
+    const price = () => screen.getByRole('textbox', { name: /レア · Normal Prefix のトレード価格/ });
     // `find`, not `get`: the solve answers across the Worker boundary, and on a slow runner the panel is
     // not there yet the instant the button is clicked (CI, 2026-09-26).
-    await user.type(await screen.findByRole('textbox', { name: /Rare · Normal Prefix の trade 価格/ }), '12');
+    await user.type(await screen.findByRole('textbox', { name: /レア · Normal Prefix のトレード価格/ }), '12');
     mocks.optimizeItemMarkov.mockReturnValue({ ...withStarts, replay: played.replay });
     await user.click(screen.getByRole('button', { name: '試行してみる' }));
-    expect(await screen.findByText(/クラフトの半数のコストは次を下回ります/)).toBeInTheDocument();
+    expect(await screen.findByText(/クラフトの半分は/)).toBeInTheDocument();
     expect(price()).toHaveValue('12');
   });
 });
@@ -891,7 +891,7 @@ describe('EngineLab — crafts to try on an empty Plan tab', () => {
     const user = userEvent.setup();
     await loaded();
     expect(screen.getByText('初めての方へ：用意済みのクラフトから始める')).toBeInTheDocument();
-    await user.click(chips().getByRole('button', { name: 'Caster' }));
+    await user.click(chips().getByRole('button', { name: 'キャスター' }));
     await user.click(screen.getByRole('button', { name: new RegExp(wand.name) }));
     await waitFor(() => expect(mocks.optimize).toHaveBeenCalledTimes(1));
     // From a white Wand at the example's level, with exactly its targets.
@@ -928,7 +928,7 @@ describe('EngineLab — crafts to try on an empty Plan tab', () => {
     // Opened again, it is the whole card — and it stays open on the visit after.
     await user.click(screen.getByRole('button', { name: /試してみるクラフト/ }));
     expect(screen.getByRole('heading', { name: '初めての方へ：用意済みのクラフトから始める' })).toBeInTheDocument();
-    expect(chips().getByRole('button', { name: 'Starter' })).toHaveAttribute('aria-pressed', 'true');
+    expect(chips().getByRole('button', { name: '初心者向け' })).toHaveAttribute('aria-pressed', 'true');
     cleanup();
     await loaded();
     expect(screen.getByRole('heading', { name: '初めての方へ：用意済みのクラフトから始める' })).toBeInTheDocument();
@@ -942,8 +942,8 @@ describe('EngineLab — crafts to try on an empty Plan tab', () => {
   it('shows only the Caster crafts under the Caster chip', async () => {
     const user = userEvent.setup();
     await loaded();
-    await user.click(chips().getByRole('button', { name: 'Caster' }));
-    await waitFor(() => expect(chips().getByRole('button', { name: 'Caster' })).toHaveAttribute('aria-pressed', 'true'));
+    await user.click(chips().getByRole('button', { name: 'キャスター' }));
+    await waitFor(() => expect(chips().getByRole('button', { name: 'キャスター' })).toHaveAttribute('aria-pressed', 'true'));
     expect(inCategory('caster').length).toBeGreaterThan(0);
     for (const e of EXAMPLE_CRAFTS) {
       if (e.category === 'caster') expect(screen.getByText(e.name)).toBeInTheDocument();
@@ -964,10 +964,10 @@ describe('EngineLab — crafts to try on an empty Plan tab', () => {
     const user = userEvent.setup();
     await loaded();
     expect(inCategory('defence').length).toBeGreaterThan(0);
-    await user.click(chips().getByRole('button', { name: 'Defence' }));
-    await waitFor(() => expect(chips().getByRole('button', { name: 'Defence' })).toHaveAttribute('aria-pressed', 'true'));
-    expect(chips().getByRole('button', { name: 'Caster' })).toHaveAttribute('aria-pressed', 'false');
-    expect(chips().getByRole('button', { name: 'Starter' })).toHaveAttribute('aria-pressed', 'false');
+    await user.click(chips().getByRole('button', { name: '防御' }));
+    await waitFor(() => expect(chips().getByRole('button', { name: '防御' })).toHaveAttribute('aria-pressed', 'true'));
+    expect(chips().getByRole('button', { name: 'キャスター' })).toHaveAttribute('aria-pressed', 'false');
+    expect(chips().getByRole('button', { name: '初心者向け' })).toHaveAttribute('aria-pressed', 'false');
     for (const e of inCategory('defence')) expect(screen.getByText(e.name)).toBeInTheDocument();
     for (const e of inCategory('caster')) expect(screen.queryByText(e.name), e.name).toBeNull();
   });
@@ -975,13 +975,13 @@ describe('EngineLab — crafts to try on an empty Plan tab', () => {
   it('says which class each craft comes from, with the right article', async () => {
     const user = userEvent.setup();
     await loaded();
-    await user.click(chips().getByRole('button', { name: 'Caster' }));
+    await user.click(chips().getByRole('button', { name: 'キャスター' }));
     for (const e of inCategory('caster')) expect(exampleButton(e.name)).toHaveTextContent(new RegExp(`${e.build} ビルド`));
     // "an" before a vowel, "a" before a consonant — one of each from the list as it stands.
     const invoker = inCategory('caster').find((e) => e.build === 'Invoker')!;
     expect(exampleButton(invoker.name)).toHaveTextContent(/Invoker ビルド/);
     const gemling = inCategory('defence').find((e) => e.build === 'Gemling Legionnaire')!;
-    await user.click(chips().getByRole('button', { name: 'Defence' }));
+    await user.click(chips().getByRole('button', { name: '防御' }));
     await waitFor(() => expect(exampleButton(gemling.name)).toHaveTextContent(/Gemling Legionnaire ビルド/));
   });
 });

@@ -98,8 +98,8 @@ export function useLabCraft(engine: Engine | null) {
   const [budget, setBudget] = useField('lab', 'budget');
   // What a pin will actually do, which depends on whether there is a budget for it to constrain.
   const pinEffect = budget.trim() !== ''
-    ? 'the budget search will never relax, swap or drop it'
-    : 'saved for when you set a budget; that search will never relax, swap or drop it';
+    ? t('the budget search will never relax, swap or drop it')
+    : t('saved for when you set a budget; that search will never relax, swap or drop it');
   const [baseCost, setBaseCost] = useField('lab', 'baseCost');
   // Runes socketed in the item being crafted. They change what it may HOLD, so they reach the picker's
   // rules (`limits` below) and every planner in the solve, not just the words on the page.
@@ -257,7 +257,7 @@ export function useLabCraft(engine: Engine | null) {
   const spareBlock = (side: 'prefix' | 'suffix'): string | null =>
     (roomOnSide(side, targets, modById, { limits, spare }) > 0
       ? null
-      : `This side is full (max ${side === 'prefix' ? limits.prefixes : limits.suffixes})`);
+      : t('This side is full (max {n})', { n: side === 'prefix' ? limits.prefixes : limits.suffixes }));
   const addSpare = (side: 'prefix' | 'suffix') => { setSpare(withSpare(spare, side, 1)); setAddingTo(null); };
 
   /*

@@ -27,10 +27,10 @@ describe('BaseSelect — spell-element variants', () => {
   it('names the element and the real game bases behind each row', () => {
     render(<BaseSelect bases={WANDS} value="Wands_cold" onChange={vi.fn()} />);
     const menu = variantMenu();
-    expect(within(menu).getByRole('option', { name: 'Cold only · Frigid Wand' })).toBeInTheDocument();
-    expect(within(menu).getByRole('option', { name: 'Fire only · Volatile Wand' })).toBeInTheDocument();
+    expect(within(menu).getByRole('option', { name: '冷気のみ · Frigid Wand' })).toBeInTheDocument();
+    expect(within(menu).getByRole('option', { name: '火のみ · Volatile Wand' })).toBeInTheDocument();
     // Two bases fit; the row names both rather than picking one.
-    expect(within(menu).getByRole('option', { name: 'Chaos only · Primordial Wand, Withered Wand' })).toBeInTheDocument();
+    expect(within(menu).getByRole('option', { name: '混沌のみ · Primordial Wand, Withered Wand' })).toBeInTheDocument();
   });
 
   // The unrestricted base is what the id `Wands` has always meant, and it leads the list because it is
@@ -38,7 +38,7 @@ describe('BaseSelect — spell-element variants', () => {
   it('leads with the unrestricted base and counts the names it cannot fit', () => {
     render(<BaseSelect bases={WANDS} value="Wands" onChange={vi.fn()} />);
     const options = within(variantMenu()).getAllByRole('option');
-    expect(options[0]).toHaveTextContent('Any element · Acrid Wand, Attuned Wand +2');
+    expect(options[0]).toHaveTextContent('全属性 · Acrid Wand, Attuned Wand +2');
     // …and the full list is still reachable rather than thrown away.
     expect(options[0]).toHaveAttribute('title', 'Acrid Wand, Attuned Wand, Critical Wand, Dueling Wand');
   });
@@ -71,8 +71,8 @@ describe('BaseSelect — spell-element variants', () => {
   it('leaves the attribute split alone', () => {
     render(<BaseSelect bases={ARMOUR} value="Body_Armours_str" onChange={vi.fn()} />);
     const menu = variantMenu();
-    expect(within(menu).getByRole('option', { name: 'Str · Armour' })).toBeInTheDocument();
-    expect(within(menu).getByRole('option', { name: 'Str/Int · Armour + ES' })).toBeInTheDocument();
+    expect(within(menu).getByRole('option', { name: '筋力 · アーマー' })).toBeInTheDocument();
+    expect(within(menu).getByRole('option', { name: '筋力/知性 · アーマー + ES' })).toBeInTheDocument();
     expect(within(menu).queryByRole('option', { name: /only/ })).toBeNull();
   });
 

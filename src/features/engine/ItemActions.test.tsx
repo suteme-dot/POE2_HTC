@@ -105,7 +105,7 @@ describe('ItemActions — item builder', () => {
     await loaded();
     expect(builderButton(/Normal Prefix/)).toBeInTheDocument();
     const desBtn = builderButton(/Carved Cast Speed/);
-    expect(within(desBtn).getByText('desecrated')).toBeInTheDocument();
+    expect(within(desBtn).getByText('冒涜')).toBeInTheDocument();
   });
 
   it('adds a desecrated mod to the item and explains the Omen of Light lever', async () => {
@@ -113,7 +113,7 @@ describe('ItemActions — item builder', () => {
     await loaded();
     await user.click(builderButton(/Carved Cast Speed/));
     // The Light hint appears (phrase unique to that note).
-    expect(screen.getByText(/スロットとファミリーを占有/)).toBeInTheDocument();
+    expect(screen.getByText(/スロットとファミリーを占める/)).toBeInTheDocument();
   });
 });
 
@@ -154,14 +154,14 @@ describe('ItemActions — quick check renders every currency action', () => {
     // add a second first, and drop to Magic: the trim keeps the FIRST, discarding the selected one.
     await user.click(builderButton(/Carved Armour Break/));
     await user.selectOptions(screen.getByLabelText(/犠牲にするMod/), 'ds2');
-    await user.selectOptions(screen.getByLabelText(/Rarity/i), 'magic');
+    await user.selectOptions(screen.getByLabelText(/レアリティ/), 'magic');
 
     // Asserted on the DOM, not on the mock: the trim is an effect, so there is one intermediate render
     // where the rarity is already Magic and the suffix list has not been cut yet. What matters is what
     // the user is left looking at, and that has to be one thing, not a refusal under an empty select.
     expect(screen.getByLabelText(/犠牲にするMod/)).toHaveValue('');
     expect(screen.queryByText('Orb of Annulment')).toBeNull();
-    expect(screen.getByText(/選択:/)).toBeInTheDocument();
+    expect(screen.getByText(/各通貨で何ができるかが分かります/)).toBeInTheDocument();
   });
 });
 
@@ -174,10 +174,10 @@ describe('ItemActions — full plan target', () => {
   it('offers perfect-essence and desecrated targets, and enforces one desecrated mod', async () => {
     const user = userEvent.setup();
     await toPlanMode(user);
-    const dropdown = screen.getByRole('combobox', { name: /目標の mod を追加/ });
+    const dropdown = screen.getByRole('combobox', { name: /目標の Mod を追加/ });
     // The dropdown labels the special sources.
-    expect(within(dropdown).getByRole('option', { name: /Carved Cast Speed · Desecrated/ })).toBeInTheDocument();
-    expect(within(dropdown).getByRole('option', { name: /Abyssal Mark · Perfect Essence/ })).toBeInTheDocument();
+    expect(within(dropdown).getByRole('option', { name: /Carved Cast Speed · 冒涜/ })).toBeInTheDocument();
+    expect(within(dropdown).getByRole('option', { name: /Abyssal Mark · パーフェクトエッセンス/ })).toBeInTheDocument();
     /*
      * Pick a desecrated target and the other is refused — but it stays LISTED, disabled, with the
      * reason in its own text.
@@ -196,13 +196,13 @@ describe('ItemActions — full plan target', () => {
     // that can ONLY be filled by a carved mod. Offering either one as an alternative to something
     // normal is fine, and the message says so rather than just refusing.
     expect(other.textContent).toMatch(/アイテムには1つしか付けられません/);
-    expect(other.textContent).toMatch(/desecrated ではない代替/);
+    expect(other.textContent).toMatch(/冒涜ではない代替/);
   });
 
   it('computes through optimizeItem for a Rare item', async () => {
     const user = userEvent.setup();
     await toPlanMode(user);
-    await user.selectOptions(screen.getByRole('combobox', { name: /目標の mod を追加/ }), 'np');
+    await user.selectOptions(screen.getByRole('combobox', { name: /目標の Mod を追加/ }), 'np');
     await user.click(screen.getByRole('button', { name: /プランを計算/ }));
     // Asynchronous now — the solve runs in a Worker. See the note in EngineLab.test.tsx.
     await waitFor(() => expect(mocks.optimizeItem).toHaveBeenCalledTimes(1));
@@ -228,22 +228,22 @@ describe('ItemActions — why Compute plan is unavailable', () => {
   it('names the missing precondition when no target is picked', async () => {
     await toPlanMode(userEvent.setup());
     expect(computeButton()).toBeDisabled();
-    expect(screen.getByText(/Pick at least one target mod/i)).toBeInTheDocument();
+    expect(screen.getByText(/上で目標の Mod を少なくとも1つ選んでください/)).toBeInTheDocument();
   });
 
   it('keeps the reason inside the button’s own block, not adrift below it', async () => {
     await toPlanMode(userEvent.setup());
     // The message must be reachable from the button without crossing unrelated copy — same parent.
-    const reason = screen.getByText(/Pick at least one target mod/i);
+    const reason = screen.getByText(/上で目標の Mod を少なくとも1つ選んでください/);
     expect(computeButton().parentElement).toBe(reason.parentElement);
   });
 
   it('enables the button once a target is chosen', async () => {
     const user = userEvent.setup();
     await toPlanMode(user);
-    await user.selectOptions(screen.getByRole('combobox', { name: /目標の mod を追加/ }), 'np');
+    await user.selectOptions(screen.getByRole('combobox', { name: /目標の Mod を追加/ }), 'np');
     expect(computeButton()).toBeEnabled();
-    expect(screen.queryByText(/Pick at least one target mod/i)).toBeNull();
+    expect(screen.queryByText(/上で目標の Mod を少なくとも1つ選んでください/)).toBeNull();
   });
 });
 
@@ -267,7 +267,7 @@ describe('ItemActions — search effort', () => {
   it('reports how long the last solve took, after it has finished', async () => {
     const user = userEvent.setup();
     await toPlanMode(user);
-    await user.selectOptions(screen.getByRole('combobox', { name: /目標の mod を追加/ }), 'np');
+    await user.selectOptions(screen.getByRole('combobox', { name: /目標の Mod を追加/ }), 'np');
     await user.click(screen.getByRole('button', { name: /プランを計算/ }));
     await waitFor(() => expect(screen.getByText(/前回の計算時間/)).toBeInTheDocument());
   });
@@ -294,20 +294,20 @@ describe('ItemActions — the Desecration marker', () => {
     await loaded();
     await user.click(builderButton(/Normal Prefix/));
     await user.click(builderButton(/Normal Suffix/));
-    const marks = screen.getAllByRole('button', { name: /Desecration により配置/ });
+    const marks = screen.getAllByRole('button', { name: /冒涜により配置/ });
     expect(marks).toHaveLength(2);
     await user.click(marks[0]!);
     await waitFor(() => expect(
-      screen.getAllByRole('button', { name: /Desecration により配置/ })
+      screen.getAllByRole('button', { name: /冒涜により配置/ })
         .filter((b) => b.getAttribute('aria-pressed') === 'true'),
     ).toHaveLength(1));
     // An item carries at most one, so marking the second must release the first rather than add to it.
-    await user.click(screen.getAllByRole('button', { name: /Desecration により配置/ })[1]!);
+    await user.click(screen.getAllByRole('button', { name: /冒涜により配置/ })[1]!);
     await waitFor(() => expect(
-      screen.getAllByRole('button', { name: /Desecration により配置/ })
+      screen.getAllByRole('button', { name: /冒涜により配置/ })
         .filter((b) => b.getAttribute('aria-pressed') === 'true'),
     ).toHaveLength(1));
-    expect(screen.getAllByRole('button', { name: /Desecration により配置/ })[1]!)
+    expect(screen.getAllByRole('button', { name: /冒涜により配置/ })[1]!)
       .toHaveAttribute('aria-pressed', 'true');
   });
 
@@ -315,7 +315,7 @@ describe('ItemActions — the Desecration marker', () => {
     const user = userEvent.setup();
     await loaded();
     await user.click(builderButton(/Normal Prefix/));
-    await user.click(screen.getAllByRole('button', { name: /Desecration により配置/ })[0]!);
+    await user.click(screen.getAllByRole('button', { name: /冒涜により配置/ })[0]!);
     expect(await screen.findByText(/再び作用しません/)).toBeInTheDocument();
   });
 });
@@ -326,7 +326,7 @@ describe('ItemActions — when there is no true expected cost', () => {
     const user = userEvent.setup();
     await loaded();
     await user.click(screen.getByRole('button', { name: /目標までの完全なプラン/ }));
-    await user.selectOptions(screen.getByRole('combobox', { name: /目標の mod を追加/ }), 'np');
+    await user.selectOptions(screen.getByRole('combobox', { name: /目標の Mod を追加/ }), 'np');
     await user.click(screen.getByRole('button', { name: /プランを計算/ }));
   }
 
@@ -371,7 +371,7 @@ describe('ItemActions — step routes defer to the true cost', () => {
     const user = userEvent.setup();
     await loaded();
     await user.click(screen.getByRole('button', { name: /目標までの完全なプラン/ }));
-    await user.selectOptions(screen.getByRole('combobox', { name: /目標の mod を追加/ }), 'np');
+    await user.selectOptions(screen.getByRole('combobox', { name: /目標の Mod を追加/ }), 'np');
     await user.click(screen.getByRole('button', { name: /プランを計算/ }));
     return user;
   }
@@ -396,8 +396,8 @@ describe('ItemActions — step routes defer to the true cost', () => {
     await computeWith(okMarkov);
     await waitFor(() => expect(screen.getByRole('button', { name: /ステップごとのルート/ })).toBeInTheDocument());
     const summary = screen.getByRole('button', { name: /ステップごとのルート/ }).textContent ?? '';
-    expect(summary).toMatch(/1つに当たる必要があります/);
-    expect(summary).toMatch(/何が付いても受け入れます/);
+    expect(summary).toMatch(/Mod に当たる必要があります/);
+    expect(summary).toMatch(/何が付いても受け入れる/);
     // …and it must not simply restate the paragraph above it.
     expect(summary).not.toMatch(/free replacement item/);
   });
@@ -422,7 +422,7 @@ describe('ItemActions — a slot with alternatives', () => {
     await loaded();
     await user.click(screen.getByRole('button', { name: /目標までの完全なプラン/ }));
   }
-  const dropdown = () => screen.getByRole('combobox', { name: /目標の mod を追加/ });
+  const dropdown = () => screen.getByRole('combobox', { name: /目標の Mod を追加/ });
 
   it('offers "or" on a target, so the tab has the feature at all', async () => {
     const user = userEvent.setup();
@@ -437,7 +437,7 @@ describe('ItemActions — a slot with alternatives', () => {
     await toPlanMode(user);
     await user.selectOptions(dropdown(), 'np');
     await user.click(screen.getByRole('button', { name: /または…/ }));
-    expect(screen.getByText(/上から Mod を選び、次として追加/)).toBeInTheDocument();
+    expect(screen.getByText(/どれが付いてもスロットは埋まります/)).toBeInTheDocument();
 
     // A suffix cannot be an alternative to a prefix — the slot would be a prefix on one route and a
     // suffix on another, which makes the 3-per-side count meaningless.
@@ -445,7 +445,7 @@ describe('ItemActions — a slot with alternatives', () => {
 
     await user.selectOptions(dropdown(), 'pe'); // a prefix, different family
     expect(screen.getByText(/次のいずれか/)).toBeInTheDocument();
-    expect(screen.queryByText(/上から Mod を選び、次として追加/)).toBeNull();
+    expect(screen.queryByText(/どれが付いてもスロットは埋まります/)).toBeNull();
   });
 
   it('ungroups when a slot drops back to one candidate', async () => {
@@ -467,17 +467,17 @@ describe('ItemActions — a slot with alternatives', () => {
 // Desecration row arrived at 70.4%.
 describe('ItemActions — oddsText', () => {
   it('never rounds a real chance into a certainty', () => {
-    expect(oddsText(0.7037)).toBe('≈ orb ごとに 1.4 回に1回');
+    expect(oddsText(0.7037)).toBe('≈ オーブごとに 1.4 回に1回');
     // Above 95% the decimal cannot save it either — 1/0.99 shows as "1.0" — so the idiom is dropped.
-    expect(oddsText(0.99)).toBe('ほぼすべての orb');
-    expect(oddsText(0.96)).toBe('ほぼすべての orb');
+    expect(oddsText(0.99)).toBe('ほぼすべてのオーブ');
+    expect(oddsText(0.96)).toBe('ほぼすべてのオーブ');
     expect(oddsText(1)).toBe('確定'); // the ONLY string that may claim certainty
   });
 
   it('keeps whole numbers whole and groups large ones', () => {
-    expect(oddsText(0.5)).toBe('≈ orb ごとに 2 回に1回');
-    expect(oddsText(1 / 3)).toBe('≈ orb ごとに 3 回に1回');
-    expect(oddsText(0.0003)).toBe('≈ orb ごとに 3,333 回に1回');
+    expect(oddsText(0.5)).toBe('≈ オーブごとに 2 回に1回');
+    expect(oddsText(1 / 3)).toBe('≈ オーブごとに 3 回に1回');
+    expect(oddsText(0.0003)).toBe('≈ オーブごとに 3,333 回に1回');
     expect(oddsText(0)).toBe('—');
   });
 
@@ -516,21 +516,21 @@ describe('ItemActions — how far along your item really is', () => {
     const user = userEvent.setup();
     await loaded();
     await user.click(screen.getByRole('button', { name: /目標までの完全なプラン/ }));
-    await user.selectOptions(screen.getByRole('combobox', { name: /目標の mod を追加/ }), 'np');
+    await user.selectOptions(screen.getByRole('combobox', { name: /目標の Mod を追加/ }), 'np');
     await user.click(screen.getByRole('button', { name: /プランを計算/ }));
   }
 
   it('reports progress in currency, and warns that counting mods overstates it', async () => {
     await computeWith(withWorth({ expectedCost: 956, bareCost: 1000 }));
     await waitFor(() => expect(screen.getByText(/4\.4%/)).toBeInTheDocument());
-    expect(screen.getByText(/Mod の数で数えると、進捗が実際より進んで見えます/)).toBeInTheDocument();
+    expect(screen.getByText(/Mod の数を数えると、進み具合を実際より大きく見積もってしまいます/)).toBeInTheDocument();
   });
 
   // A dirty item is worth LESS than a clean one — the junk has to come off, and an Annulment takes a
   // mod at random. Rendering that as a negative percentage would be nonsense.
   it('says plainly when the item is a liability rather than progress', async () => {
     await computeWith(withWorth({ expectedCost: 1200, bareCost: 1000, nodes: [startNode([], 2)] }));
-    await waitFor(() => expect(screen.getByText(/クリーンな状態から始めるより不利/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/白から始めるより不利です/)).toBeInTheDocument());
     expect(screen.queryByText(/has done .* of this craft/i)).toBeNull();
   });
 
@@ -548,7 +548,7 @@ describe('ItemActions — how far along your item really is', () => {
     await computeWith(withWorth({ expectedCost: 1000, bareCost: 1000, nodes: [startNode([])] }));
     await waitFor(() => expect(panelHeading()).toBeInTheDocument());
     expect(screen.queryByText(/of this craft/i)).toBeNull();
-    expect(screen.queryByText(/クリーンな状態から始めるより不利/)).toBeNull();
+    expect(screen.queryByText(/白から始めるより不利です/)).toBeNull();
   });
 
   it('says nothing when the baseline is absent', async () => {
@@ -588,7 +588,7 @@ describe('ItemActions — a declined step planner says why', () => {
     const user = userEvent.setup();
     await loaded();
     await user.click(screen.getByRole('button', { name: /目標までの完全なプラン/ }));
-    await user.selectOptions(screen.getByRole('combobox', { name: /目標の mod を追加/ }), 'np');
+    await user.selectOptions(screen.getByRole('combobox', { name: /目標の Mod を追加/ }), 'np');
     await user.click(screen.getByRole('button', { name: /プランを計算/ }));
     await user.click(await screen.findByRole('button', { name: /ステップごとのルート/ }));
     expect(await screen.findByText(/because of its shape/)).toBeInTheDocument();
@@ -617,7 +617,7 @@ describe('ItemActions — the tier a held mod is rolled at', () => {
     // and the one place a player checks what they told the app is the box itself.
     expect(heldTierSelect()).toHaveValue('3');
     await user.click(screen.getByRole('button', { name: /目標までの完全なプラン/ }));
-    await user.selectOptions(screen.getByRole('combobox', { name: /目標の mod を追加/ }), 'ns');
+    await user.selectOptions(screen.getByRole('combobox', { name: /目標の Mod を追加/ }), 'ns');
     await user.click(screen.getByRole('button', { name: /プランを計算/ }));
     await waitFor(() => expect(mocks.optimizeItem).toHaveBeenCalled());
     const [, item] = mocks.optimizeItem.mock.calls.at(-1)!;
@@ -643,7 +643,7 @@ describe('ItemActions — have it, have it too low, or need it', () => {
     await user.click(builderButton(/Normal Prefix/));
     if (heldTier) await user.selectOptions(screen.getByLabelText(/この Mod がロールされた Tier/), heldTier);
     await user.click(screen.getByRole('button', { name: /目標までの完全なプラン/ }));
-    await user.selectOptions(screen.getByRole('combobox', { name: /目標の mod を追加/ }), 'np');
+    await user.selectOptions(screen.getByRole('combobox', { name: /目標の Mod を追加/ }), 'np');
   };
   /** The row's own state, read off the stripe — the signal a player actually sees first. */
   const stripe = (container: HTMLElement): string => {
@@ -661,7 +661,7 @@ describe('ItemActions — have it, have it too low, or need it', () => {
   it('says the roll must be re-rolled when it is below the tier you asked for', async () => {
     const user = userEvent.setup();
     await toTarget(user, '3'); // held T3, target still T1
-    expect(screen.getByText(/振り直しが必要/)).toBeInTheDocument();
+    expect(screen.getByText(/再ロールが必要/)).toBeInTheDocument();
     expect(screen.queryByText(/on your item \(/)).toBeNull();
   });
 
@@ -678,7 +678,7 @@ describe('ItemActions — have it, have it too low, or need it', () => {
     const user = userEvent.setup();
     await loaded();
     await user.click(screen.getByRole('button', { name: /目標までの完全なプラン/ }));
-    await user.selectOptions(screen.getByRole('combobox', { name: /目標の mod を追加/ }), 'np');
+    await user.selectOptions(screen.getByRole('combobox', { name: /目標の Mod を追加/ }), 'np');
     expect(screen.getByText('+ で追加')).toBeInTheDocument();
     expect(screen.queryByText(/on your item \(/)).toBeNull();
   });
@@ -692,7 +692,7 @@ describe('ItemActions — have it, have it too low, or need it', () => {
     await user.click(builderButton(/Normal Prefix/));
     await user.selectOptions(screen.getByLabelText(/この Mod がロールされた Tier/), '3');
     await user.click(screen.getByRole('button', { name: /目標までの完全なプラン/ }));
-    await user.selectOptions(screen.getByRole('combobox', { name: /目標の mod を追加/ }), 'np');
+    await user.selectOptions(screen.getByRole('combobox', { name: /目標の Mod を追加/ }), 'np');
     expect(stripe(container)).toBe('reroll');
     // Ask for the tier you actually hold and the same row turns green.
     await user.selectOptions(screen.getByLabelText(/Normal Prefix の目標 Tier/), '3');
@@ -706,11 +706,11 @@ describe('ItemActions — have it, have it too low, or need it', () => {
     await loaded();
     await user.click(builderButton(/Normal Prefix/));
     await user.click(screen.getByRole('button', { name: /目標までの完全なプラン/ }));
-    await user.selectOptions(screen.getByRole('combobox', { name: /目標の mod を追加/ }), 'np');
-    await user.selectOptions(screen.getByRole('combobox', { name: /目標の mod を追加/ }), 'ns');
-    const tally = screen.getByText(/2 スロットs:/).parentElement!;
-    expect(tally.textContent).toMatch(/1 すでにアイテムに付いています/);
-    expect(tally.textContent).toMatch(/1 追加/);
+    await user.selectOptions(screen.getByRole('combobox', { name: /目標の Mod を追加/ }), 'np');
+    await user.selectOptions(screen.getByRole('combobox', { name: /目標の Mod を追加/ }), 'ns');
+    const tally = screen.getByText(/2 スロット:/).parentElement!;
+    expect(tally.textContent).toMatch(/1 個はすでにアイテムに付いています/);
+    expect(tally.textContent).toMatch(/追加 1/);
   });
 });
 
@@ -720,7 +720,7 @@ describe('ItemActions — have it, have it too low, or need it', () => {
 // it refuses an item that already carries one — so two is unreachable, and the builder let you mark
 // every mod on the item.
 describe('ItemActions — an item holds one fractured mod', () => {
-  const lock = (text: RegExp) => screen.getByLabelText(new RegExp(`Fractured（アイテムにロック済み）: ${text.source}`));
+  const lock = (text: RegExp) => screen.getByLabelText(new RegExp(`フラクチャー（アイテムにロック済み）: ${text.source}`));
 
   it('marking a second clears the first', async () => {
     const user = userEvent.setup();
@@ -752,7 +752,7 @@ describe('ItemActions — an item holds one fractured mod', () => {
     await loaded();
     await user.click(builderButton(/Normal Prefix/));
     await user.click(lock(/Normal Prefix/));
-    expect(screen.getByText(/すでに固定されたModがあるアイテムには使えない/)).toBeInTheDocument();
+    expect(screen.getByText(/すでにフラクチャー Mod があるアイテムには使えない/)).toBeInTheDocument();
   });
 });
 
@@ -852,12 +852,12 @@ describe('a true cost that did not settle', () => {
     await screen.findByRole('button', { name: /apply a test import/i });
     await user.click(screen.getByRole('button', { name: /apply a test import/i }));
     await user.click(await screen.findByRole('button', { name: '目標までの完全なプラン' }));
-    await user.selectOptions(screen.getByRole('combobox', { name: /目標の mod を追加/ }), 'np');
+    await user.selectOptions(screen.getByRole('combobox', { name: /目標の Mod を追加/ }), 'np');
     await user.click(screen.getByRole('button', { name: 'プランを計算' }));
 
-    const warn = await screen.findByText(/この数値が確定する前に停止/);
+    const warn = await screen.findByText(/この数値が確定する前にソルバーが止まった/);
     expect(warn.textContent).toMatch(/数倍になることも/);
-    expect(warn.textContent).toMatch(/推定値とは受け取らないでください/);
+    expect(warn.textContent).toMatch(/見積もりとして読まないでください/);
     expect(warn.textContent).toMatch(/探索の強度/);
     // The claim that was removed: an unsettled number presented as the answer.
     expect(warn.textContent).not.toMatch(/itself the answer/);
@@ -869,7 +869,7 @@ describe('ItemActions — playing the plan out', () => {
     const user = userEvent.setup();
     await loaded();
     await user.click(screen.getByRole('button', { name: /目標までの完全なプラン/ }));
-    await user.selectOptions(screen.getByRole('combobox', { name: /目標の mod を追加/ }), 'np');
+    await user.selectOptions(screen.getByRole('combobox', { name: /目標の Mod を追加/ }), 'np');
     await user.click(screen.getByRole('button', { name: /プランを計算/ }));
     const play = await screen.findByRole('button', { name: '試行してみる' });
     const before = mocks.optimizeItemMarkov.mock.calls.length;
@@ -886,8 +886,8 @@ describe('ItemActions — playing the plan out', () => {
     expect(opts).toMatchObject({ replay: { watch: [], maxMillis: 4_000 } });
     expect(mocks.optimizeItemMarkov.mock.calls[before - 1]!.slice(1, 3)).toEqual([heldItem, wanted]);
     // Your item never starts over, so no base is added: the spread is finishing it alone.
-    expect(await screen.findByText(/クラフトの半数のコストは次を下回ります/)).toHaveTextContent(
-      'クラフトの半数のコストは次を下回ります 5 ex。運が良い10回に1回は次未満で済みます: 1 ex、運が悪い場合（10回に1回）は次を超えます: 9 ex.');
+    expect(await screen.findByText(/クラフトの半分は/)).toHaveTextContent(
+      'クラフトの半分は 5 ex 未満で済みます。運の良い10回に1回は 1 ex 未満、運の悪い10回に1回は 9 ex を超えます。');
     mocks.optimizeItemMarkov.mockReturnValue(okMarkov);
   });
 });

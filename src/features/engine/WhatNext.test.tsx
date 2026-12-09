@@ -47,7 +47,7 @@ describe('What do you want next?', () => {
     show();
     await user.type(box(), 'More bases');
     await user.click(sendButton());
-    expect(await screen.findByRole('alert')).toHaveTextContent(/Lots of messages from here just now/);
+    expect(await screen.findByRole('alert')).toHaveTextContent(/ここから送られたメッセージが多すぎます/);
     expect(screen.getByRole('link', { name: 'Discord を開く' })).toBeInTheDocument();
   });
 

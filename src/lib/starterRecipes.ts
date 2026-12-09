@@ -181,7 +181,7 @@ const DAMAGE = [
  * left out: it adds nothing to a weapon without elemental damage, and saved at most one more weight.
  */
 const hardHitting = (weapon: string, baseId: string, bases: Range): StarterRecipe => ({
-  name: t('A hard-hitting {weapon}', { weapon }), weapon, grade: 'easy', baseId,
+  name: t('A hard-hitting {weapon}', { weapon: t(weapon) }), weapon, grade: 'easy', baseId,
   slots: [slot(baseId, PHYS), slot(baseId, ...DAMAGE)], levels: { from: 8, to: 64 }, bases,
 });
 
@@ -193,7 +193,7 @@ const hardHitting = (weapon: string, baseId: string, bases: Range): StarterRecip
  * Crossbows (65: 95 weights, 36 bases), 59 on the rest (60: 47.9 weights, 16.9 bases).
  */
 const fastAttacking = (weapon: string, baseId: string, to: number, bases: Range): StarterRecipe => ({
-  name: t('A fast-attacking {weapon}', { weapon }), weapon, grade: 'better', baseId,
+  name: t('A fast-attacking {weapon}', { weapon: t(weapon) }), weapon, grade: 'better', baseId,
   slots: [slot(baseId, PHYS), slot(baseId, SPEED)], levels: { from: 8, to }, bases,
 });
 
@@ -213,7 +213,7 @@ const attack = (weapon: string, baseId: string, betterTo: number, easy: Range, b
  * cheaper at every level (a Wand at 33: 13 against 18) — those bases roll fewer modifiers.
  */
 const caster = (weapon: string, baseId: string, bases: Range): StarterRecipe => ({
-  name: t('A fast-casting {weapon}', { weapon }), weapon, grade: CASTER_GRADE, baseId,
+  name: t('A fast-casting {weapon}', { weapon: t(weapon) }), weapon, grade: CASTER_GRADE, baseId,
   slots: [slot(baseId, SPELL, SPELL_MANA), slot(baseId, CAST)], levels: { from: 8, to: 65 }, bases,
 });
 

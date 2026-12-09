@@ -22,6 +22,7 @@ import { TabletModPicker } from './TabletModPicker';
 import { TabletResult, type SolvedTablet } from './TabletResult';
 import { PriceInput } from '../profit/PriceInput';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 const tabCls = (on: boolean): string => cn(
@@ -75,7 +76,7 @@ const TabletsTab: React.FC = () => {
   const shown = units.find((u) => u.key === shownKey) ?? units[0]!;
   const showIn = (key: CostUnit['key']): void => { setShownKey(key); writeShownUnit(key); };
   const plainTyped = parsePrice(baseCost);
-  const startCostLabel = `A ${START_NAMES[startKind][0]} costs`;
+  const startCostLabel = t('A {start} costs', { start: START_NAMES[startKind][0] });
   const plainCost = plainTyped === undefined ? undefined : plainTyped * plainUnit.perExalt;
 
   /** A price typed anywhere on the result. One for a watched set recounts the craft that was solved. */
@@ -117,7 +118,7 @@ const TabletsTab: React.FC = () => {
     // A Magic starting tablet is planned as holding the likeliest modifier on its side that the craft
     // neither wants nor is blocked by; a start over buys another of the same.
     const junk = start === 'plain' ? undefined : standInJunk(tablet, chosen, ruledOutBy(engine.data, chosen), start);
-    if (start !== 'plain' && !junk) { setRunErr('No modifier on that side can sit beside the ones you picked.'); return; }
+    if (start !== 'plain' && !junk) { setRunErr(t('No modifier on that side can sit beside the ones you picked.')); return; }
     // Asked for at solve time and kept with the answer, so the odds shown belong to the craft that was
     // solved — not to whatever is ticked now.
     const watch = watchList(tablet, chosen, prefsFor(store, tablet.id));
@@ -160,7 +161,7 @@ const TabletsTab: React.FC = () => {
       },
       onError: (e, appUpdated) => {
         setSolved(null);
-        setRunErr(appUpdated ? 'The site was updated while this ran — reload the page and try again.'
+        setRunErr(appUpdated ? t('The site was updated while this ran — reload the page and try again.')
           : e instanceof Error ? e.message : String(e));
       },
     });
@@ -202,7 +203,7 @@ const TabletsTab: React.FC = () => {
                   onClick={() => setStartKind(k)}
                   className={cn('rounded px-2.5 py-1', FOCUS, startKind === k ? 'bg-background font-medium shadow-sm' : 'text-muted-foreground hover:text-foreground')}
                 >
-                  {k === 'plain' ? t('Plain tablet') : t('Magic · one {k}', { k: k })}
+                  {k === 'plain' ? t('Plain tablet') : (k === 'prefix' ? t('Magic · one prefix') : t('Magic · one suffix'))}
                 </button>
               ))}
             </div>
@@ -267,7 +268,7 @@ const TabletsTab: React.FC = () => {
       )}
 
       <p className="text-xs text-muted-foreground">
-        {t('Modifier odds:')} {ODDS_CREDIT.who}{t('’s rolling data (')}{ODDS_CREDIT.rolls.toLocaleString()} {t('modifiers seen) · trade searches use ids from Exiled Exchange 2 · prices are the ones you type, kept in this browser · plans never use an Annulment Orb.')}</p>
+        {tx("Modifier odds: {v}’s rolling data ({v2} modifiers seen) · trade searches use ids from Exiled Exchange 2 · prices are the ones you type, kept in this browser · plans never use an Annulment Orb.", [], { v: ODDS_CREDIT.who, v2: ODDS_CREDIT.rolls.toLocaleString() })}</p>
     </div>
   );
 };

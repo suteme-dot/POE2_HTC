@@ -82,7 +82,7 @@ describe('ItemActions — a solve that fails because the site moved on', () => {
     render(<ItemActions />);
     await screen.findByPlaceholderText(/アイテムに追加する Mod を検索/);
     await user.click(screen.getByRole('button', { name: /目標までの完全なプラン/ }));
-    await user.selectOptions(screen.getByRole('combobox', { name: /目標の mod を追加/ }), 'np');
+    await user.selectOptions(screen.getByRole('combobox', { name: /目標の Mod を追加/ }), 'np');
     await user.click(screen.getByRole('button', { name: /プランを計算/ }));
     expect(await screen.findByText(/このタブを開いた後に poe2htc が更新されました/)).toBeInTheDocument();
   });

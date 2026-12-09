@@ -19,6 +19,7 @@ import { FOUND_BASE_WEIGHT, FOUND_PRICES } from '../../packages/optimizer/src/fo
 import type { MarkovProgress, WatchMod } from '../../packages/optimizer/src/markovFromItem.ts';
 import type { CurrencyPolicy } from '../../packages/optimizer/src/cost.ts';
 import type { Spare } from '../../packages/optimizer/src/slots.ts';
+import { t } from '../i18n/index.ts';
 
 /**
  * The two computes the UI can ask for, each mirroring one existing Compute button:
@@ -300,7 +301,7 @@ function markovOrReason(run: () => EngineMarkovResult): EngineMarkovResult {
     return {
       applicable: false, feasible: false, expectedCost: Infinity, converged: true, bound: 'exact', assumedOdds: false,
       nodes: [], edges: [],
-      reason: `the true-cost model couldn’t handle this craft: ${err instanceof Error ? err.message : String(err)}`,
+      reason: t('the true-cost model couldn’t handle this craft: {err}', { err: err instanceof Error ? err.message : String(err) }),
     };
   }
 }
@@ -324,7 +325,7 @@ function frontierOrReason(run: () => EngineResult): EngineResult {
   } catch (err) {
     return {
       frontier: [], plansEvaluated: 0, assumedOdds: false,
-      reason: `the step planner can’t lay out this craft: ${err instanceof Error ? err.message : String(err)}`,
+      reason: t('the step planner can’t lay out this craft: {err}', { err: err instanceof Error ? err.message : String(err) }),
     };
   }
 }

@@ -83,7 +83,7 @@ describe('what to look for when buying a base', () => {
 
   it('says every row assumes the rest of the item is empty', () => {
     render(<WhatToBuy markov={withHoldings(HOLDINGS)} />);
-    expect(screen.getByText(/アイテムの残りは空です/)).toBeInTheDocument();
+    expect(screen.getByText(/アイテムのほかの部分が空/)).toBeInTheDocument();
   });
 
   /**

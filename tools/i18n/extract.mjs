@@ -54,7 +54,7 @@ function collect(node, out) {
 function isTCall(node) {
   if (!ts.isCallExpression(node)) return false;
   const e = node.expression;
-  return ts.isIdentifier(e) && (e.text === 't' || e.text === 'i18nT');
+  return ts.isIdentifier(e) && (e.text === 't' || e.text === 'tx' || e.text === 'i18nT');
 }
 
 const files = [];

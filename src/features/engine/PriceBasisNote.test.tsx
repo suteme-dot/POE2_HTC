@@ -12,10 +12,10 @@ import { priceBasis } from '../../lib/engine';
 describe('PriceBasisNote', () => {
   it('calls estimated prices estimates, and names the date so staleness is visible', () => {
     render(<PriceBasisNote basis={{ estimated: true, asOf: '2026-07-05', patch: '0.5.0' }} />);
-    expect(screen.getByText(/estimates/i)).toBeInTheDocument();
+    expect(document.body.textContent).toMatch(/推定値/);
     expect(screen.getByText(/2026-07-05/)).toBeInTheDocument();
     // …and is explicit that the ODDS are not the estimated part, so the caveat isn't over-read.
-    expect(screen.getByText(/成功率は正確です/)).toBeInTheDocument();
+    expect(document.body.textContent).toMatch(/成功率は正確です/);
   });
 
   it('does not cry wolf when a sheet is real market data', () => {
@@ -35,7 +35,7 @@ describe('PriceBasisNote', () => {
 
   it('falls back to the blanket wording when a sheet says nothing more specific', () => {
     render(<PriceBasisNote basis={{ estimated: true }} />);
-    expect(screen.getByText(/hand-authored estimates, not live market data/i)).toBeInTheDocument();
+    expect(document.body.textContent).toMatch(/手入力の推定値で、リアルタイムの相場データではありません/);
   });
 });
 
@@ -50,7 +50,7 @@ describe('the rendered sentence reads as English', () => {
     const text = container.textContent ?? '';
     expect(text).not.toMatch(/\bbut [A-Z]/);        // no capital letter mid-clause
     expect(text).not.toMatch(/\)[,;]\s*patch/i);     // the patch belongs INSIDE the parenthetical
-    expect(text).toMatch(/except essences\. \(2026-08-22, patch 0\.5\.0\)/);
+    expect(text).toMatch(/except essences\. \(2026-08-22, パッチ 0\.5\.0\)/);
     expect(text).toMatch(/成功率は正確です/);
   });
 });
@@ -89,26 +89,26 @@ describe('PriceBasisNote — the assumed desecration weight', () => {
 
   it('claims exact odds by default, because they normally are', () => {
     render(<PriceBasisNote basis={basis} />);
-    expect(screen.getByText(/成功率は正確です/)).toBeInTheDocument();
+    expect(document.body.textContent).toMatch(/成功率は正確です/);
     expect(screen.queryByText(/想定/)).toBeNull();
   });
 
   it('drops that claim and names the assumption when a plan desecrates without an omen', () => {
     const { container } = render(<PriceBasisNote basis={basis} exactOdds={false} />);
     const text = (container.textContent ?? '').replace(/\s+/g, ' ');
-    expect(text).toMatch(/ボスの Omen なしの Desecration/);
-    expect(text).toMatch(/想定/);
+    expect(text).toMatch(/ボスのお告げなしの冒涜/);
+    expect(text).toMatch(/仮定/);
     // It must not simultaneously insist the odds are exact.
     expect(text).not.toMatch(/成功率は正確です/);
     // …and it must not overcorrect into "everything here is a guess".
-    expect(text).toMatch(/ほかの確率はすべて正確です/);
+    expect(text).toMatch(/それ以外の確率はすべて正確です/);
   });
 
   it('says so even on a sheet with no price caveat, where the note is otherwise absent', () => {
     const { container } = render(
       <PriceBasisNote basis={{ estimated: false, unit: 'exalt-equivalent' }} exactOdds={false} />,
     );
-    expect((container.textContent ?? '')).toMatch(/想定/);
+    expect((container.textContent ?? '')).toMatch(/仮定/);
   });
 });
 
@@ -133,23 +133,23 @@ describe('PriceBasisNote — which assumption it names', () => {
   it('names the rune pool, and does not blame a Desecration the craft never used', () => {
     const text = textOf(<PriceBasisNote basis={basis} exactOdds={false} assumedFrom="rune-pool" />);
     expect(text).toMatch(/ルーン|rune/);
-    expect(text).not.toMatch(/Desecration/i);
+    expect(text).not.toMatch(/冒涜/);
     // The claim that had to go with it: with a pool rune in, the REST are not exact either.
-    expect(text).not.toMatch(/ほかの確率はすべて正確です/);
+    expect(text).not.toMatch(/それ以外の確率はすべて正確です/);
     expect(text).toMatch(/すべて/); // …it says the opposite — every random step is affected
   });
 
   it('names both when both apply', () => {
     const text = textOf(<PriceBasisNote basis={basis} exactOdds={false} assumedFrom="both" />);
-    expect(text).toMatch(/desecrated/i);
+    expect(text).toMatch(/冒涜/);
     expect(text).toMatch(/ルーン|rune/);
-    expect(text).not.toMatch(/ほかの確率はすべて正確です/);
+    expect(text).not.toMatch(/それ以外の確率はすべて正確です/);
   });
 
   /** The default is deliberate: it is what every caller meant before a second assumption existed, so
    *  an older result with no `assumedFrom` keeps describing itself correctly. */
   it('falls back to the desecration wording when no reason is given', () => {
     const text = textOf(<PriceBasisNote basis={basis} exactOdds={false} />);
-    expect(text).toMatch(/ボスの Omen なしの Desecration/);
+    expect(text).toMatch(/ボスのお告げなしの冒涜/);
   });
 });

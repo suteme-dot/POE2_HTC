@@ -10,8 +10,8 @@ describe('the profit verdict', () => {
   it('sets what you spend against what you get, on one scale, and says the difference', () => {
     render(<ProfitVerdict spend={100} salePrice={150} salesOnWay={20} fmt={fmt} />);
     const verdict = screen.getByRole('img');
-    expect(verdict).toHaveAttribute('aria-label', '約100 exを使い、約170 exを得ます。tabletあたり70 exのprofitです。');
-    expect(verdict.textContent).toMatch(/tablet あたりの利益: 平均約 70 ex.*途中で売却するものも含めて/);
+    expect(verdict).toHaveAttribute('aria-label', '約100 exを使い、約170 exを得ます。石板1枚あたり70 exの利益です。');
+    expect(verdict.textContent).toMatch(/石板1枚あたりの利益: 平均約 70 ex.*途中で売却するものも含めて/);
     // The larger of the two fills the track; the other is drawn to the same scale.
     const fills = [...verdict.querySelectorAll<HTMLElement>('[style]')].map((e) => e.style.width);
     expect(fills).toEqual([`${(100 * 100) / 170}%`, `${(100 * 150) / 170}%`, `${(100 * 20) / 170}%`]);
@@ -19,7 +19,7 @@ describe('the profit verdict', () => {
 
   it('says a loss as a loss, and asks for a price before it has one', () => {
     render(<ProfitVerdict spend={1000} salePrice={200} salesOnWay={0} fmt={fmt} />);
-    expect(screen.getByText(/tablet あたりの損失: 平均約 800 ex/)).toHaveTextContent('購入したほうが安く済みます');
+    expect(screen.getByText(/石板1枚あたりの損失: 平均約 800 ex/)).toHaveTextContent('購入したほうが安く済みます');
     cleanup();
     render(<ProfitVerdict spend={1000} salePrice={undefined} salesOnWay={0} fmt={fmt} />);
     expect(screen.getByText(/売値を入力すると、採算が合うか確認できます/)).toBeInTheDocument();

@@ -37,8 +37,8 @@ describe('what a craft can cost', () => {
   it('says why a plan was not played out, rather than offering it again', () => {
     const declined = { ...settled, replayReason: 'too long a craft to play out — about 270,000 orbs and restarts a craft' };
     render(<CostSpread markov={declined} rates={undefined} playOut={{ run: vi.fn(), busy: false }} />);
-    expect(screen.getByText(/未シミュレーション/)).toHaveTextContent(
-      '未シミュレーション: too long a craft to play out — about 270,000 orbs and restarts a craft。上記の平均値だけで完結しています。');
+    expect(screen.getByText(/シミュレーションしていません/)).toHaveTextContent(
+      'シミュレーションしていません: too long a craft to play out — about 270,000 orbs and restarts a craft。上の平均だけで判断してください。');
     expect(screen.queryByRole('button', { name: '試行してみる' })).toBeNull();
   });
 
@@ -66,7 +66,7 @@ describe('crafting to sell', () => {
 
   it('asks for the plan played out before it says how often a craft pays', () => {
     sell({ ...settled, restartCost: 1 });
-    expect(screen.getByText(/item あたりの利益/)).toHaveTextContent('item あたりの利益: 平均約 300 ex');
+    expect(screen.getByText(/アイテム1個あたりの利益/)).toHaveTextContent('アイテム1個あたりの利益: 平均約 300 ex');
     expect(screen.getByText(/上で試行してみると/)).toBeInTheDocument();
     expect(screen.queryByText(/^クラフト1回で元が取れます/)).toBeNull();
   });
@@ -74,7 +74,7 @@ describe('crafting to sell', () => {
   it('counts no white base on a carved craft, and says the carved one is left out', () => {
     sell({ ...settled, replay });
     // 800 − 499: the rolling alone.
-    expect(screen.getByText(/item あたりの利益/)).toHaveTextContent('item あたりの利益: 平均約 301 ex');
+    expect(screen.getByText(/アイテム1個あたりの利益/)).toHaveTextContent('アイテム1個あたりの利益: 平均約 301 ex');
     expect(screen.getByText(/carved ベースの費用は含まれていません/)).toBeInTheDocument();
     expect(spendLines({ ...settled, replay })!.map((l) => l.name)).not.toContain('出発点となる white ベース');
   });
@@ -92,12 +92,12 @@ describe('crafting to sell', () => {
       ['Exalt', 40, 10],
       ['Exalt (Perfect)', 0.004, 20_000],
       ['Start over with a new base', 20, 1],
-      ['出発点となる white ベース', 1, 1],
+      ['出発点となる白ベース', 1, 1],
     ]);
     expect(lines.reduce((a, l) => a + l.total, 0)).toBe(1 + replay.meanCost);
     sell({ ...settled, restartCost: 1, replay });
     const bill = screen.getByText('これはどのように計算されますか？').closest('details')!.textContent;
     // Played less than once in 200 crafts, and still a real share of the bill.
-    expect(bill).toMatch(/Exalt \(Perfect\)< 0\.0120K ex80 ex/);
+    expect(bill).toMatch(/Exalt \(Perfect\)< 0\.012万 ex80 ex/);
   });
 });

@@ -96,9 +96,9 @@ describe('the Tablets tab — picking what you want', () => {
     for (const text of prefixes) await user.click(screen.getByRole('button', { name: new RegExp(`${text} を追加`) }));
     const third = screen.getByRole('button', { name: /increased Pack Size in Map を追加/ });
     expect(third).toBeDisabled();
-    expect(third.textContent).toMatch(/this side is full/);
+    expect(third.textContent).toMatch(/この側は埋まっています/);
     // The two picked stay clickable, so one can come off.
-    expect(screen.getByRole('button', { name: /Tablet から .*Gold found in Map を削除/ })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /石板から .*Gold found in Map を削除/ })).toBeEnabled();
     // …and a suffix is still free.
     expect(screen.getByRole('button', { name: /Waystones/ })).toBeEnabled();
   });
@@ -107,7 +107,7 @@ describe('the Tablets tab — picking what you want', () => {
     const user = await open();
     await user.click(screen.getByRole('button', { name: /increased Gold found in Map を追加/ }));
     // Still in the list, in the same place — now pressed, and naming what the next click does.
-    const row = screen.getByRole('button', { name: /Tablet から .*increased Gold found in Map を削除/ });
+    const row = screen.getByRole('button', { name: /石板から .*increased Gold found in Map を削除/ });
     expect(row).toHaveAttribute('aria-pressed', 'true');
     expect(row).toBeEnabled();
     // …and summed up at the top.
@@ -127,7 +127,7 @@ describe('the Tablets tab — picking what you want', () => {
 
   it('narrows both lists to what you type', async () => {
     const user = await open();
-    await user.type(screen.getByRole('textbox', { name: /Tablet の Mod を検索/ }), 'waystones');
+    await user.type(screen.getByRole('textbox', { name: /石板の Mod を検索/ }), 'waystones');
     const adds = screen.getAllByRole('button', { name: /を追加/ }).map((b) => b.getAttribute('aria-label'));
     expect(adds).toEqual([expect.stringMatching(/Quantity of Waystones found in Map/)]);
     expect(screen.getByText('一致なし')).toBeInTheDocument(); // the prefix side has none
@@ -162,15 +162,15 @@ describe('the Tablets tab — what it costs and what it sells for', () => {
     });
     // The plain tablet you start from (1 ex) plus rolling it (1,587.3) — the number once, with its unit
     // once (it once read "1,587 ex ex").
-    expect((await screen.findByText(/クラフトのコストは/)).textContent).toMatch(/1,588 ex 平均で/);
+    expect((await screen.findByText(/クラフトの平均コストは/)).textContent).toMatch(/1,588 ex/);
   });
 
   it('takes a plain tablet’s price in the orb it is listed in', async () => {
     const user = await open();
-    const box = screen.getByRole('textbox', { name: 'A plain tablet costs' });
+    const box = screen.getByRole('textbox', { name: '通常の石板の価格' });
     await user.clear(box);
     await user.type(box, '2');
-    await user.selectOptions(screen.getByRole('combobox', { name: 'A plain tablet costs：単位' }), 'div');
+    await user.selectOptions(screen.getByRole('combobox', { name: '通常の石板の価格：単位' }), 'div');
     await pick(user);
     await waitFor(() => expect(solve).toHaveBeenCalled());
     // Two Divine Orbs, in the exalts every cost is solved in.
@@ -180,17 +180,17 @@ describe('the Tablets tab — what it costs and what it sells for', () => {
   it('takes a tablet’s price in Chaos or Divine Orbs, keeps it in exalts, and reads it back as typed', async () => {
     const user = await open();
     await pick(user);
-    const field = await screen.findByRole('textbox', { name: /Price of a Ritual Tablet/ });
+    const field = await screen.findByRole('textbox', { name: /Ritual Tablet（.*）の価格/ });
     await user.type(field, '3');
-    await user.selectOptions(screen.getByRole('combobox', { name: /Price of a Ritual Tablet.*：単位/ }), 'chaos');
+    await user.selectOptions(screen.getByRole('combobox', { name: /Ritual Tablet（.*）の価格：単位/ }), 'chaos');
     const stored = Object.values(JSON.parse(localStorage.getItem('poe2htc.tabletPrices')!) as Record<string, { ex: number; unit?: string }>);
     expect(stored).toEqual([expect.objectContaining({ ex: 3 * prices.currency['chaos']!, unit: 'chaos' })]);
     // Solved again later: the box opens on 3 chaos, not on its exalt figure.
     cleanup();
     const again = await open();
     await pick(again);
-    expect(await screen.findByRole('textbox', { name: /Price of a Ritual Tablet/ })).toHaveValue('3');
-    expect(screen.getByRole('combobox', { name: /Price of a Ritual Tablet.*：単位/ })).toHaveValue('chaos');
+    expect(await screen.findByRole('textbox', { name: /Ritual Tablet（.*）の価格/ })).toHaveValue('3');
+    expect(screen.getByRole('combobox', { name: /Ritual Tablet（.*）の価格：単位/ })).toHaveValue('chaos');
   });
 
   it('shows its numbers in chaos unless you pick another unit, and remembers the pick', async () => {
@@ -202,21 +202,21 @@ describe('the Tablets tab — what it costs and what it sells for', () => {
     // sheet, where the app rightly shows "25 chaos".
     const chaos = prices.currency['chaos']!;
     const inChaos = formatIn({ key: 'chaos', label: 'chaos', perExalt: chaos }, 1 * chaos + 1587.3);
-    expect((await screen.findByText(/クラフトのコストは/)).textContent).toContain(inChaos);
+    expect((await screen.findByText(/クラフトの平均コストは/)).textContent).toContain(inChaos);
     expect(vi.mocked(solve).mock.calls[0]![0]).toMatchObject({ baseCost: chaos }); // the box starts in chaos too
     await user.click(screen.getByRole('button', { name: 'div' }));
-    expect(screen.getByText(/クラフトのコストは/).textContent).toMatch(/[\d.]+ div 平均で/);
+    expect(screen.getByText(/クラフトの平均コストは/).textContent).toMatch(/[\d.]+ div/);
     expect(localStorage.getItem('poe2htc.tablets.unit')).toBe('divine');
   });
 
   it('plans from a Magic tablet holding one prefix, at its own price, bought again on every start over', async () => {
     const user = await open();
-    await user.click(screen.getByRole('button', { name: 'Magic · prefix1つ' }));
-    const box = screen.getByRole('textbox', { name: 'A Magic tablet with one prefix costs' });
+    await user.click(screen.getByRole('button', { name: 'マジック · プレフィックス1つ' }));
+    const box = screen.getByRole('textbox', { name: 'プレフィックス1つのマジック石板の価格' });
     await user.clear(box);
     await user.type(box, '3');
     // Its trade search: Magic, holding only a prefix — at most one empty suffix, as the site answers it.
-    const q = (JSON.parse(new URL(screen.getByRole('link', { name: 'trade で探す' }).getAttribute('href')!).searchParams.get('q')!) as {
+    const q = (JSON.parse(new URL(screen.getByRole('link', { name: 'トレードで探す' }).getAttribute('href')!).searchParams.get('q')!) as {
       query: { filters: unknown; stats: { filters: { id: string; value: unknown }[] }[] };
     }).query;
     expect(q.filters).toEqual({ type_filters: { filters: { rarity: { option: 'magic' } } } });
@@ -230,16 +230,16 @@ describe('the Tablets tab — what it costs and what it sells for', () => {
     expect(req.from.item.suffixes).toEqual([]);
     expect(req.baseCost).toBe(3);
     expect(req.rebuyable).toBe(true);
-    expect((await screen.findByText(/クラフトのコストは/)).textContent).toMatch(/Magic tablet with one prefix/);
+    expect((await screen.findByText(/クラフトの平均コストは/)).textContent).toMatch(/プレフィックス1つのマジック石板/);
     // Switching back keeps the plain tablet's own price.
-    await user.click(screen.getByRole('button', { name: 'Plain tablet' }));
-    expect(screen.getByRole('textbox', { name: 'A plain tablet costs' })).toHaveValue('1');
+    await user.click(screen.getByRole('button', { name: '通常の石板' }));
+    expect(screen.getByRole('textbox', { name: '通常の石板の価格' })).toHaveValue('1');
   });
 
   it('searches the trade site for a plain tablet of the kind picked, to price the box beside it', async () => {
     const user = await open();
     const plainOf = (): Record<string, unknown> => {
-      const url = new URL(screen.getByRole('link', { name: 'trade で無加工のものを探す' }).getAttribute('href')!);
+      const url = new URL(screen.getByRole('link', { name: 'トレードで無加工のものを探す' }).getAttribute('href')!);
       expect(url.pathname).toBe(LEAGUE_PATH);
       return (JSON.parse(url.searchParams.get('q')!) as { query: Record<string, unknown> }).query;
     };
@@ -263,10 +263,10 @@ describe('the Tablets tab — what it costs and what it sells for', () => {
   it('compares the price you type against the craft, and remembers it', async () => {
     const user = await open();
     await pick(user);
-    const field = await screen.findByRole('textbox', { name: /Price of a Ritual Tablet/ });
+    const field = await screen.findByRole('textbox', { name: /Ritual Tablet（.*）の価格/ });
     await user.type(field, '2000');
     await user.tab();
-    expect(await screen.findByText(/tablet あたりの利益: 平均約 412 ex/)).toBeInTheDocument();
+    expect(await screen.findByText(/石板1枚あたりの利益: 平均約 412 ex/)).toBeInTheDocument();
     expect(localStorage.getItem('poe2htc.tabletPrices')).toContain('2000');
   });
 
@@ -276,13 +276,13 @@ describe('the Tablets tab — what it costs and what it sells for', () => {
     solved(markov({ replay: { runs: 1_000, seen: [], meanCost: 500, stdErr: 5, costPercentiles, spendByMove: [], movesPerCraft: {} } }));
     const user = await open();
     await pick(user);
-    expect(await screen.findByText(/クラフトの半数のコストは次を下回ります/)).toHaveTextContent(
-      'クラフトの半数のコストは次を下回ります 501 ex; 10回に1回は次を超えるコストがかかります: 901 ex (1,000 回のクラフトをシミュレーション).');
-    await user.type(await screen.findByRole('textbox', { name: /Price of a Ritual Tablet/ }), '501');
+    expect(await screen.findByText(/クラフトの半分は/)).toHaveTextContent(
+      'クラフトの半分は 501 ex 未満で済み、10回に1回は 901 ex を超えます（1,000 回シミュレーション）。');
+    await user.type(await screen.findByRole('textbox', { name: /Ritual Tablet（.*）の価格/ }), '501');
     await user.tab();
     // 501 ex covers the crafts up to the 50th percentile.
-    expect(await screen.findByText(/売却額までなら使って構いません/)).toHaveTextContent('そうすれば完了します 50% の確率です。');
-    expect(screen.getByText(/tablet あたりの損失/)).toHaveTextContent('購入したほうが安く済みます');
+    expect(await screen.findByText(/売値まで使ってよいなら/)).toHaveTextContent('売値まで使ってよいなら、50% の確率で完成します。');
+    expect(screen.getByText(/石板1枚あたりの損失/)).toHaveTextContent('購入したほうが安く済みます');
   });
 
   it('plans a run once the tablet has a price: how many to craft, what it makes, what to have on hand', async () => {
@@ -292,13 +292,13 @@ describe('the Tablets tab — what it costs and what it sells for', () => {
     solved(markov({ replay: { runs: 1_000, seen: [], meanCost: 500, stdErr: 5, costPercentiles, spendByMove: [], movesPerCraft: {} } }));
     const user = await open();
     await pick(user);
-    await user.type(await screen.findByRole('textbox', { name: /Price of a Ritual Tablet/ }), '800');
+    await user.type(await screen.findByRole('textbox', { name: /Ritual Tablet（.*）の価格/ }), '800');
     await user.tab();
-    const headline = await screen.findByText(/収支はプラスになります/);
-    const n = Number(/([\d,]+) tablets/.exec(headline.textContent)![1]!.replace(/,/g, ''));
+    const headline = await screen.findByText(/の確率で黒字になり/);
+    const n = Number(/石板×([\d,]+)/.exec(headline.textContent)![1]!.replace(/,/g, ''));
     expect(n).toBeGreaterThan(1);
     expect(headline.textContent).toContain(`${Math.round(n * 299).toLocaleString('en')} ex`);
-    expect(headline.textContent).toContain('この一連の試行全体で');
+    expect(headline.textContent).toContain('通算で');
     // 1, 10 and 100 beside it, the best row marked.
     const rows = screen.getAllByRole('row').slice(1).map((r) => r.textContent);
     expect(rows.some((t) => t.startsWith(`${n}最良`))).toBe(true);
@@ -311,18 +311,18 @@ describe('the Tablets tab — what it costs and what it sells for', () => {
     solved(markov({ replay: { runs: 1_000, seen: [], meanCost: 500, stdErr: 5, costPercentiles, spendByMove: [], movesPerCraft: { restart: 4, transmute: 20, regal: 20 } } }));
     const user = await open();
     await pick(user);
-    await user.type(await screen.findByRole('textbox', { name: /Price of a Ritual Tablet/ }), '800');
+    await user.type(await screen.findByRole('textbox', { name: /Ritual Tablet（.*）の価格/ }), '800');
     await user.tab();
     await user.click(await screen.findByText('これはどのように計算されますか？'));
     const panel = screen.getByText('これはどのように計算されますか？').closest('details')!;
     expect(panel.open).toBe(true);
     const text = panel.textContent;
-    expect(text).toMatch(/plain tablets5/);          // the first one and four more
+    expect(text).toMatch(/通常の石板5/);          // the first one and four more
     expect(text).toMatch(/Transmutations20/);
     expect(text).toMatch(/1800 ex/);
     // Nothing sold on the way, so the verdict uses the solver's exact 1 + 1,587.3 = 1,588 ex.
     expect(text).toContain('800 ex − 1,588 ex = −788 ex');
-    expect(text).toMatch(/1,000 回のクラフトで平均支出の誤差を次の範囲に絞り込めます：±9\.8 ex/);
+    expect(text).toMatch(/1,000 回のクラフトで、平均支出は20回中19回 ±9\.8 ex の範囲に収まります/);
   });
 
   it('says the dearest plain tablet it still pays at, and the cheapest it can sell for', async () => {
@@ -331,11 +331,11 @@ describe('the Tablets tab — what it costs and what it sells for', () => {
     solved(markov({ replay: { runs: 1_000, seen: [], meanCost: 500, stdErr: 5, costPercentiles, spendByMove: [], movesPerCraft: { restart: 4, transmute: 20, regal: 20 } } }));
     const user = await open();
     await pick(user);
-    await user.type(await screen.findByRole('textbox', { name: /Price of a Ritual Tablet/ }), '800');
+    await user.type(await screen.findByRole('textbox', { name: /Ritual Tablet（.*）の価格/ }), '800');
     await user.tab();
-    expect(await screen.findByText(/採算が取れます/)).toHaveTextContent('plain tablet コスト 60.8 ex 以下 — 入力内容： 1 ex');
+    expect(await screen.findByText(/なら黒字です/)).toHaveTextContent('通常の石板の価格が 60.8 ex 以下なら黒字です — 入力値は 1 ex です。');
     // Nothing sold on the way: it needs to sell for the solver's 1,588 ex.
-    expect(screen.getByText(/または、売値が次の間は/)).toHaveTextContent('1,588 ex 以上 — 入力内容： 800 ex');
+    expect(screen.getByText(/または、売値が/)).toHaveTextContent('または、売値が 1,588 ex 以上の間 — 入力値は 800 ex です。');
   });
 
   it('tips the two Magic tablets to buy instead of a plain one, each with its worth and its search', async () => {
@@ -345,12 +345,12 @@ describe('the Tablets tab — what it costs and what it sells for', () => {
     solved(markov({ routes: routes as never }));
     const user = await open();
     await pick(user);
-    const tip = (await screen.findByText(/代わりに Magic のものを購入/)).parentElement!;
-    expect(tip.textContent).toMatch(/one prefix, no suffix/);
+    const tip = (await screen.findByText(/代わりにマジックのものを購入/)).parentElement!;
+    expect(tip.textContent).toMatch(/プレフィックス1つ、サフィックスなし/);
     expect(tip.textContent).toMatch(/通常のものより高コスト/);
-    expect(tip.textContent).toMatch(/one suffix, no prefix/);
+    expect(tip.textContent).toMatch(/サフィックス1つ、プレフィックスなし/);
     expect(tip.textContent).toMatch(/通常のものより低コスト/);
-    const link = within(tip).getByRole('link', { name: 'Magic · one prefix, no suffix をトレードで検索' });
+    const link = within(tip).getByRole('link', { name: 'マジック · プレフィックス1つ、サフィックスなし をトレードで検索' });
     const q = (JSON.parse(new URL(link.getAttribute('href')!).searchParams.get('q')!) as {
       query: { type: string; filters: unknown; stats: { filters: { id: string; value?: unknown }[] }[] };
     }).query;
@@ -371,19 +371,19 @@ describe('the Tablets tab — what it costs and what it sells for', () => {
       nodes: [
         node('w', 'normal', 0, 0, 'Transmute', 1587, true),
         node('mp', 'magic', 1, 0, 'Regal', 1586), node('ms', 'magic', 0, 1, 'Regal', 1600),
-        node('r11', 'rare', 1, 1, 'Exalt', 1600), node('r02', 'rare', 0, 2, 'Start over with a new base', 1610),
+        node('r11', 'rare', 1, 1, 'Exalt', 1600), node('r02', 'rare', 0, 2, '新しいベースでやり直す', 1610),
       ],
     }));
     const user = await open();
     await pick(user);
-    const table = (await screen.findByText('各 Tablet の扱い')).closest('details')!;
+    const table = (await screen.findByText('各石板の扱い')).closest('details')!;
     const rows = within(table).getAllByRole('row').slice(1).map((r) => r.textContent);
     expect(rows).toEqual([
-      'A plain tabletTransmute1,587 ex',
-      'Magic · one サフィックス（いずれも不要）Regal1,600 ex',
-      'Magic · one プレフィックス（いずれも不要）Regal1,586 ex',
-      'Rare · one プレフィックス + one サフィックス（いずれも不要）Exalt1,600 ex',
-      'Rare · two サフィックス（いずれも不要）停止 — 実行するか売却して、新しい plain tablet を始めます—',
+      '通常の石板Transmute1,587 ex',
+      'マジック · サフィックス1つ（いずれも不要）Regal1,600 ex',
+      'マジック · プレフィックス1つ（いずれも不要）Regal1,586 ex',
+      'レア · サフィックス2つ（いずれも不要）停止 — 実行するか売却して、新しい通常の石板を始めます—',
+      'レア · プレフィックス1つ + サフィックス1つ（いずれも不要）Exalt1,600 ex',
     ]);
   });
 
@@ -399,13 +399,13 @@ describe('the Tablets tab — what it costs and what it sells for', () => {
     await user.click(await screen.findByRole('button', { name: /^非表示 Ritual Favours in Map have #% increased chance to be Omens$/ }));
     await waitFor(() => expect(solve).toHaveBeenCalledTimes(2));
     expect(watched(1).some((set) => set[0]!.id === 'Tablets/RitualOmenChance')).toBe(false);
-    expect(await screen.findByRole('button', { name: /1 非表示中 — 表示する それ 再度/ })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /1 件を非表示 — もう一度表示/ })).toBeInTheDocument();
 
-    await user.selectOptions(screen.getByRole('combobox', { name: 'A modifier to watch for' }), 'Tablets/MapPackSizeIncrease');
+    await user.selectOptions(screen.getByRole('combobox', { name: '見張る Mod' }), 'Tablets/MapPackSizeIncrease');
     await user.click(screen.getByRole('button', { name: 'リストに追加' }));
     await waitFor(() => expect(solve).toHaveBeenCalledTimes(3));
     expect(watched(2)[0]).toEqual([{ id: 'Tablets/MapPackSizeIncrease' }]);
-    expect(await screen.findByText('Yours')).toBeInTheDocument();
+    expect(await screen.findByText('あなたのもの')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /削除 #% increased Pack Size in Map/ })).toBeInTheDocument();
     // Kept for next time.
     expect(JSON.parse(localStorage.getItem('poe2htc.tablets.watch')!)).toMatchObject({
@@ -419,9 +419,9 @@ describe('the Tablets tab — what it costs and what it sells for', () => {
     solved(markov({ replay: { runs: 1_000, seen: [], meanCost: 500, stdErr: 5, costPercentiles, spendByMove: [], movesPerCraft: {} } }));
     const user = await open();
     await pick(user);
-    await user.type(await screen.findByRole('textbox', { name: /Price of a Ritual Tablet/ }), '300');
+    await user.type(await screen.findByRole('textbox', { name: /Ritual Tablet（.*）の価格/ }), '300');
     await user.tab();
-    expect(await screen.findByText(/何回クラフトしても利益にはなりません/)).toHaveTextContent('1回あたり約 201 ex 平均で');
+    expect(await screen.findByText(/何回クラフトしても利益にはなりません/)).toHaveTextContent('1回あたり平均で約 201 ex の赤字');
   });
 
   it('recounts the craft when you price what can land, selling it whenever that pays', async () => {
@@ -450,12 +450,12 @@ describe('the Tablets tab — what it costs and what it sells for', () => {
     });
     const box = (await screen.findByText('途中で得られたアイテムを売却')).parentElement!;
     // 1 (plain tablet) + 1,600 spent − 500 sold.
-    expect(box.textContent).toMatch(/概要 500 ex クラフト。.*約 1,101 ex/);
+    expect(box.textContent).toMatch(/1回のクラフトあたり約 500 ex。.*約 1,101 ex/);
     expect(screen.getByText(/クラフトの50%で1つ売れます/)).toBeInTheDocument();
 
-    await user.type(screen.getByRole('textbox', { name: /Price of a Ritual Tablet with .*Gold/ }), '2000');
+    await user.type(screen.getByRole('textbox', { name: /Ritual Tablet（.*Gold.*）の価格/ }), '2000');
     await user.tab();
-    expect(await screen.findByText(/tablet あたりの利益: 平均約 899 ex/)).toHaveTextContent('途中で売却するものも含めて');
+    expect(await screen.findByText(/石板1枚あたりの利益: 平均約 899 ex/)).toHaveTextContent('途中で売却するものも含めて');
     expect(solve).toHaveBeenCalledTimes(2); // the tablet's own price recounts nothing
   });
 
@@ -465,19 +465,19 @@ describe('the Tablets tab — what it costs and what it sells for', () => {
     const user = await open();
     await pick(user);
     const box = (await screen.findByText('このプランの理由')).parentElement!.parentElement!;
-    expect(box.textContent).toMatch(/未使用の Tablet/); // the strategy, as a badge
+    expect(box.textContent).toMatch(/未使用の石板/); // the strategy, as a badge
     // Restarts and no Chaos: a fresh tablet each miss, set against the Chaos Orb it beat.
-    expect(box.textContent).toMatch(/starts a fresh tablet whenever a roll misses.*Chaos Orbs: each costs \d.*a new plain tablet costs 1 ex/);
+    expect(box.textContent).toMatch(/ロールが外れるたびに新しい石板で始めます.*Chaos Orb は1個 \d.*新しい通常の石板は 1 ex です/);
     // One chip per currency, most used first.
     expect([...box.querySelectorAll('strong')].map((c) => c.parentElement!.textContent)).toEqual(
-      ['72 plain tablets', '72 Transmutations', '3.2 Augmentations', '2 Exalted Orbs', '1 Regal Orb']);
-    expect(box.textContent).toMatch(/Annulment Orb がありません/);
+      ['72 通常の石板', '72 Transmutations', '3.2 Augmentations', '2 Exalted Orbs', '1 Regal Orb']);
+    expect(box.textContent).toMatch(/Annulment Orb（1個 .*）は使いません/);
   });
 
   it('never carries a price typed for one tablet into the next one’s box', async () => {
     const user = await open();
     await pick(user);
-    await user.type(await screen.findByRole('textbox', { name: /Price of a Ritual Tablet/ }), '2000');
+    await user.type(await screen.findByRole('textbox', { name: /Ritual Tablet（.*）の価格/ }), '2000');
     await user.tab();
 
     await user.click(screen.getByRole('button', { name: /increased Experience gain in Map を追加/ }));
@@ -556,16 +556,16 @@ describe('the Tablets tab — what else you might roll', () => {
 
     const tier = (title: string): string[] =>
       within(screen.getByText(title).closest('section')!).getAllByRole('listitem').map((li) => li.textContent ?? '');
-    expect(await screen.findByText('Jackpot')).toBeInTheDocument();
-    expect(tier('Jackpot')).toEqual([
+    expect(await screen.findByText('大当たり')).toBeInTheDocument();
+    expect(tier('大当たり')).toEqual([
       expect.stringMatching(/additional random Modifiers.*クラフトの4%で出ます/),
       expect.stringMatching(/Unique Monsters.*クラフトの7%で出ます/),
     ]);
-    expect(tier('Good')).toEqual([
+    expect(tier('良い')).toEqual([
       expect.stringMatching(/Rarity of Items found in Map.*クラフトの61%で出ます/),
     ]);
     // Every entry is a specific set, so every row gets a search and a box for today's price.
-    const good = within(screen.getByText('Good').closest('section')!).getByRole('listitem');
+    const good = within(screen.getByText('良い').closest('section')!).getByRole('listitem');
     expect(within(good).getByRole('link', { name: /トレードで検索/ })).toBeInTheDocument();
     expect(within(good).getByRole('textbox')).toBeInTheDocument();
     // Tiers with nothing in them show no heading.
@@ -581,7 +581,7 @@ describe('the Tablets tab — what else you might roll', () => {
     const row = (await screen.findByText(/additional random Modifiers/, { selector: 'li > span' })).closest('li')!;
     await user.type(within(row).getByRole('textbox'), '5000');
     await user.tab();
-    expect(await screen.findByText(/指定した Tablet より価値が高い/)).toBeInTheDocument();
+    expect(await screen.findByText(/指定した石板より価値が高い/)).toBeInTheDocument();
   });
 
   it('says why there are no odds when the replay declined the route', async () => {
@@ -591,7 +591,7 @@ describe('the Tablets tab — what else you might roll', () => {
     await user.click(screen.getByRole('button', { name: /increased Gold found in Map を追加/ }));
     await user.click(screen.getByRole('button', { name: /いくらかかりますか/ }));
     // Said once, under the cost; the row itself says only that it was not played out.
-    expect(await screen.findByText(/未シミュレーション:/)).toBeInTheDocument();
+    expect(await screen.findByText(/シミュレーションしていません:/)).toBeInTheDocument();
     expect(screen.getByText(/成功率は未シミュレーションです/)).toBeInTheDocument();
   });
 
@@ -603,7 +603,7 @@ describe('the Tablets tab — what else you might roll', () => {
     await user.click(screen.getByRole('button', { name: /increased Gold found in Map を追加/ }));
     await user.click(screen.getByRole('button', { name: /いくらかかりますか/ }));
     expect(await screen.findByText(/限界値でしかない間は、成功率は出せません/)).toBeInTheDocument();
-    expect(screen.getByText(/クラフトのコストは/).textContent).toMatch(/≤ 1,588 ex/);
+    expect(screen.getByText(/クラフトの平均コストは/).textContent).toMatch(/≤ 1,588 ex/);
   });
 
   it('credits the rolling data the odds come from', async () => {

@@ -11,6 +11,7 @@ import { ProfitBreakdown } from '../profit/ProfitBreakdown';
 import { GearTradeLink } from './GearTradeLink';
 import { spreadOf } from './CostSpread';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /**
  * What one played-out craft spends, line by line: the white base it starts from, then every move the
@@ -69,12 +70,12 @@ const CraftToSell: React.FC<{
       <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
         {t('Or buy it already made — every modifier at the tier you asked or better:')}<GearTradeLink
           data={engine.data} league={priceBasis(engine).league} baseId={solvedFor.baseId}
-          slots={slotsOfTargets(solvedFor.targets)} rarity="nonunique" label="the finished item"
+          slots={slotsOfTargets(solvedFor.targets)} rarity="nonunique" label={t('the finished item')}
         />
       </p>
       <p className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
         <span>{t('Crafting it to sell? It sells for')}</span>
-        <PriceBox key={saleKey} unit={pickUnit(spend, rates)} units={priceUnits(rates)} price={sale} onPrice={onSale} label="What the finished item sells for" />
+        <PriceBox key={saleKey} unit={pickUnit(spend, rates)} units={priceUnits(rates)} price={sale} onPrice={onSale} label={t('What the finished item sells for')} />
       </p>
       {saleEx !== undefined && markov.bound !== 'exact' && (
         // A bound is not a cost to subtract: against a floor a loss can read as a profit, and against a
@@ -84,19 +85,18 @@ const CraftToSell: React.FC<{
       )}
       {saleEx !== undefined && markov.bound === 'exact' && (
         <>
-          <ProfitVerdict spend={spend} salePrice={saleEx} salesOnWay={0} fmt={fmt} noun="item" />
+          <ProfitVerdict spend={spend} salePrice={saleEx} salesOnWay={0} fmt={fmt} noun={t('one item')} />
           {!fromWhite && (
             <p className="text-[11px] text-muted-foreground">{t('The carved base you start from is not counted: add what it cost you.')}</p>
           )}
           {replay && spread && lines ? (
             <>
               <p className="text-sm">
-                {t('One craft pays for itself')}{' '}
-                <strong className="tabular-nums">{Math.round(shareWithin(spread, saleEx) * 100)}%</strong> {t('of the time — how often a craft costs less than the ')}{fmt(saleEx)} {t('it sells for.')}</p>
-              {plan && <RunPlanView plan={plan.plan} perCraft={plan.perCraft} fmt={fmt} noun={['item', 'items']} />}
+                {tx("One craft pays for itself <0>{v}%</0> of the time — how often a craft costs less than the {v2} it sells for.", [<strong key="0" className="tabular-nums">{null}</strong>], { v: Math.round(shareWithin(spread, saleEx) * 100), v2: fmt(saleEx) })}</p>
+              {plan && <RunPlanView plan={plan.plan} perCraft={plan.perCraft} fmt={fmt} noun={[t('item'), t('items')]} />}
               <ProfitBreakdown
                 spend={lines} get={[{ name: t('The item you asked for'), count: 1, each: saleEx, total: saleEx }]}
-                exactSpend={spend} runs={replay.runs} stdErr={replay.stdErr} fmt={fmt} noun="an item"
+                exactSpend={spend} runs={replay.runs} stdErr={replay.stdErr} fmt={fmt} noun={t('per item')}
                 about={fromWhite
                   ? 'starting from a white base and ending on the item you asked for.'
                   : 'starting from the carved base and ending on the item you asked for.'}

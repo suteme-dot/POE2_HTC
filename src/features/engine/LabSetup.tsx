@@ -10,6 +10,7 @@ import ModColumn from './ModColumn';
 import { selectCls } from './ui';
 import type { LabCraft } from './useLabCraft';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /** The Plan tab's first card: the base, what the craft may spend, the Compute button, and the mod picker. */
 const LabSetup: React.FC<{ lab: LabCraft }> = ({ lab }) => {
@@ -36,7 +37,7 @@ const LabSetup: React.FC<{ lab: LabCraft }> = ({ lab }) => {
         {!craftFound && (
           <label className="flex flex-col gap-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              {t('Budget')} <span className="font-normal normal-case opacity-70">{t('(exalts, optional)')}</span>
+              {tx("Budget <0>(exalts, optional)</0>", [<span key="0" className="font-normal normal-case opacity-70">{null}</span>])}
             </span>
             <input
               type="number" min={0} step="any" value={budget} placeholder="ex"
@@ -51,7 +52,7 @@ const LabSetup: React.FC<{ lab: LabCraft }> = ({ lab }) => {
         {fractured.size === 0 && !craftFound && (
           <label className="flex flex-col gap-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              {t('Base cost')} <span className="font-normal normal-case opacity-70">{t('(exalts, optional)')}</span>
+              {tx("Base cost <0>(exalts, optional)</0>", [<span key="0" className="font-normal normal-case opacity-70">{null}</span>])}
             </span>
             <input
               type="number" min={0} step="any" value={baseCost} placeholder="0"

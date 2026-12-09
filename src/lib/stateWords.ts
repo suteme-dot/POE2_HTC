@@ -7,7 +7,7 @@ import type { EnginePolicyEdge, EnginePolicyNode } from './engineTypes';
 import { changesBetween } from './policyPath';
 import { t } from '../i18n/index.ts';
 
-const WORDS = ['no', 'one', 'two', 'three'];
+const WORDS = [t('no'), t('one'), t('two'), t('three')];
 /** "one prefix", "two suffixes". `prefix`/`suffix` + "es" is the English plural both words take. */
 function countPhrase(n: number, side: 'prefix' | 'suffix'): string {
   const word = WORDS[n] ?? String(n);
@@ -31,7 +31,7 @@ function joinWith(parts: readonly string[], glue: 'and' | 'plus' | 'dot' | 'semi
 }
 
 /** The label of the move that bins the item for a fresh base (engineMap's `actionLabel`). */
-export const START_OVER = 'Start over with a new base';
+export const START_OVER = t('Start over with a new base');
 
 /**
  * The item a state stands for: "Rare · Spell Damage + Cast Speed, and one prefix you did not ask for".
@@ -56,7 +56,8 @@ export function describeItem(n: EnginePolicyNode, plain: string, blockers = true
     ...(n.obstacles ?? []).map((m) => t('{mod} blocks a mod you want', { mod: m.text })),
   ];
   const carved = n.desecratedTarget ? t('{mod} came from a Desecration', { mod: n.desecratedTarget })
-    : n.desecratedJunk ? t('the unwanted {mod} came from a Desecration', { mod: n.desecratedJunk }) : '';
+    : n.desecratedJunk === 'prefix' ? t('the unwanted prefix came from a Desecration')
+    : n.desecratedJunk === 'suffix' ? t('the unwanted suffix came from a Desecration') : '';
   return joinWith([item, ...stuck, carved].filter(Boolean), 'semi');
 }
 

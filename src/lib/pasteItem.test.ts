@@ -42,7 +42,7 @@ describe('a pasted Precursor Tablet', () => {
   it('is not loaded here, and the reader is told where tablets are crafted', () => {
     const r = read(item('12% increased Rarity of Items found in Map', 'Item Class: Tablet\nRarity: Rare\nHavoc Hope\nRitual Tablet'))!;
     expect(r.baseId).toBeUndefined();
-    expect(r.problems).toContain('Ritual Tablet は Precursor Tablet です。Tablets タブでクラフトしてください。');
+    expect(r.problems).toContain('Ritual Tablet は Precursor Tablet です。石板タブでクラフトしてください。');
   });
 });
 

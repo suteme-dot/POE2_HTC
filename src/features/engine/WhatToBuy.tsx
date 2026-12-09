@@ -6,6 +6,7 @@ import type { PatchData } from '../../../packages/engine/src/types';
 import { GearTradeLink } from './GearTradeLink';
 import { slotsOfHolding } from '../../lib/gearTrade';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /**
  * "What should I already have when I buy one?"
@@ -63,7 +64,7 @@ const Row: React.FC<{ row: BuyRow; unit: CostUnit; trade: TradeContext | undefin
       <td className="py-1 text-right align-top">
         <GearTradeLink
           data={trade.data} league={trade.league} baseId={trade.baseId}
-          slots={slotsOfHolding(row.positions, trade.targets)} rarity="rare" label={`a Rare with ${row.present.join(' + ')}`}
+          slots={slotsOfHolding(row.positions, trade.targets)} rarity="rare" label={t('a Rare with {mods}', { mods: row.present.join(' + ') })}
         />
       </td>
     )}
@@ -88,7 +89,7 @@ const WhatToBuy: React.FC<{ markov: EngineMarkovResult; rates?: Rates; trade?: T
   if (markov.bound !== 'exact') {
     return (
       <p className="rounded-md border border-border bg-muted/40 px-3 py-2 text-[11px] text-muted-foreground">
-        <strong className="text-foreground">{t('What to look for when you buy one')}</strong> {t('— the app works this out from a settled cost, and this craft only reached a ')}{markov.bound === 'lower' ? t('floor') : t('ceiling')}{t('. Raise ')}<strong>{t('Search effort')}</strong> {t('and compute again; asking for a lower tier on one modifier gets there faster.')}</p>
+        {tx("<0>What to look for when you buy one</0> — the app works this out from a settled cost, and this craft only reached a {v}. Raise <1>Search effort</1> and compute again; asking for a lower tier on one modifier gets there faster.", [<strong key="0" className="text-foreground">{null}</strong>, <strong key="1">{null}</strong>], { v: markov.bound === 'lower' ? t('floor') : t('ceiling') })}</p>
     );
   }
 
@@ -107,8 +108,7 @@ const WhatToBuy: React.FC<{ markov: EngineMarkovResult; rates?: Rates; trade?: T
       <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         {t('What to look for when you buy one')}</p>
       <p className="text-[11px] text-muted-foreground">
-        {t('The best modifiers to already have, and what finishing costs from there — measured against')}{' '}
-        <span title={exactExalts(advice.bare)}>{formatIn(unit, advice.bare)}</span> {t('for the same base carrying none of them.')}<strong>{t('Cost is back-loaded')}</strong>{t(', so read the percentages rather than counting modifiers: the last one is usually worth more than the first few together.')}</p>
+        {tx("The best modifiers to already have, and what finishing costs from there — measured against <0>{v}</0> for the same base carrying none of them.<1>Cost is back-loaded</1>, so read the percentages rather than counting modifiers: the last one is usually worth more than the first few together.", [<span key="0" title={exactExalts(advice.bare)}>{null}</span>, <strong key="1">{null}</strong>], { v: formatIn(unit, advice.bare) })}</p>
 
       <table className="w-full text-[11px]">
         <thead>
@@ -134,7 +134,7 @@ const WhatToBuy: React.FC<{ markov: EngineMarkovResult; rates?: Rates; trade?: T
       )}
 
       <p className="text-[11px] text-muted-foreground">
-        {t('Each row assumes the')} <strong>{t('rest of the item is empty')}</strong>{t('. A listing that also carries modifiers you do not want costs more than this to finish, because they have to come off first.')}</p>
+        {tx("Each row assumes the <0>rest of the item is empty</0>. A listing that also carries modifiers you do not want costs more than this to finish, because they have to come off first.", [<strong key="0">{null}</strong>])}</p>
     </div>
   );
 };

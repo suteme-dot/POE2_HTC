@@ -13,6 +13,7 @@ import { FOCUS_RING } from './ui';
 import { cn } from '../../lib/utils';
 import type { LabCraft } from './useLabCraft';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /**
  * The sheet a starter recipe's result is planned on, as a switch: counted in what drops (the found sheet)
@@ -61,14 +62,14 @@ const LabResults: React.FC<{ lab: LabCraft }> = ({ lab }) => {
   // people to look for a setting that did not exist.
   const topLabel = EFFORT_PRESETS[EFFORT_PRESETS.length - 1]!.label;
   const tightenAdvice = topped
-    ? <>{t('at')} <strong>{topLabel}</strong> {t('this is as tight as the solver gets')}</>
-    : <>{t('raise')} <strong>{t('Search effort')}</strong> {t('to tighten the price')}</>;
+    ? <>{tx("at <0>{v}</0> this is as tight as the solver gets", [<strong key="0">{null}</strong>], { v: topLabel })}</>
+    : <>{tx("raise <0>Search effort</0> to tighten the price", [<strong key="0">{null}</strong>])}</>;
   const boneAdvice = topped
-    ? <>{t('at')} <strong>{topLabel}</strong> {t('the solver cannot say how much cheaper')}</>
-    : <>{t('raise')} <strong>{t('Search effort')}</strong> {t('to find out how much cheaper')}</>;
+    ? <>{tx("at <0>{v}</0> the solver cannot say how much cheaper", [<strong key="0">{null}</strong>], { v: topLabel })}</>
+    : <>{tx("raise <0>Search effort</0> to find out how much cheaper", [<strong key="0">{null}</strong>])}</>;
   const finishAdvice = topped
-    ? <>{t('This is')} <strong>{topLabel}</strong> {t('already — the craft is beyond what the solver can settle.')}</>
-    : <>{t('Raise')} <strong>{t('Search effort')}</strong> {t('to let it finish.')}</>;
+    ? <>{tx("This is <0>{v}</0> already — the craft is beyond what the solver can settle.", [<strong key="0">{null}</strong>], { v: topLabel })}</>
+    : <>{tx("Raise <0>Search effort</0> to let it finish.", [<strong key="0">{null}</strong>])}</>;
   const rates = engine ? priceBasis(engine).rates : undefined;
   // The Budget as typed, read against the spread of what a craft costs — blank or unreadable is none.
   const budgetEx = budget.trim() !== '' && Number(budget) > 0 ? Number(budget) : undefined;
@@ -105,13 +106,13 @@ const LabResults: React.FC<{ lab: LabCraft }> = ({ lab }) => {
       {markov && !runErr && markov.applicable && markov.feasible && !market && (
         <TrueCostCard
           markov={markov} rates={undefined} spare={markovSpare} basis={shownBasis}
-          along={engine && alongSig ? { engine, tab: 'lab', sig: alongSig, plain: 'A white base' } : undefined}
+          along={engine && alongSig ? { engine, tab: 'lab', sig: alongSig, plain: t('A white base') } : undefined}
         />
       )}
       {markov && !runErr && markov.applicable && markov.feasible && market && (
         <TrueCostCard
           markov={markov} rates={rates} spare={markovSpare}
-          along={engine && alongSig ? { engine, tab: 'lab', sig: alongSig, plain: 'A white base' } : undefined}
+          along={engine && alongSig ? { engine, tab: 'lab', sig: alongSig, plain: t('A white base') } : undefined}
           playOut={{ run: playOut, busy: computing }} budget={budgetEx} sale={sale?.ex}
           sell={engine && solvedFor && saleKey !== null && (
             <CraftToSell
@@ -129,20 +130,18 @@ const LabResults: React.FC<{ lab: LabCraft }> = ({ lab }) => {
             // (markovBoneFree.ts): one the player can follow, so a real ceiling — but a different plan,
             // which the note has to say.
             <p className="rounded-md border border-amber-500/50 bg-amber-500/10 px-2 py-1.5 text-[11px] text-amber-700 dark:text-amber-300">
-              {t('⚠ Even starting from the best plan')} <strong>{t('without Desecration')}</strong>{t(', the solver ran out of time before this craft settled with it. This is that plan’s exact cost, and a ')}<strong>{t('ceiling')}</strong>{t(': bones can only make the craft cheaper. The route below uses none — ')}{boneAdvice}.
-            </p>
+              {tx("⚠ Even starting from the best plan <0>without Desecration</0>, the solver ran out of time before this craft settled with it. This is that plan’s exact cost, and a <1>ceiling</1>: bones can only make the craft cheaper. The route below uses none — {v}.", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>], { v: boneAdvice })}</p>
           ) : markov.bound === 'upper' && (
             <p className="rounded-md border border-amber-500/50 bg-amber-500/10 px-2 py-1.5 text-[11px] text-amber-700 dark:text-amber-300">
-              {t('⚠ The solver stopped before this number settled, so it is a')} <strong>{t('ceiling')}</strong> {t('— the real cost is at most this, and usually well under it. The route below is already the right shape — ')}{tightenAdvice}.
-            </p>
+              {tx("⚠ The solver stopped before this number settled, so it is a <0>ceiling</0> — the real cost is at most this, and usually well under it. The route below is already the right shape — {v}.", [<strong key="0">{null}</strong>], { v: tightenAdvice })}</p>
           )}
           {markov.bound === 'lower' && (
             <p className="rounded-md border border-amber-500/50 bg-amber-500/10 px-2 py-1.5 text-[11px] text-amber-700 dark:text-amber-300">
-              {t('⚠ The solver stopped before this number settled, so it is a')} <strong>{t('floor')}</strong> {t('— the real cost is at least this and may be higher.')}{finishAdvice}
+              {tx("⚠ The solver stopped before this number settled, so it is a <0>floor</0> — the real cost is at least this and may be higher.{v}", [<strong key="0">{null}</strong>], { v: finishAdvice })}
             </p>
           )}
           <p className="text-[11px] text-muted-foreground">
-            {t('The average spend to reach this target playing the optimal policy — it weighs orb strengths and side omens, recovers in place after a bad roll, and, when another base costs less than the repair, may also decide the cheapest move is to')}{' '}<strong>{t('bin what you have and start again')}</strong>{t('. The step routes below are the simpler per-plan view: one fixed sequence, every slam hitting a named mod.')}</p>
+            {tx("The average spend to reach this target playing the optimal policy — it weighs orb strengths and side omens, recovers in place after a bad roll, and, when another base costs less than the repair, may also decide the cheapest move is to <0>bin what you have and start again</0>. The step routes below are the simpler per-plan view: one fixed sequence, every slam hitting a named mod.", [<strong key="0">{null}</strong>])}</p>
         </TrueCostCard>
       )}
 
@@ -169,17 +168,16 @@ const LabResults: React.FC<{ lab: LabCraft }> = ({ lab }) => {
           // Ordered most specific first: a wrong-but-plausible reason is worse than none, and the
           // generic tier-gate message was being shown for a craft that simply never reaches Rare.
           emptyHint={desecrationNeedsRare ? (
-                <p>{t('A Desecration needs a')} <strong>{t('Rare')}</strong> {t('item, and from scratch the item only becomes Rare after three mods (Transmutation → Augmentation → Regal). This target has')}{normalTargets} {t('rollable mod')}{normalTargets === 1 ? '' : t('s')}{t(', so the planner has nothing to spend those three on.')}{' '}
-                  <strong>{t('In game you can still do this')}</strong>{t(': roll three throwaway mods, annul them off (the item stays Rare), then Desecrate. The planner doesn’t search that yet — every step it builds adds a mod you asked for, so it can’t propose filler. Until it does, add rollable mods until there are three, or start from a Rare item you already hold.')}</p>
+                <p>{tx("A Desecration needs a <0>Rare</0> item, and from scratch the item only becomes Rare after three mods (Transmutation → Augmentation → Regal). This target has{v} rollable mod, so the planner has nothing to spend those three on. <1>In game you can still do this</1>: roll three throwaway mods, annul them off (the item stays Rare), then Desecrate. The planner doesn’t search that yet — every step it builds adds a mod you asked for, so it can’t propose filler. Until it does, add rollable mods until there are three, or start from a Rare item you already hold.", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>], { v: normalTargets })}</p>
               ) : excludedKeys.length > 0 ? (
-                <p>{t('No plan avoids the')} {excludedKeys.length} {t('currenc')}{excludedKeys.length === 1 ? t('y') : t('ies')} {t('you excluded. Untick some under “Currency I don’t have” to widen the search — or the target may be out of reach anyway, which this can’t tell you without re-running it unrestricted.')}</p>
+                <p>{tx("No plan avoids the {v} currenc{v2} you excluded. Untick some under “Currency I don’t have” to widen the search — or the target may be out of reach anyway, which this can’t tell you without re-running it unrestricted.", [], { v: excludedKeys.length, v2: excludedKeys.length === 1 ? t('y') : t('ies') })}</p>
               ) : freeSlots > 0 ? (
                 /* Not a claim that the free slot CAUSED this — a short target can come back empty
                    without one, for the same underlying reason. It is a claim about where the answer
                    is: every step these routes build names the mod it adds, so none of them can be
                    spent on a position you left open, and the generic "try a lower tier" below would
                    send the reader off adjusting something that was never the problem. */
-                <p>{t('These routes can’t use the slot you left free — every step in a route names the mod it adds, so none of them can be spent on “anything”. The')}<strong>{t('true expected cost')}</strong> {t('above is not restricted that way: if it came back with a number, the craft is reachable even though no route here is.')}</p>
+                <p>{tx("These routes can’t use the slot you left free — every step in a route names the mod it adds, so none of them can be spent on “anything”. The<0>true expected cost</0> above is not restricted that way: if it came back with a number, the craft is reachable even though no route here is.", [<strong key="0">{null}</strong>])}</p>
               ) : undefined}
         />
       )}

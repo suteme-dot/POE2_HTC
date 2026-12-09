@@ -58,7 +58,7 @@ describe('FrontierView — the empty state does not overclaim', () => {
     expect(screen.getByText('このクラフトには手順ごとのルートがありません。')).toBeInTheDocument();
     expect(screen.queryByText(/every path scored/i)).toBeNull();
     // …and it sends the reader to the model, which is not limited to fixed routes.
-    expect(screen.getByText(/数値が表示されていれば、そのクラフトは達成可能です/)).toBeInTheDocument();
+    expect(screen.getByText(/数値が出ていれば、そのクラフトは実現可能です/)).toBeInTheDocument();
   });
 
   // Regression from the same sweep: "1 plans evaluated".
@@ -70,7 +70,7 @@ describe('FrontierView — the empty state does not overclaim', () => {
     expect(container.textContent).toMatch(/確認済み 1 プラン/);
     expect(container.textContent).not.toMatch(/確認済み 1 プランs/);
     const many = render(<FrontierView result={{ ...empty, plansEvaluated: 2 }} />);
-    expect(many.container.textContent).toMatch(/確認済み 2 プランs/);
+    expect(many.container.textContent).toMatch(/確認済み 2 プラン/);
   });
 
   /**
@@ -87,7 +87,7 @@ describe('FrontierView — the empty state does not overclaim', () => {
   it('makes no claim about orb strengths when no search ran', () => {
     const declined = render(<FrontierView result={{ ...empty, plansEvaluated: 0 }} />);
     expect(declined.container.textContent).not.toMatch(/orb strength/i);
-    expect(declined.container.textContent).toMatch(/確認済み 0 プランs/);
+    expect(declined.container.textContent).toMatch(/確認済み 0 プラン/);
     // …and it still says so when one did.
     const ran = render(<FrontierView result={{ ...empty, plansEvaluated: 1 }} />);
     expect(ran.container.textContent).toMatch(/すべてのorbの強度/);
@@ -184,7 +184,7 @@ describe('FrontierView — numbers a player can read', () => {
 
   it('says a long-shot chance as odds rather than a run of zeros', () => {
     render(<FrontierView result={longShot} priceBasis={basis} />);
-    expect(screen.getByText('256.4 billion 回に1回')).toBeInTheDocument();
+    expect(screen.getByText('2,564.1億 回に1回')).toBeInTheDocument();
   });
 
   // The deletion. Not "an attempt count is unwelcome" — it is the SAME NUMBER as the chance above it

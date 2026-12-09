@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { shareUrl } from '../../lib/workspace';
 import { loadEngine, priceBasis } from '../../lib/engine';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 export const DISCORD_URL = 'https://discord.gg/RvxCWyFF3D';
 export const ISSUES_URL = 'https://github.com/Dboire9/POE2_HTC/issues/new';
@@ -105,7 +106,7 @@ const ReportProblem: React.FC<{ version: string; open: boolean; onClose: () => v
           {t('Close')}</button>
       </div>
       <p className="text-[11px] text-muted-foreground">
-        {t('Fill in the two lines, copy, and paste it wherever suits you. The')} <strong>{t('Workspace')}</strong> {t('link reproduces the exact base, mods and tiers you are looking at, which is usually the whole difference between a bug that gets fixed and one that doesn’t. Nothing is sent from here.')}</p>
+        {tx("Fill in the two lines, copy, and paste it wherever suits you. The <0>Workspace</0> link reproduces the exact base, mods and tiers you are looking at, which is usually the whole difference between a bug that gets fixed and one that doesn’t. Nothing is sent from here.", [<strong key="0">{null}</strong>])}</p>
       <textarea
         readOnly
         value={body}

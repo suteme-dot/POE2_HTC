@@ -59,7 +59,7 @@ describe('controls are named by what they do, not by their icon', () => {
     await lab();
     await addTarget(user, 'Normal Prefix');
 
-    expect(screen.getByRole('button', { name: /ベースの Fractured: Normal Prefix/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /ベースのフラクチャー: Normal Prefix/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /必須として固定: Normal Prefix/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /ターゲットから Normal Prefix を削除/ })).toBeInTheDocument();
     // The emoji must not be the name — that is exactly what it used to announce as.
@@ -72,7 +72,7 @@ describe('controls are named by what they do, not by their icon', () => {
     const user = userEvent.setup();
     await lab();
     await addTarget(user, 'Normal Prefix');
-    expect(screen.getByRole('combobox', { name: /Normal Prefixにつき Target tier/ })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: /Normal Prefix の目標 Tier/ })).toBeInTheDocument();
   });
 
   it('the search box has a name that survives typing, unlike a placeholder', async () => {
@@ -88,11 +88,11 @@ describe('toggles report their state', () => {
     const user = userEvent.setup();
     await lab();
     const chips = within(screen.getByRole('group', { name: '試すクラフト' }));
-    expect(chips.getByRole('button', { name: 'Starter' })).toHaveAttribute('aria-pressed', 'true');
+    expect(chips.getByRole('button', { name: '初心者向け' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('spinbutton', { name: 'ベースのアイテムレベル（ilvl）' })).toBeInTheDocument();
-    await user.click(chips.getByRole('button', { name: 'Caster' }));
-    expect(chips.getByRole('button', { name: 'Starter' })).toHaveAttribute('aria-pressed', 'false');
-    expect(chips.getByRole('button', { name: 'Caster' })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(chips.getByRole('button', { name: 'キャスター' }));
+    expect(chips.getByRole('button', { name: '初心者向け' })).toHaveAttribute('aria-pressed', 'false');
+    expect(chips.getByRole('button', { name: 'キャスター' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.queryByRole('spinbutton', { name: 'ベースのアイテムレベル（ilvl）' })).toBeNull();
   });
 
@@ -112,7 +112,7 @@ describe('toggles report their state', () => {
     const user = userEvent.setup();
     await lab();
     await addTarget(user, 'Normal Prefix');
-    const lock = () => screen.getByRole('button', { name: /ベースの Fractured: Normal Prefix/i });
+    const lock = () => screen.getByRole('button', { name: /ベースのフラクチャー: Normal Prefix/i });
     expect(lock()).toHaveAttribute('aria-pressed', 'false');
     await user.click(lock());
     expect(lock()).toHaveAttribute('aria-pressed', 'true');
@@ -135,7 +135,7 @@ describe('toggles report their state', () => {
     await user.click(pin());
     expect(pin()).toHaveAttribute('aria-pressed', 'true');
     // Dormant, not absent — the title has to admit a pin does nothing until a budget is set.
-    expect(pin().getAttribute('title')).toMatch(/when you set a budget/i);
+    expect(pin().getAttribute('title')).toMatch(/予算を入れたときのため/);
     // …and the trade-off is stated in visible text, not only in a tooltip touch users never see.
     expect(screen.getByText(/すべて固定すると/))
       .toBeInTheDocument();
@@ -217,7 +217,7 @@ describe('header actions are reachable by name', () => {
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
     await user.click(trigger);
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    expect(document.getElementById(trigger.getAttribute('aria-controls')!)).toHaveTextContent(/あなたの評価は大きな助けになります/);
+    expect(document.getElementById(trigger.getAttribute('aria-controls')!)).toHaveTextContent(/評価はとても助かります/);
 
     const next = screen.getByRole('button', { name: /次は何をしますか/ });
     await user.click(next);

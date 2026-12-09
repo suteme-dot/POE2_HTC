@@ -54,7 +54,7 @@ const EngineLab: React.FC = () => {
       description: missing > 0
         // "mods" was wrong: `dropped` can also hold a base id this build doesn't have. Counting a base
         // as a mod sends the reader looking for a missing modifier that was never the problem.
-        ? t('{missing} entr{v1} in the link aren’t part of this build and were left out.', { missing: missing, v1: missing === 1 ? 'y' : 'ies' })
+        ? t('{missing} entries in the link aren’t part of this build and were left out.', { missing: missing })
         : undefined,
       action: { label: t('Undo'), onClick: () => setWorkspace(previous) },
     });

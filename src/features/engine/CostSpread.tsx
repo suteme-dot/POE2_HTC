@@ -5,6 +5,7 @@ import { formatIn, pickUnit, type Rates } from '../../lib/currency';
 import { shareWithin } from '../../lib/profit';
 import { RiskChart } from '../profit/RiskChart';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /** "Play it out" — solve the craft on screen again and play its plan out on real items. */
 export interface PlayOut {
@@ -57,12 +58,10 @@ const CostSpread: React.FC<{
       {replay && spread ? (
         <>
           <p>
-            {t('Half the crafts cost less than')} <strong className="tabular-nums">{fmt(spread[50]!)}</strong>{t('. The luckiest 1 in 10 costs under ')}<span className="tabular-nums">{fmt(spread[10]!)}</span>{t('; the unluckiest 1 in 10 more than ')}<strong className="tabular-nums">{fmt(spread[90]!)}</strong>.
-          </p>
+            {tx("Half the crafts cost less than <0>{v}</0>. The luckiest 1 in 10 costs under <1>{v2}</1>; the unluckiest 1 in 10 more than <2>{v3}</2>.", [<strong key="0" className="tabular-nums">{null}</strong>, <span key="1" className="tabular-nums">{null}</span>, <strong key="2" className="tabular-nums">{null}</strong>], { v: fmt(spread[50]!), v2: fmt(spread[10]!), v3: fmt(spread[90]!) })}</p>
           {budget !== undefined && budget > 0 && (
             <p>
-              {t('Your budget of')} <span className="tabular-nums">{fmt(budget)}</span> {t('covers')}{' '}
-              <strong className="tabular-nums">{Math.round(shareWithin(spread, budget) * 100)}%</strong> {t('of crafts.')}</p>
+              {tx("Your budget of <0>{v}</0> covers <1>{v2}%</1> of crafts.", [<span key="0" className="tabular-nums">{null}</span>, <strong key="1" className="tabular-nums">{null}</strong>], { v: fmt(budget), v2: Math.round(shareWithin(spread, budget) * 100) })}</p>
           )}
           <RiskChart percentiles={spread} mean={mean} salePrice={sale} fmt={fmt} />
           <p className="text-[11px] text-muted-foreground">
@@ -72,7 +71,7 @@ const CostSpread: React.FC<{
         </>
       ) : markov.replayReason ? (
         <p className="text-xs text-muted-foreground">
-          {t('Not played out:')} {markov.replayReason}{t('. The average above stands on its own.')}</p>
+          {tx("Not played out: {v}. The average above stands on its own.", [], { v: markov.replayReason })}</p>
       ) : playOut && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <Button size="sm" variant="outline" onClick={playOut.run} disabled={playOut.busy}>{t('Play it out')}</Button>

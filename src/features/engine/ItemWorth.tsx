@@ -2,6 +2,7 @@ import React from 'react';
 import type { EngineMarkovResult } from '../../lib/engine';
 import { exactExalts, formatIn, pickUnit, type Rates } from '../../lib/currency';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /**
  * What the item you are holding is actually worth to this craft.
@@ -44,13 +45,11 @@ export const ItemWorth: React.FC<{ markov: EngineMarkovResult; rates?: Rates }> 
     <p className="rounded-md border border-border bg-muted/40 px-3 py-2 text-[11px] text-muted-foreground">
       {worth > 0 ? (
         <>
-          <strong className="text-foreground">
-            {t('Your item has done')} {share < 0.001 ? t('under 0.1') : (share * 100).toFixed(1)}{t('% of this craft')}</strong>{' '}
-          {t('— it saves')} <span title={exactExalts(worth)}>{formatIn(unit, worth)}</span> {t('against the same base carrying none of these mods. The rest is in what you still need: cost is back-loaded, because every mod already on the item leaves fewer open slots for the next one to land in.')}<strong> {t('Counting mods overstates how far along you are.')}</strong>
+          {tx("<0>Your item has done {v}% of this craft</0> — it saves <1>{v2}</1> against the same base carrying none of these mods. The rest is in what you still need: cost is back-loaded, because every mod already on the item leaves fewer open slots for the next one to land in.<2> Counting mods overstates how far along you are.</2>", [<strong key="0" className="text-foreground">{null}</strong>, <span key="1" title={exactExalts(worth)}>{null}</span>, <strong key="2">{null}</strong>], { v: share < 0.001 ? t('under 0.1') : (share * 100).toFixed(1), v2: formatIn(unit, worth) })}
         </>
       ) : (
         <>
-          <strong className="text-foreground">{t('Your item is behind a clean start')}</strong> {t('— finishing it costs')}<span title={exactExalts(-worth)}>{formatIn(unit, -worth)}</span> {t('more than the same base carrying none of these mods, because what you do not want has to come off first, and an Annulment takes a mod at random rather than the one you picked.')}</>
+          {tx("<0>Your item is behind a clean start</0> — finishing it costs<1>{v}</1> more than the same base carrying none of these mods, because what you do not want has to come off first, and an Annulment takes a mod at random rather than the one you picked.", [<strong key="0" className="text-foreground">{null}</strong>, <span key="1" title={exactExalts(-worth)}>{null}</span>], { v: formatIn(unit, -worth) })}</>
       )}
     </p>
   );

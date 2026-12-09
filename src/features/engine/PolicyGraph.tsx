@@ -6,6 +6,7 @@ import { cn } from '../../lib/utils';
 import type { Spare } from '../../../packages/optimizer/src/slots.ts';
 import { NO_SPARE } from '../../../packages/optimizer/src/slots.ts';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 // The from-item MDP's optimal policy, shown two ways.
 //
@@ -61,15 +62,15 @@ function stateLabel(nd: EnginePolicyNode): string {
   // count means completely different things on each rung — a 2-mod Magic item cannot take an Exalt at
   // all. Omitted on a Rare, which is every from-item craft and would otherwise repeat "Rare" on every
   // box for no information.
-  const parts = nd.rarity === 'rare' ? [] : [nd.rarity === 'normal' ? 'white base' : 'magic'];
-  parts.push(`${kept} mod${kept === 1 ? '' : 's'}`);
-  if (nd.blocked.length > 0) parts.push(`${nd.blocked.length} blocked`);
-  if (junk > 0) parts.push(`+${junk} junk`);
+  const parts = nd.rarity === 'rare' ? [] : [nd.rarity === 'normal' ? t('white base') : t('magic')];
+  parts.push(kept === 1 ? t('{n} mod', { n: kept }) : t('{n} mods', { n: kept }));
+  if (nd.blocked.length > 0) parts.push(t('{n} blocked', { n: nd.blocked.length }));
+  if (junk > 0) parts.push(t('+{n} junk', { n: junk }));
   // The mod a Desecration placed, called out wherever it landed: it blocks desecrating again until it
   // is removed, which is what makes this state different from an otherwise identical one. A flagged
   // JUNK mod is already inside the junk count above — the note says it is marked, not that it is extra.
-  if (nd.desecratedJunk) parts.push('1 junk desecrated');
-  else if (nd.desecratedTarget) parts.push('desecrated');
+  if (nd.desecratedJunk) parts.push(t('1 junk desecrated'));
+  else if (nd.desecratedTarget) parts.push(t('desecrated'));
   return parts.join(' · ');
 }
 
@@ -86,11 +87,13 @@ const pct = (p: number): string => {
 
 /** A change in junk, per side: "clears a junk suffix · adds a junk prefix". Empty when none. */
 function junkWords(j: JunkChange): string {
-  const junk = (n: number, side: 'prefix' | 'suffix'): string => (n === 1 ? `a junk ${side}` : `${n} junk ${side}es`);
+  const junk = (n: number, side: 'prefix' | 'suffix'): string => side === 'prefix'
+    ? (n === 1 ? t('a junk prefix') : t('{n} junk prefixes', { n }))
+    : (n === 1 ? t('a junk suffix') : t('{n} junk suffixes', { n }));
   const sides = [[j.prefixes, 'prefix'], [j.suffixes, 'suffix']] as const;
   return [
-    ...sides.filter(([n]) => n < 0).map(([n, side]) => `clears ${junk(-n, side)}`),
-    ...sides.filter(([n]) => n > 0).map(([n, side]) => `adds ${junk(n, side)}`),
+    ...sides.filter(([n]) => n < 0).map(([n, side]) => t('clears {junk}', { junk: junk(-n, side) })),
+    ...sides.filter(([n]) => n > 0).map(([n, side]) => t('adds {junk}', { junk: junk(n, side) })),
   ].join(' · ');
 }
 
@@ -109,16 +112,14 @@ function describeStep(c: StepChanges): string {
   if (c.finishes) {
     // Finishes on more than one kind of item: "adds a junk suffix (51%) or a junk prefix (49%)".
     const each = c.finishes.map((f) => ({ words: junkWords(f.junk), share: f.share }));
-    const verb = each[0]!.words.split(' ')[0]!;
-    const shared = each.every((e) => e.words.startsWith(`${verb} `) && !e.words.includes(' · '));
-    parts.push(each.map((e, i) => `${shared && i > 0 ? e.words.slice(verb.length + 1) : e.words || 'nothing else'} (${pct(e.share)})`).join(' or '));
+    parts.push(each.map((e) => `${e.words || t('nothing else')} (${pct(e.share)})`).join(t(' or ')));
   } else {
     const words = junkWords(c.junk);
     if (words) parts.push(words);
   }
-  if (c.lost.length > 0) parts.push(`loses ${c.lost.join(', ')}`);
-  if (c.gained.length > 0) parts.push(`aims for ${c.gained.join(', ')}`);
-  if (c.blocked.length > 0) parts.push(`blocks ${c.blocked.join(', ')}`);
+  if (c.lost.length > 0) parts.push(t('loses {mods}', { mods: c.lost.join(', ') }));
+  if (c.gained.length > 0) parts.push(t('aims for {mods}', { mods: c.gained.join(', ') }));
+  if (c.blocked.length > 0) parts.push(t('blocks {mods}', { mods: c.blocked.join(', ') }));
   return parts.join(' · ');
 }
 
@@ -341,7 +342,7 @@ const StateDetail: React.FC<{
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h4 className="font-semibold">
           {node.isStart ? startLabel : node.isGoal ? t('Target reached') : node.isRestart ? t('A fresh white base') : stateLabel(node)}
-          {count > 1 && <span className="ml-2 text-xs font-normal text-muted-foreground">{t('one of')} {count} {t('states that look alike here')}</span>}
+          {count > 1 && <span className="ml-2 text-xs font-normal text-muted-foreground">{tx("one of {v} states that look alike here", [], { v: count })}</span>}
         </h4>
         <button type="button" onClick={onClose} className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground">
           {t('Close')}</button>
@@ -394,7 +395,7 @@ const StateDetail: React.FC<{
                   : t('{v0} ({goP} prefix, {goS} suffix)', { v0: goP + goS, goP: goP, goS: goS })}
                 {allowed > 0 && (
                   <span className="text-muted-foreground">
-                    {goP + goS === 0 ? ' — ' : ' · '}{allowed} {t('may stay, in the slot')}{allowed === 1 ? '' : t('s')} {t('you left free')}</span>
+                    {tx("{v}{v2} may stay, in the slot you left free", [], { v: goP + goS === 0 ? ' — ' : ' · ', v2: allowed })}</span>
                 )}
               </>
             );
@@ -423,8 +424,7 @@ const StateDetail: React.FC<{
       {outcomes.length > 0 && (
         <div>
           <p className="text-xs text-muted-foreground mb-1">
-            {t('What')} <span className="font-medium text-foreground">{node.action}</span> {t('does from here')}{count > 1 && t(' (for this one of the states above)')}:
-          </p>
+            {tx("What <0>{v}</0> does from here{v2}:", [<span key="0" className="font-medium text-foreground">{null}</span>], { v: node.action, v2: count > 1 && t(' (for this one of the states above)') })}</p>
           <ul className="space-y-0.5">
             {outcomes.map(({ edge, to }) => (
               <li key={`${edge.from}->${edge.to}`} className="flex items-baseline gap-2 text-xs">
@@ -579,7 +579,7 @@ const FullGraph: React.FC<{
             as a deliberate cut rather than a graph that lost most of itself. */}
         {pruned.shown < pruned.total && (
           <p>
-            {t('Showing')} <strong className="font-medium text-foreground">{pruned.shown}</strong> {t('of')} {pruned.total} {t('states')}{' '}— {(pruned.covered * 100).toFixed(pruned.covered > 0.999 ? 2 : 1)}{t('% of what a craft actually runs into.')}</p>
+            {tx("Showing <0>{v}</0> of {v2} states — {v3}% of what a craft actually runs into.", [<strong key="0" className="font-medium text-foreground">{null}</strong>], { v: pruned.shown, v2: pruned.total, v3: (pruned.covered * 100).toFixed(pruned.covered > 0.999 ? 2 : 1) })}</p>
         )}
         {route !== null && (
           <button
@@ -650,16 +650,14 @@ const FullGraph: React.FC<{
           // share rather than pretending to describe one item. `present`/`blocked` belong to the
           // representative and differ across the group, so they are only listed when it IS one state.
           const tip = count > 1
-            ? `${count} states that look identical here — same remaining work, same best action `
-              + `(${node.action ?? '—'}), same cost to finish (${fmtCost(node.expectedCost)}). They differ `
-              + 'in WHICH mods are present.'
-            : `${node.present.length > 0 ? positionsText(node.present) : 'no target mods yet'}`
-              + `${node.blocked.length > 0 ? ` · blocked: ${positionsText(node.blocked)}` : ''}`
-              + `${node.obstacles ? ` · in the way: ${positionsText(node.obstacles)}` : ''}`
-              + `${node.junkPrefixes + node.junkSuffixes > 0 ? ` · ${node.junkPrefixes + node.junkSuffixes} junk` : ''}`
-              + `${node.desecratedJunk ? ` · a junk ${node.desecratedJunk} was placed by a Desecration` : ''}`
-              + `${node.desecratedTarget ? ` · ${node.desecratedTarget} was placed by a Desecration` : ''}`
-              + ` · E ${fmtCost(node.expectedCost)}${node.action ? ` · ${node.action}` : ''}`;
+            ? t('{count} states that look identical here — same remaining work, same best action ({action}), same cost to finish ({cost}). They differ in WHICH mods are present.', { count, action: node.action ?? '—', cost: fmtCost(node.expectedCost) })
+            : `${node.present.length > 0 ? positionsText(node.present) : t('no target mods yet')}`
+              + `${node.blocked.length > 0 ? t(' · blocked: {mods}', { mods: positionsText(node.blocked) }) : ''}`
+              + `${node.obstacles ? t(' · in the way: {mods}', { mods: positionsText(node.obstacles) }) : ''}`
+              + `${node.junkPrefixes + node.junkSuffixes > 0 ? t(' · {n} junk', { n: node.junkPrefixes + node.junkSuffixes }) : ''}`
+              + `${node.desecratedJunk === 'prefix' ? t(' · a junk prefix was placed by a Desecration') : node.desecratedJunk === 'suffix' ? t(' · a junk suffix was placed by a Desecration') : ''}`
+              + `${node.desecratedTarget ? t(' · {mod} was placed by a Desecration', { mod: node.desecratedTarget }) : ''}`
+              + t(' · E {cost}', { cost: fmtCost(node.expectedCost) }) + `${node.action ? ` · ${node.action}` : ''}`;
           const gk = groupKeyOf(node, fmtCost);
           const isSelected = gk === selected;
           const boxClass = node.isGoal ? 'fill-emerald-500/15 stroke-emerald-500'
@@ -753,7 +751,7 @@ const PolicyGraph: React.FC<{
   /** Show every cost in this unit rather than the one the largest cost suggests — the Tablets tab's choice. */
   unit?: CostUnit;
 }> = ({
-  result, rates, startLabel = 'Your item', spare = NO_SPARE, unit: chosenUnit,
+  result, rates, startLabel = t('Your item'), spare = NO_SPARE, unit: chosenUnit,
 }) => {
   const [showAll, setShowAll] = React.useState(false);
   if (!result.applicable || !result.feasible || result.nodes.length === 0) return null;
@@ -812,7 +810,7 @@ const PolicyGraph: React.FC<{
               aria-pressed={showAll}
               className={`${viewCls(showAll)} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
             >
-              {t('Full graph ·')} {result.nodes.length} {t('states')}</button>
+              {tx("Full graph · {v} states", [], { v: result.nodes.length })}</button>
           </div>
           <span className="text-[11px] text-muted-foreground">
             {showAll
@@ -824,7 +822,7 @@ const PolicyGraph: React.FC<{
 
       {!reachesTarget && (
         <p className="rounded-md border border-amber-500/50 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-700 dark:text-amber-300">
-          <strong>{t('No route to show yet.')}</strong> {t('The solver stopped before its policy settled, and what it had worked out does not reach your target — every state it explored still needs more mods than it found a way to add. The states below are real, but they are a dead end, not a plan. Raise')}<strong>{t('Search effort')}</strong> {t('and run it again.')}</p>
+          {tx("<0>No route to show yet.</0> The solver stopped before its policy settled, and what it had worked out does not reach your target — every state it explored still needs more mods than it found a way to add. The states below are real, but they are a dead end, not a plan. Raise<1>Search effort</1> and run it again.", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>])}</p>
       )}
 
       {reachesTarget && haveLine && !showAll && (
@@ -834,7 +832,7 @@ const PolicyGraph: React.FC<{
               <span className="w-5 shrink-0 text-right font-mono text-xs text-muted-foreground">{i + 1}.</span>
               <span className="font-semibold text-primary min-w-44">{s.action}</span>
               <span className="flex-1 min-w-40 text-muted-foreground text-xs">
-                {describeStep(s.changes) || `${s.node.isStart ? startLabel.toLowerCase() : stateLabel(s.node)} → ${stateLabel(s.next)}`}
+                {describeStep(s.changes) || `${s.node.isStart ? startLabel : stateLabel(s.node)} → ${stateLabel(s.next)}`}
               </span>
               <span className="tabular-nums text-xs">
                 <span className="text-emerald-600 dark:text-emerald-400">{pct(s.advance)} {t('onward')}</span>
@@ -859,7 +857,7 @@ const PolicyGraph: React.FC<{
           which renders the same graph. */}
       {showGraph && (
         <p className="text-[11px] text-muted-foreground">
-          {t('Each square is an item state, from')} {startLabel.toLowerCase()} {t('(left) to the target (right). Solid arrows are progress; dashed amber arrows are')}<strong>{t('bricks')}</strong> {t('— a bad roll (a miss, or a target rolled')}<strong>{t('below its tier')}</strong> {t('so its family is blocked) that sends you back a step, which the policy then digs out of.')}</p>
+          {tx("Each square is an item state, from {v} (left) to the target (right). Solid arrows are progress; dashed amber arrows are<0>bricks</0> — a bad roll (a miss, or a target rolled<1>below its tier</1> so its family is blocked) that sends you back a step, which the policy then digs out of.", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>], { v: startLabel.toLowerCase() })}</p>
       )}
 
       {/*
@@ -876,24 +874,18 @@ const PolicyGraph: React.FC<{
         )}
         {reachesTarget && haveLine && (
           <>
-            <p>{t('The way most crafts that finish go, from')} {startLabel.toLowerCase()} {t('to the target,')} {steps.length} {t('step')}{steps.length === 1 ? '' : t('s')}.</p>
+            <p>{tx("The way most crafts that finish go, from {v} to the target, {v2} step.", [], { v: startLabel.toLowerCase(), v2: steps.length })}</p>
             <ol>
               {steps.map((s) => (
                 <li key={s.node.key}>
-                  {`${s.action}. `}
-                  {describeStep(s.changes) ? `${describeStep(s.changes)}. ` : ''}
-                  {t('{v0} chance this moves you onward', { v0: pct(s.advance) })}
-                  {s.lands > 0 ? t(', {v0} chance it finishes the item', { v0: pct(s.lands) }) : ''}
-                  {s.repeats > 0 ? t(', {v0} chance nothing changes and you play it again', { v0: pct(s.repeats) }) : ''}
-                  {s.brick > 0 ? t(', {v0} chance of going backwards', { v0: pct(s.brick) }) : ''}
-                  {t('. Expected cost from here {v0}.', { v0: fmtCost(s.node.expectedCost) })}
+                  {tx("{v}{v2}{v0} chance this moves you onward{v3}{v4}{v5}. Expected cost from here {v02}.", [], { v: `${s.action}. `, v2: describeStep(s.changes) ? `${describeStep(s.changes)}. ` : '', v0: pct(s.advance), v3: s.lands > 0 ? t(', {v0} chance it finishes the item', { v0: pct(s.lands) }) : '', v4: s.repeats > 0 ? t(', {v0} chance nothing changes and you play it again', { v0: pct(s.repeats) }) : '', v5: s.brick > 0 ? t(', {v0} chance of going backwards', { v0: pct(s.brick) }) : '', v02: fmtCost(s.node.expectedCost) })}
                 </li>
               ))}
             </ol>
           </>
         )}
         <p>
-          {t('All')} {result.nodes.length} {t('item state')}{result.nodes.length === 1 ? '' : t('s')} {t('the policy can reach, ordered from')}{startLabel.toLowerCase()} {t('to the target, grouped into')} {grouped.length} {t('that differ on screen.')}</p>
+          {tx("All {v} item state the policy can reach, ordered from{v3} to the target, grouped into {v4} that differ on screen.", [], { v: result.nodes.length, v3: startLabel.toLowerCase(), v4: grouped.length })}</p>
         {/* Grouped exactly as the picture is, so this stops being a 262-item read-aloud of the same
             sentence — and so the two presentations cannot drift apart. */}
         <ol>

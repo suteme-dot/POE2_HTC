@@ -216,9 +216,9 @@ export type StartKind = 'plain' | 'prefix' | 'suffix';
 
 /** The starting tablet, one and many, as every line of the result names it. */
 export const START_NAMES: Record<StartKind, readonly [string, string]> = {
-  plain: ['plain tablet', 'plain tablets'],
-  prefix: ['Magic tablet with one prefix', 'Magic tablets with one prefix'],
-  suffix: ['Magic tablet with one suffix', 'Magic tablets with one suffix'],
+  plain: [t('plain tablet'), t('plain tablets')],
+  prefix: [t('Magic tablet with one prefix'), t('Magic tablets with one prefix')],
+  suffix: [t('Magic tablet with one suffix'), t('Magic tablets with one suffix')],
 };
 
 /**
@@ -235,7 +235,7 @@ export function standInJunk(
 }
 
 const MOVE_NAMES: Record<string, [string, string]> = {
-  restart: ['plain tablet', 'plain tablets'],
+  restart: [t('plain tablet'), t('plain tablets')],
   transmute: ['Transmutation', 'Transmutations'],
   augment: ['Augmentation', 'Augmentations'],
   regal: ['Regal Orb', 'Regal Orbs'],

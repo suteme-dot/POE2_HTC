@@ -7,6 +7,7 @@ import {
 import { exactExalts, formatChance, formatCost, type Rates } from '../../lib/currency';
 import { modSourceLabel } from '../../lib/engineMap';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 const selectCls =
   'h-9 rounded-md border border-input bg-background px-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring';
@@ -98,7 +99,7 @@ const QuickCurrencyCheck: React.FC<{
           </label>
         </div>
         <p className="text-[11px] text-muted-foreground">
-          {t('These odds are the chance of a')} <strong>{t('single orb')}</strong> {t('doing exactly what you asked. How many orbs it takes in total depends on your retry strategy — that’s the “Full plan” tab.')}</p>
+          {tx("These odds are the chance of a <0>single orb</0> doing exactly what you asked. How many orbs it takes in total depends on your retry strategy — that’s the “Full plan” tab.", [<strong key="0">{null}</strong>])}</p>
       </Card>
 
       {actions.length > 0 ? (
@@ -130,7 +131,7 @@ const QuickCurrencyCheck: React.FC<{
         </div>
       ) : (
         <p className="text-sm text-muted-foreground px-1">
-          {t('Pick a')} <strong>{t('mod to add')}</strong> {t('and/or a')} <strong>{t('mod to sacrifice')}</strong> {t('above to see what each currency can do.')}</p>
+          {tx("Pick a <0>mod to add</0> and/or a <1>mod to sacrifice</1> above to see what each currency can do.", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>])}</p>
       )}
     </>
   );

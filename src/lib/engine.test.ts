@@ -214,7 +214,7 @@ describe('engine facade — existing-item currency actions (Option 1)', () => {
     expect(ess.prob).toBe(1);
     expect(ess.cost).toBeGreaterThan(0); // a level was chosen, so a price was found
     // …and the orbs that cannot place it say so rather than going quiet.
-    expect(acts.find((a) => a.currency === 'augment')!.reason).toMatch(/Essence でのみ/);
+    expect(acts.find((a) => a.currency === 'augment')!.reason).toMatch(/エッセンスでのみ/);
   });
 
   // A regular essence needs a Magic item — on a Rare there is no such move, and offering one would be
@@ -256,7 +256,7 @@ describe('engine facade — the Quick check’s Desecration rows', () => {
     const ex = acts.find((a) => a.currency === 'exalt')!;
     expect(ex.feasible).toBe(false);
     // Not the old catch-all "it can’t roll on this base" — it rolls here fine, just not from an Exalt.
-    expect(ex.reason).toMatch(/Desecration でのみ付与/);
+    expect(ex.reason).toMatch(/冒涜でのみ付与/);
     expect(des(acts)[0]!.feasible).toBe(true);
   });
 
@@ -275,7 +275,7 @@ describe('engine facade — the Quick check’s Desecration rows', () => {
     expect(rows.find((a) => !/Omen/.test(a.label))!.feasible).toBe(true); // the plain bone still works
     const boss = rows.find((a) => /Omen of the/.test(a.label))!;
     expect(boss.feasible).toBe(false);
-    expect(boss.reason).toMatch(/Weapon または Jewellery/);
+    expect(boss.reason).toMatch(/武器または Jewellery/);
   });
 
   it('refuses the bone while a carved mod is still on the item', () => {
@@ -284,7 +284,7 @@ describe('engine facade — the Quick check’s Desecration rows', () => {
     expect(rows.length).toBeGreaterThan(0);
     for (const r of rows) {
       expect(r.feasible).toBe(false);
-      expect(r.reason).toMatch(/すでに desecrated/);
+      expect(r.reason).toMatch(/すでに冒涜 Mod/);
     }
     // The Exalt is unaffected — the cap is on carved mods, not on the slot.
     expect(currencyActions(eng, held, { addModId: 'Wands/INTELLIGENCE' })
@@ -327,7 +327,7 @@ describe('engine facade — the Quick check prices what the routes charge', () =
 
   it('offers an Ancient bone, drawn at modifier level 40 and charged the Ancient jawbone', () => {
     const acts = currencyActions(shipped, wand, { addModId: 'Wands/Intelligence' });
-    const ancient = acts.find((a) => a.label === 'Desecration (Ancient bone)')!;
+    const ancient = acts.find((a) => a.label === '冒涜 (Ancient bone)')!;
     const draw = desecrationProbability(shipped.data, buildItemState(shipped.data, wand), 'Wands/Intelligence',
       { floor: ANCIENT_BONE_FLOOR });
     expect(ancient.prob).toBeCloseTo(1 - (1 - draw) ** 3, 12);
@@ -439,7 +439,7 @@ describe('engine facade — perfect essences in the from-item planner (0.5.0)', 
     const step = r.frontier[0]!.steps.find((s) => s.currency === 'perfect-essence');
     expect(step, 'the plan uses a perfect essence').toBeDefined();
     expect(step!.label.toLowerCase()).toContain('perfect essence');
-    expect(step!.target).toMatch(/random/); // "+<add>  −<removed> (random)"
+    expect(step!.target).toMatch(/ランダム/); // "+<add>  −<removed>（ランダム）"
   });
 
   // The target keeps the existing mod AND wants the perfect one, so nothing on the Rare may be eaten.
@@ -458,13 +458,13 @@ describe('engine facade — perfect essences in the from-item planner (0.5.0)', 
     const i = steps.findIndex((s) => s.currency === 'throwaway');
     expect(i, 'the route rolls a throwaway').toBeGreaterThanOrEqual(0);
     const throwaway = steps[i]!;
-    const side = /any (prefix|suffix)/.exec(throwaway.target)![1]!;
+    const side = /任意の(プレフィックス|サフィックス)/.exec(throwaway.target)![1]!;
     // Labelled as the orb to buy — never the internal name — and as what it is for.
     expect(throwaway.label).toMatch(/^Exalted/);
-    expect(throwaway.target).toBe(`any ${side} — a throwaway for the next step to remove`);
+    expect(throwaway.target).toBe(`任意の${side} — 次の手順で外す捨て Mod`);
     // …and the essence right after it names what it takes, by side, not by a placeholder id.
     expect(steps[i + 1]!.currency).toBe('perfect-essence');
-    expect(steps[i + 1]!.target).toBe(`+${pe.text}  −使い捨ての ${side} (random)`);
+    expect(steps[i + 1]!.target).toBe(`+${pe.text}  −捨て用の${side}（ランダム）`);
   });
 });
 

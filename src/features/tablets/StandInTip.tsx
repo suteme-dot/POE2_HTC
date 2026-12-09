@@ -2,12 +2,13 @@ import React from 'react';
 import { cn } from '../../lib/utils';
 import { standInFilters, type StandIn } from '../../lib/tablets';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
 /** "Magic · one prefix, no suffix" — what the listing holds, all of it junk to this craft. */
 export const standInName = (s: StandIn): string =>
-  `Magic · one ${s.side}, no ${s.side === 'prefix' ? 'suffix' : 'prefix'}`;
+  s.side === 'prefix' ? t('Magic · one prefix, no suffix') : t('Magic · one suffix, no prefix');
 
 /**
  * Buy a Magic tablet someone already rolled instead of a plain one (2026-09-23): one with a single
@@ -36,10 +37,7 @@ export const StandInTip: React.FC<{
             <li key={s.side} className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="min-w-[14rem]">{standInName(s)}</span>
               <span className="tabular-nums">
-                {t('worth up to')} <strong className={cn(ratio > 1.02 ? 'text-emerald-400' : ratio < 0.9 ? 'text-amber-300' : 'text-foreground')}>{fmt(s.worth)}</strong>
-                <span className="text-xs text-muted-foreground">
-                  {ratio > 1.02 ? t(' — more than a plain one') : ratio < 0.9 ? t(' — less than a plain one: only under this price') : t(' — about a plain one')}
-                </span>
+                {tx("worth up to <0>{v}</0><1>{v2}</1>", [<strong key="0" className={cn(ratio > 1.02 ? 'text-emerald-400' : ratio < 0.9 ? 'text-amber-300' : 'text-foreground')}>{null}</strong>, <span key="1" className="text-xs text-muted-foreground">{null}</span>], { v: fmt(s.worth), v2: ratio > 1.02 ? t(' — more than a plain one') : ratio < 0.9 ? t(' — less than a plain one: only under this price') : t(' — about a plain one') })}
               </span>
               {url && (
                 <a

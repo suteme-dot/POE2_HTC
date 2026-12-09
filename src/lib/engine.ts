@@ -416,10 +416,10 @@ export function stepFor(eng: Engine, markov: EngineMarkovResult, key: string): E
  * runes, tier names, the desecrated flag), then placed exactly as the solve placed its own start.
  */
 export function locateItem(eng: Engine, markov: EngineMarkovResult, item: ExistingItem): Located {
-  const t = markov.routes;
-  if (!t) return { ok: false, reason: 'This result carries no plan to follow.' };
-  if (!eng.data.bases.has(item.baseId)) return { ok: false, reason: 'That item’s base is not one this app knows.' };
-  return keyOfItem(t, eng.data, buildItemState(eng.data, item));
+  const table = markov.routes;
+  if (!table) return { ok: false, reason: t('This result carries no plan to follow.') };
+  if (!eng.data.bases.has(item.baseId)) return { ok: false, reason: t('That item’s base is not one this app knows.') };
+  return keyOfItem(table, eng.data, buildItemState(eng.data, item));
 }
 
 // ── Existing-item currency actions (Option 1) ─────────────────────────────────

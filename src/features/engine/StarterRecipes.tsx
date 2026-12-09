@@ -5,6 +5,7 @@ import { STOP_LINE } from '../../lib/foundUses';
 import { FOCUS_RING, selectCls } from './ui';
 import type { LabCraft } from './useLabCraft';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /** The highest item level any recipe is offered at: above it, the build-type crafts are the ones to try. */
 const LAST_LEVEL = Math.max(...STARTER_RECIPES.map((r) => r.levels.to));
@@ -82,7 +83,7 @@ const StarterRecipes: React.FC<{ lab: LabCraft }> = ({ lab }) => {
         <p className="text-xs text-amber-700 dark:text-amber-300">{t('Type the item level of your base, from 1 to 100.')}</p>
       ) : level > LAST_LEVEL && (
         <p className="text-xs text-amber-700 dark:text-amber-300">
-          {t('No starter recipe goes above item level')} {LAST_LEVEL}{t('. For a base this high, pick a build type above.')}</p>
+          {tx("No starter recipe goes above item level {v}. For a base this high, pick a build type above.", [], { v: LAST_LEVEL })}</p>
       )}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span id={weaponLabel} className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('Your weapon')}</span>
@@ -96,7 +97,7 @@ const StarterRecipes: React.FC<{ lab: LabCraft }> = ({ lab }) => {
               // FOCUS_RING first: it carries a `rounded-sm` that would otherwise win the merge.
               className={cn(FOCUS_RING, 'rounded px-2.5 py-1', weapon === w.weapon ? 'bg-background font-medium shadow-sm' : 'text-muted-foreground hover:text-foreground')}
             >
-              {w.weapon}
+              {t(w.weapon)}
             </button>
           ))}
         </div>
@@ -140,7 +141,7 @@ const StarterRecipes: React.FC<{ lab: LabCraft }> = ({ lab }) => {
               {reason === null && at !== null && at.dropped.length > 0 && (<>
                 {' '}
                 <span className="block text-[11px] text-amber-700 dark:text-amber-300">
-                  {t('Item level')} {level} {t('cannot roll')} {at.dropped.map(words).join(' or ')} {t('yet, so it is left out.')}</span>
+                  {tx("Item level {v} cannot roll {v2} yet, so it is left out.", [], { v: level, v2: at.dropped.map(words).join(' or ') })}</span>
               </>)}
             </button>
           );

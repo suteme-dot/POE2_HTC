@@ -26,7 +26,7 @@ export const AddWatch: React.FC<{
     >
       <option value="">{none}</option>
       {(['prefix', 'suffix'] as const).map((side) => (
-        <optgroup key={side} label={side === 'prefix' ? 'Prefixes' : 'Suffixes'}>
+        <optgroup key={side} label={side === 'prefix' ? t('Prefixes') : t('Suffixes')}>
           {options.filter((m) => m.side === side).map((m) => <option key={m.id} value={m.id}>{m.text}</option>)}
         </optgroup>
       ))}
@@ -35,8 +35,8 @@ export const AddWatch: React.FC<{
   return (
     <div className="flex flex-wrap items-center gap-2 text-xs">
       <span className="text-muted-foreground">{t('Add your own:')}</span>
-      {select(first, setFirst, 'A modifier to watch for', '— a modifier —')}
-      {first && select(second, setSecond, 'And a second one, on the tablet with it', '— and, with it (optional) —')}
+      {select(first, setFirst, t('A modifier to watch for'), t('— a modifier —'))}
+      {first && select(second, setSecond, t('And a second one, on the tablet with it'), t('— and, with it (optional) —'))}
       <button
         type="button"
         disabled={!first}

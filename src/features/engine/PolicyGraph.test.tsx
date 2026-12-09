@@ -125,7 +125,7 @@ describe('PolicyGraph — the full graph, on demand', () => {
     // them, not that it always does, so ask for every state.
     await showEveryState();
     const svg = screen.getByRole('img', { name: /最適クラフトポリシーのグラフ/ });
-    expect(within(svg).getAllByText(/\d blocked/).length).toBeGreaterThan(0);
+    expect(within(svg).getAllByText(/ブロック \d/).length).toBeGreaterThan(0);
   });
 });
 
@@ -211,8 +211,8 @@ describe('PolicyGraph — the full graph groups boxes that look identical', () =
     const { container } = render(<PolicyGraph result={result} />);
     await expand();
     const titles = [...container.querySelectorAll('title')].map((t) => t.textContent ?? '');
-    expect(titles.some((t) => /states that look identical here|ここでは似て見える状態/.test(t))).toBe(true);
-    expect(titles.some((t) => /differ in WHICH mods/.test(t))).toBe(true);
+    expect(titles.some((t) => /states that look identical here|ここでは同じに見える/.test(t))).toBe(true);
+    expect(titles.some((t) => /違うのは「どの」Mod/.test(t))).toBe(true);
   });
 });
 
@@ -222,7 +222,7 @@ describe('PolicyGraph — the route names the mods', () => {
   it('names the mod a step aims for, and never claims it is the likeliest outcome', () => {
     render(<PolicyGraph result={result} />);
     const route = screen.getAllByRole('list')[0]!;
-    expect(within(route).getAllByText(/aims for/).length).toBeGreaterThan(0);
+    expect(within(route).getAllByText(/を狙う/).length).toBeGreaterThan(0);
     // The route follows the crafts that finish, often a step's LESS likely outcome (2026-11-10).
     expect(within(route).queryByText(/most likely/)).toBeNull();
   });
@@ -247,7 +247,7 @@ describe('PolicyGraph — the route names the mods', () => {
       ],
     });
     render(<PolicyGraph result={r} />);
-    expect(screen.getAllByText(/clears a junk prefix/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/不要なプレフィックス1つを外す/).length).toBeGreaterThan(0);
   });
 });
 
@@ -262,7 +262,7 @@ describe('a step into the goal', () => {
         finishes: [{ junkPrefixes: 0, junkSuffixes: 1, prob: 0.51 }, { junkPrefixes: 1, junkSuffixes: 0, prob: 0.49 }] }],
     });
     render(<PolicyGraph result={r} />);
-    expect(screen.getAllByText(/adds a junk suffix \(51%\) or a junk prefix \(49%\)/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/不要なサフィックス1つが付く \(51%\) または 不要なプレフィックス1つが付く \(49%\)/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/100% 以降|次に進める確率は 100%/).length).toBeGreaterThan(0);
   });
 });
@@ -434,7 +434,7 @@ describe('PolicyGraph — the full description of a clicked state', () => {
     await openFirst();
     expect(screen.getByText(/保持中の目標 Mod/)).toBeInTheDocument();
     expect(screen.getByText(/^不可$/)).toBeInTheDocument();
-    expect(screen.getByText(/別のロールが同じ family を占めています/)).toBeInTheDocument();
+    expect(screen.getByText(/別のロールが同じファミリーを占めています/)).toBeInTheDocument();
   });
 
   /**
@@ -512,7 +512,7 @@ describe('PolicyGraph — the full description of a clicked state', () => {
     render(<PolicyGraph result={inTheWay} />);
     await expand();
     const box = screen.getAllByRole('button', { name: /この状態を通るルートを強調表示/ })[0]!;
-    expect(box.textContent).toMatch(/\+2 junk/);
+    expect(box.textContent).toMatch(/\+不要 2/);
     await userEvent.setup().click(box);
     const row = screen.getByText(/^邪魔になっている$/).nextElementSibling as HTMLElement;
     expect(within(row).getByText(/Crystallised/)).toBeInTheDocument();
@@ -526,10 +526,10 @@ describe('PolicyGraph — the full description of a clicked state', () => {
 
   it('says what the recommended orb actually does, outcome by outcome', async () => {
     await openFirst();
-    expect(screen.getByText(/ここから先に行うこと/)).toBeInTheDocument();
+    expect(screen.getByText(/を使うとどうなるか/)).toBeInTheDocument();
     // Also present in the sr-only route list, so scope to the panel rather than the document.
-    const panel = screen.getByText(/ここから先に行うこと/).closest('div')!;
-    expect(within(panel).getByText(/aims for Mana Regeneration Rate/i)).toBeInTheDocument();
+    const panel = screen.getByText(/を使うとどうなるか/).closest('div')!;
+    expect(within(panel).getByText(/Mana Regeneration Rate を狙う/)).toBeInTheDocument();
     expect(screen.getAllByText(/一歩後退/).length).toBeGreaterThan(0);
   });
 
@@ -547,7 +547,7 @@ describe('PolicyGraph — the full description of a clicked state', () => {
     const merged = boxes.find((b) => /×\d+/.test(b.textContent ?? ''));
     if (!merged) return; // this fixture may collapse nothing; the big-craft case is covered in docs
     await userEvent.setup().click(merged);
-    expect(screen.getByText(/ここでは似て見える状態/)).toBeInTheDocument();
+    expect(screen.getByText(/ここで同じに見える/)).toBeInTheDocument();
   });
 });
 
@@ -562,7 +562,7 @@ describe('PolicyGraph — starting over is described as what it is', () => {
         rarity: 'rare' as const, isStart: false, isGoal: false, depth: 2, expectedCost: 90, visitRate: 1, action: 'Exalt' },
       { key: 'r', present: mods('Spell Damage', 'Mana Regeneration Rate'), blocked: mods(), junkPrefixes: 0,
         junkSuffixes: 1, rarity: 'rare' as const, isStart: false, isGoal: false, depth: 3,
-        expectedCost: 100, visitRate: 1, action: 'Start over with a new base' },
+        expectedCost: 100, visitRate: 1, action: '新しいベースでやり直す' },
       { key: 'g', present: mods(), blocked: mods(), junkPrefixes: 0, junkSuffixes: 0, rarity: 'rare' as const,
         isStart: false, isGoal: true, depth: 0, expectedCost: 0, visitRate: 1 },
     ],
@@ -570,15 +570,15 @@ describe('PolicyGraph — starting over is described as what it is', () => {
       { from: 'w', to: 'm', action: 'Transmute', prob: 0.7, regress: false },
       { from: 'w', to: 'r', action: 'Transmute', prob: 0.3, regress: true },
       { from: 'm', to: 'g', action: 'Exalt', prob: 1, regress: false },
-      { from: 'r', to: 'w', action: 'Start over with a new base', prob: 1, regress: true },
+      { from: 'r', to: 'w', action: '新しいベースでやり直す', prob: 1, regress: true },
     ],
   });
   const openRestarter = async (): Promise<HTMLElement> => {
     render(<PolicyGraph result={withRestart} />);
     await expand();
     const boxes = screen.getAllByRole('button', { name: /この状態を通るルートを強調表示/ });
-    await userEvent.setup().click(boxes.find((b) => /Start over/.test(b.textContent ?? ''))!);
-    return screen.getByText(/ここから先に行うこと/).closest('div')!;
+    await userEvent.setup().click(boxes.find((b) => /新しいベースでやり直す/.test(b.textContent ?? ''))!);
+    return screen.getByText(/を使うとどうなるか/).closest('div')!;
   };
 
   /**
@@ -589,7 +589,7 @@ describe('PolicyGraph — starting over is described as what it is', () => {
    */
   it('does not describe binning the item as a junk clear', async () => {
     const panel = await openRestarter();
-    expect(within(panel).queryByText(/clears a junk/i)).toBeNull();
+    expect(within(panel).queryByText(/不要な.*を外す/)).toBeNull();
   });
 
   it('says you are back at the base you started from', async () => {
@@ -618,21 +618,21 @@ describe('PolicyGraph — a state that only knows how to start over is still dra
       // Nothing lists this one as an outcome, exactly as in the reported craft.
       { key: 'r', present: mods('Spell Damage', 'Mana Regeneration Rate'), blocked: mods('Cold Damage'),
         junkPrefixes: 0, junkSuffixes: 1, rarity: 'rare' as const, isStart: false, isGoal: false,
-        depth: 4, expectedCost: 100, visitRate: 1, action: 'Start over with a new base' },
+        depth: 4, expectedCost: 100, visitRate: 1, action: '新しいベースでやり直す' },
       { key: 'g', present: mods(), blocked: mods(), junkPrefixes: 0, junkSuffixes: 0, rarity: 'rare' as const,
         isStart: false, isGoal: true, depth: 0, expectedCost: 0, visitRate: 1 },
     ],
     edges: [
       { from: 'w', to: 'm', action: 'Transmute', prob: 1, regress: false },
       { from: 'm', to: 'g', action: 'Exalt', prob: 1, regress: false },
-      { from: 'r', to: 'w', action: 'Start over with a new base', prob: 1, regress: true },
+      { from: 'r', to: 'w', action: '新しいベースでやり直す', prob: 1, regress: true },
     ],
   });
   const selectOrphan = async () => {
     render(<PolicyGraph result={orphaned} />);
     await expand();
     const boxes = screen.getAllByRole('button', { name: /この状態を通るルートを強調表示/ });
-    await userEvent.setup().click(boxes.find((b) => /Start over/.test(b.textContent ?? ''))!);
+    await userEvent.setup().click(boxes.find((b) => /新しいベースでやり直す/.test(b.textContent ?? ''))!);
   };
 
   it('counts where it lands among the highlighted states, not just itself', async () => {
@@ -700,7 +700,7 @@ describe('pruneToCoverage — draw what a craft runs into, say what it left out'
     const withFresh: EngineMarkovResult = {
       ...r,
       nodes: [...r.nodes, node('fresh', 0, { isRestart: true, rarity: 'normal', depth: 5 })],
-      edges: [...r.edges, { from: 'hot', to: 'fresh', action: 'Start over with a new base', prob: 0.1, regress: true }],
+      edges: [...r.edges, { from: 'hot', to: 'fresh', action: '新しいベースでやり直す', prob: 0.1, regress: true }],
     };
     const p = pruneToCoverage(withFresh, 0.9);
     expect(p.result.nodes.map((n) => n.key)).toContain('fresh');
@@ -795,7 +795,7 @@ describe('PolicyGraph — the graph is offered, not hidden', () => {
     render(<PolicyGraph result={result} />);
     expect(screen.queryByText(/各マスはアイテムの状態を表します/)).toBeNull();
     await expand();
-    expect(screen.getByText(/各マスはアイテムの状態を表します/)).toBeInTheDocument();
+    expect(screen.getByText(/各四角はアイテムの状態で/)).toBeInTheDocument();
   });
 
   it('explains what each view is for, beside the switch', () => {
@@ -841,8 +841,8 @@ describe('PolicyGraph — a route from an item you buy', () => {
   it('describes a step back onto the bought item as what it changes', async () => {
     render(<PolicyGraph result={route} startLabel="The item you buy" />);
     await expand();
-    await userEvent.setup().click(screen.getByRole('button', { name: /^1 mod · \+1 junk/ }));
-    expect(screen.getByText(/clears a junk (prefix|suffix)/)).toBeInTheDocument();
+    await userEvent.setup().click(screen.getByRole('button', { name: /^Mod 1 個 · \+不要 1/ }));
+    expect(screen.getByText(/不要な(プレフィックス|サフィックス)1つを外す/)).toBeInTheDocument();
     expect(screen.getByText(/新しい白ベースから最初からやり直す/)).toBeInTheDocument();
     expect(screen.queryByText(/back to the base you started from/)).not.toBeInTheDocument();
   });

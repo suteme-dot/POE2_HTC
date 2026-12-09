@@ -74,7 +74,9 @@ export function priceUnits(rates?: Rates): CostUnit[] {
  * neither. Grouping matters at the very top, where Intl stops at "trillion" and lets the mantissa
  * grow: "2472.8 trillion" against "2,472.8 trillion".
  */
-const magnitude = (x: number): string => new Intl.NumberFormat('en', {
+// Japanese units (万・億・兆・京): "61億", "2,472.8兆". The Japanese reader counts in 万 steps, so the
+// English "6.1 billion" would be a conversion to do in their head.
+const magnitude = (x: number): string => new Intl.NumberFormat('ja', {
   notation: 'compact', compactDisplay: 'long', maximumFractionDigits: 1, useGrouping: true,
 }).format(x);
 
@@ -89,7 +91,7 @@ const magnitude = (x: number): string => new Intl.NumberFormat('en', {
  */
 function round(x: number): string {
   if (x >= 1e6) return magnitude(x);
-  if (x >= 10_000) return new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(x);
+  if (x >= 10_000) return new Intl.NumberFormat('ja', { notation: 'compact', maximumFractionDigits: 1 }).format(x);
   if (x >= 100) return Math.round(x).toLocaleString('en');
   const dp = x >= 10 ? 1 : 2;
   return Number(x.toFixed(dp)).toLocaleString('en', { maximumFractionDigits: dp });

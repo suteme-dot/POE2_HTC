@@ -112,7 +112,7 @@ describe('readGear', () => {
     const r = readGear(data, staff);
     expect(placedCount(r)).toBe(staff.mods.length - 1);
     expect(r.omitted).toHaveLength(1);
-    expect(r.omitted[0]).toContain('two modifiers of the');
+    expect(r.omitted[0]).toContain('ファミリーの Mod が2つ付いています');
     // The rune belongs to the GOAL, not to this sentence: what you HOLD really is short one modifier,
     // and what you would CRAFT is not. Saying "a rune explains it" here would blur the two.
     expect(r.rune?.rune).toBe('passion-of-aldur');
@@ -135,7 +135,7 @@ describe('readGear', () => {
       { modId: 'Helmets_str/NoSuchModifier', tierDisplay: 1, fractured: false, desecrated: false, sanctified: false },
     ] });
     expect(placedCount(r)).toBe(0);
-    expect(r.omitted[0]).toContain('out of date');
+    expect(r.omitted[0]).toContain('装備ファイルが古くなっています');
   });
 
   /** An item holds three a side. A fourth is reported, never silently cut. */
@@ -160,12 +160,12 @@ describe('readGear', () => {
     )) });
     expect(r.item.prefixes).toHaveLength(3);
     expect(r.omitted).toHaveLength(1);
-    expect(r.omitted[0]).toContain('4th prefix');
+    expect(r.omitted[0]).toContain('4 個目のプレフィックス');
   });
 
   it('refuses a Corrupted item, because no currency can modify it further', () => {
     const r = readGear(data, { ...itemAt('Helm'), corrupted: true });
-    expect(r.blocked).toContain('Corrupted');
+    expect(r.blocked).toContain('コラプト状態');
   });
 
   it('leaves `blocked` unset on an ordinary item', () => {

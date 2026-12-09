@@ -154,7 +154,7 @@ describe('saying how a plan works', () => {
   it('names the strategy from what the plan plays, counting the tablet you start from', () => {
     const fresh = summarizePlan({ restart: 71, transmute: 72, augment: 3.2, regal: 1, exalt: 2 });
     expect(fresh.strategy).toBe('fresh');
-    expect(fresh.uses[0]).toEqual({ name: 'plain tablets', perCraft: 72 });
+    expect(fresh.uses[0]).toEqual({ name: '通常の石板', perCraft: 72 });
     expect(fresh.uses.find((u) => u.name.startsWith('Regal'))).toEqual({ name: 'Regal Orb', perCraft: 1 });
     expect(summarizePlan({ transmute: 1, regal: 1, chaos: 14 }).strategy).toBe('chaos');
     expect(summarizePlan({ restart: 5, chaos: 9, transmute: 6 }).strategy).toBe('mixed');
@@ -174,8 +174,8 @@ describe('where a craft’s spend goes', () => {
     const meanCost = 58 * plain + orbs + 2;
     const lines = spendBreakdown(moves, plain, meanCost, priceOf);
     expect(lines.reduce((a, l) => a + l.total, 0)).toBeCloseTo(plain + meanCost, 9);
-    expect(lines.find((l) => l.name === 'plain tablets')).toMatchObject({ count: 59, each: 130 });
-    expect(lines.find((l) => l.name === '完成した tablet を埋める高貴なオーブ')!.count).toBeCloseTo(2, 9);
+    expect(lines.find((l) => l.name === '通常の石板')).toMatchObject({ count: 59, each: 130 });
+    expect(lines.find((l) => l.name === '完成した石板を埋める高貴なオーブ')!.count).toBeCloseTo(2, 9);
     expect(lines.find((l) => l.name === 'Chaos Orbs')).toMatchObject({ count: 27, each: 63 });
     // Dearest first.
     expect(lines.map((l) => l.total)).toEqual([...lines.map((l) => l.total)].sort((a, b) => b - a));
@@ -183,7 +183,7 @@ describe('where a craft’s spend goes', () => {
 
   it('names one of something in the singular, and leaves out what was never used', () => {
     const lines = spendBreakdown({ regal: 1 }, 10, 2.3, priceOf);
-    expect(lines.map((l) => l.name)).toEqual(['plain tablet', 'Regal Orb']);
+    expect(lines.map((l) => l.name)).toEqual(['通常の石板', 'Regal Orb']);
   });
 });
 

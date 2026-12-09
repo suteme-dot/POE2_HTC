@@ -28,6 +28,7 @@ import { STARTER_RECIPES, targetsAt, type StarterRecipe } from '../../lib/starte
 import { EXAMPLE_CRAFTS } from '../../lib/exampleCrafts';
 import { STOP_LINE } from '../../lib/foundUses';
 import { holdsEverySlot } from '../../lib/craftAlong';
+import { t } from '../../i18n/index.ts';
 
 const solveSpy = vi.mocked(runSolve);
 /** The Lab requests sent so far, oldest first. */
@@ -43,7 +44,7 @@ async function loaded() {
 const chips = () => within(screen.getByRole('group', { name: '試すクラフト' }));
 const levelBox = () => screen.getByRole('spinbutton', { name: 'ベースのアイテムレベル（ilvl）' });
 /** A recipe's button, by its name (the name is the button's first words). */
-const recipeButton = (r: StarterRecipe) => screen.getByRole('button', { name: new RegExp(`^${r.name}\\b`) });
+const recipeButton = (r: StarterRecipe) => screen.getByRole('button', { name: new RegExp(`^${r.name}(?!\\w)`) });
 async function typeLevel(user: ReturnType<typeof userEvent.setup>, level: number) {
   await user.clear(levelBox());
   await user.type(levelBox(), String(level));
@@ -57,7 +58,7 @@ const WEAPONS = [...new Set(STARTER_RECIPES.map((r) => r.weapon))]
  * in one of them, and what is tested is the picker's state, not how a pointer reaches it (8.7 s → 7.7 s
  * alone for the level walk, 2026-11-15).
  */
-const pickWeapon = (weapon: string) => { fireEvent.click(weaponChips().getByRole('button', { name: weapon })); };
+const pickWeapon = (weapon: string) => { fireEvent.click(weaponChips().getByRole('button', { name: t(weapon) })); };
 const easyBow = STARTER_RECIPES.find((r) => r.weapon === 'Bow' && r.grade === 'easy')!;
 const fastBow = STARTER_RECIPES.find((r) => r.weapon === 'Bow' && r.grade === 'better')!;
 
@@ -78,8 +79,8 @@ function expectNoMarket() {
 describe('the Starter chip', () => {
   it('is where the card opens, before the build types', async () => {
     await loaded();
-    expect(chips().getAllByRole('button')[0]).toHaveTextContent('Starter');
-    expect(chips().getByRole('button', { name: 'Starter' })).toHaveAttribute('aria-pressed', 'true');
+    expect(chips().getAllByRole('button')[0]).toHaveTextContent('初心者向け');
+    expect(chips().getByRole('button', { name: '初心者向け' })).toHaveAttribute('aria-pressed', 'true');
     // It opens on the first weapon, which is the Bow the other tests load.
     expect(WEAPONS[0]!.weapon).toBe('Bow');
     for (const r of WEAPONS[0]!.recipes) expect(recipeButton(r)).toBeInTheDocument();
@@ -100,11 +101,11 @@ describe('the Starter chip', () => {
   // Nine weapons, up to two recipes each, ran to about 2,400 px on a phone: one weapon at a time.
   it('shows one weapon’s recipes at a time, the weapon picked by a chip', async () => {
     await loaded();
-    expect(weaponChips().getAllByRole('button').map((b) => b.textContent)).toEqual(WEAPONS.map((w) => w.weapon));
+    expect(weaponChips().getAllByRole('button').map((b) => b.textContent)).toEqual(WEAPONS.map((w) => t(w.weapon)));
     for (const { weapon, recipes } of WEAPONS) {
       pickWeapon(weapon);
       for (const w of WEAPONS) {
-        expect(weaponChips().getByRole('button', { name: w.weapon })).toHaveAttribute('aria-pressed', String(w.weapon === weapon));
+        expect(weaponChips().getByRole('button', { name: t(w.weapon) })).toHaveAttribute('aria-pressed', String(w.weapon === weapon));
       }
       for (const r of STARTER_RECIPES) {
         if (recipes.includes(r)) expect(recipeButton(r), r.name).toBeInTheDocument();
@@ -148,8 +149,8 @@ describe('the Starter chip', () => {
           }
         }
       }
-      const above = screen.queryByText(/スターターレシピはありません/);
-      if (level > last) expect(above).toHaveTextContent(`アイテムレベル（ilvl）が次を超えるスターターレシピはありません ${last}。これほど高いベースでは、上でビルドタイプを選んでください。`);
+      const above = screen.queryByText(/初心者向けレシピはありません/);
+      if (level > last) expect(above).toHaveTextContent(`アイテムレベル ${last} を超える初心者向けレシピはありません。このレベルのベースなら、上でビルドの種類を選んでください。`);
       else expect(above).toBeNull();
     }
     // The Lab's own level follows what was typed: it is the same field.
@@ -210,10 +211,10 @@ describe('a starter recipe, loaded', () => {
     expect(at.spare.prefixes + at.spare.suffixes).toBeGreaterThan(0); // the premise
     // The targets card holds the recipe — one slot of its own, one of alternatives — and the free slots.
     const free = at.spare.prefixes + at.spare.suffixes;
-    expect(await screen.findByText(new RegExp(`目標アイテム（${2 + free} スロットs、${want.length} Mods named\\)`))).toBeInTheDocument();
+    expect(await screen.findByText(new RegExp(`目標アイテム（${2 + free} スロット、指定 Mod ${want.length} 個）`))).toBeInTheDocument();
     expect(screen.getByText(/次のいずれか/)).toBeInTheDocument();
-    expect(screen.queryAllByRole('button', { name: 'prefix を空けておくのをやめる' })).toHaveLength(at.spare.prefixes);
-    expect(screen.queryAllByRole('button', { name: 'suffix を空けておくのをやめる' })).toHaveLength(at.spare.suffixes);
+    expect(screen.queryAllByRole('button', { name: 'プレフィックスを空けておくのをやめる' })).toHaveLength(at.spare.prefixes);
+    expect(screen.queryAllByRole('button', { name: 'サフィックスを空けておくのをやめる' })).toHaveLength(at.spare.suffixes);
     expect(screen.getByRole('spinbutton', { name: /^アイテムレベル（ilvl）$/ })).toHaveValue(16);
     // The craft is loaded, so the card of crafts to try has given way.
     expect(screen.queryByText('初めての方へ：用意済みのクラフトから始める')).toBeNull();
@@ -230,7 +231,7 @@ describe('a starter recipe, loaded', () => {
     expect(list).toHaveTextContent(/Lesser Essence of Abrasion/);
     expect(list).toHaveTextContent(/ベースの数（最初の1つを含む）約 \d+/);
     expect(screen.getByText(/多数のクラフトの平均値です/)).toBeInTheDocument();
-    expect(screen.getByText(/各 orb と Essence を見つける頻度/)).toBeInTheDocument();
+    expect(screen.getByText(/各オーブとエッセンスを見つける頻度/)).toBeInTheDocument();
     expect(screen.getByText(STOP_LINE)).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'このクラフトのプランの立て方' })).toBeInTheDocument();
     expectNoMarket();
@@ -280,7 +281,7 @@ describe('a starter recipe, loaded', () => {
     expect(again!.kind === 'lab' && again!.spare).toEqual(first!.kind === 'lab' && first!.spare);
 
     await user.click(screen.getByRole('button', { name: /^リセット$/ }));
-    await user.click(await chips().findByRole('button', { name: 'Caster' }));
+    await user.click(await chips().findByRole('button', { name: 'キャスター' }));
     const wand = EXAMPLE_CRAFTS.find((e) => e.category === 'caster')!;
     await user.click(screen.getByRole('button', { name: new RegExp(wand.name) }));
     await waitFor(() => expect(labRequests()).toHaveLength(3));
@@ -314,11 +315,11 @@ describe('a starter recipe, loaded', () => {
     await screen.findByRole('list', { name: '使用するもの' });
     await user.click(screen.getByRole('button', { name: /一緒にクラフト/ }));
     const panel = () => screen.getByRole('region', { name: '一緒にクラフト' });
-    expect(panel()).toHaveTextContent('0 手s ここまでで。');
+    expect(panel()).toHaveTextContent('ここまで 0 手。');
     expect(panel()).not.toHaveTextContent(/Spent so far|still to spend/);
     // The lucky Transmute, then the Essence for the other slot: the item has both, and is done.
     await user.click(within(panel()).getByRole('button', { name: /Adds # to # Physical Damage が付きます/ }));
-    expect(panel()).toHaveTextContent('1 手 ここまでで。');
+    expect(panel()).toHaveTextContent('ここまで 1 手。');
     const finish = within(panel()).getAllByRole('button').find((b) => /finished/i.test(b.textContent ?? ''))!;
     await user.click(finish);
     expect(panel()).toHaveTextContent('— 完成');
@@ -347,11 +348,11 @@ Item Level: 16
 Adds 2 to 4 Physical Damage
 Adds 2 to 3 Cold Damage
 6% increased Attack Speed`);
-    await user.click(screen.getByRole('button', { name: 'This is my item now' }));
+    await user.click(screen.getByRole('button', { name: 'これが今のアイテム' }));
     const panel = screen.getByRole('region', { name: '一緒にクラフト' });
     // With the rest of the item free this is the plan's own finish (drawn as one goal, so not named).
     expect(panel).toHaveTextContent('武器が完成しました。');
-    expect(panel).not.toHaveTextContent(/Start over with a new base|bin this item|Your item:/);
+    expect(panel).not.toHaveTextContent(/新しいベースでやり直す|このアイテムを捨てて|お持ちのアイテム:/);
   });
 
   /** Paste `text` into an open Craft along and apply it. */
@@ -360,7 +361,7 @@ Adds 2 to 3 Cold Damage
     await user.click(screen.getByRole('button', { name: /アイテムを貼り付け/ }));
     await user.click(screen.getByLabelText(/ゲームからアイテムのテキストを貼り付け/));
     await user.paste(text);
-    await user.click(screen.getByRole('button', { name: 'This is my item now' }));
+    await user.click(screen.getByRole('button', { name: 'これが今のアイテム' }));
     return screen.getByRole('region', { name: '一緒にクラフト' });
   }
 
@@ -377,7 +378,7 @@ Crude Bow of Frost
 Item Level: 16
 --------
 Adds 2 to 3 Cold Damage`);
-    expect(panel).toHaveTextContent('お持ちのアイテム: Magic · Adds # to # Fire Damage or Adds # to # Cold Damage');
+    expect(panel).toHaveTextContent('お持ちのアイテム: マジック · Adds # to # Fire Damage or Adds # to # Cold Damage');
     expect(panel).not.toHaveTextContent('武器が完成しました。');
   });
 
@@ -397,7 +398,7 @@ Item Level: 30
 --------
 Adds 5 to 9 Physical Damage
 12% increased Attack Speed`);
-    expect(panel).toHaveTextContent('お持ちのアイテム: Magic · Adds # to # Physical Damage + #% increased Attack Speed');
+    expect(panel).toHaveTextContent('お持ちのアイテム: マジック · Adds # to # Physical Damage + #% increased Attack Speed');
     expect(panel).toHaveTextContent('武器が完成しました。');
   });
 });

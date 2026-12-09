@@ -3,11 +3,12 @@ import { cn } from '../../lib/utils';
 import type { EngineMarkovResult, EnginePolicyNode } from '../../lib/engineTypes';
 import { START_OVER, describeItem } from '../../lib/stateWords';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 const RANK = { normal: 0, magic: 1, rare: 2 } as const;
 
 /** "Rare · Rituals rerolled # times, and one prefix + one suffix you did not ask for". */
-const tabletOf = (n: EnginePolicyNode): string => describeItem(n, 'A plain tablet', false);
+const tabletOf = (n: EnginePolicyNode): string => describeItem(n, t('A plain tablet'), false);
 
 /**
  * "What do I do with THIS one?" — every tablet the plan can leave in your hands, and its next move.
@@ -36,7 +37,7 @@ export const TabletMoves: React.FC<{
       <summary className="cursor-pointer select-none text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         {t('What to do with each tablet')}</summary>
       <p className="mt-2 text-xs text-muted-foreground">
-        {t('Whatever a roll leaves you holding, the plan’s next move for it.')} <strong>{t('Stop')}</strong> {t('means the plan starts a fresh tablet instead — this one can still be run or sold; the plan simply counts it at nothing.')}</p>
+        {tx("Whatever a roll leaves you holding, the plan’s next move for it. <0>Stop</0> means the plan starts a fresh tablet instead — this one can still be run or sold; the plan simply counts it at nothing.", [<strong key="0">{null}</strong>])}</p>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full text-xs">
           <thead>

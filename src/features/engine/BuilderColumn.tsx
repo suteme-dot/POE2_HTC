@@ -25,7 +25,7 @@ const BuilderColumn: React.FC<BuilderColumnProps> = ({ title, list, count, cap, 
       {list.map((m) => {
         const famTaken = modFamilies(m).some((f) => occupiedFamilies.has(f));
         const disabled = count >= cap || famTaken;
-        const reason = famTaken ? `“${m.family}” family already on the item` : count >= cap ? 'This side is full' : '';
+        const reason = famTaken ? t('“{family}” family already on the item', { family: m.family }) : count >= cap ? t('This side is full') : '';
         // Disabled buttons aren't focusable, so a title-only reason is unreachable. `family in use`
         // was already shown visually for one case; this makes the rest reachable the same way.
         const reasonId = disabled ? `item-why-${m.id}` : undefined;

@@ -97,7 +97,7 @@ describe('whyNotAdd — adding a NEW slot', () => {
 
   // Two carved mods in slots of their own can never both land, so this stays refused…
   it('refuses a second desecrated mod that has no alternative', () => {
-    expect(whyNotAdd(DES2, [t('des')], modById)).toMatch(/desecrated mod でしか埋められず/);
+    expect(whyNotAdd(DES2, [t('des')], modById)).toMatch(/冒涜 Mod でしか埋められず/);
   });
 
   it('refuses a mod already in the target', () => {
@@ -164,7 +164,7 @@ describe('whyNotAdd — desecrated alternatives', () => {
 
   // Slot 0 holds only `des`, so it is already forced; a bare second carved mod would force another.
   it('refuses a carved mod that would make a SECOND slot carved-only', () => {
-    expect(whyNotAdd(DES2, [t('des', 0)], modById)).toMatch(/desecrated mod でしか埋められず/);
+    expect(whyNotAdd(DES2, [t('des', 0)], modById)).toMatch(/冒涜 Mod でしか埋められず/);
   });
 
   // …but JOINING that slot adds no slot: still one forced position, and either carved mod may fill it.
@@ -219,7 +219,7 @@ describe('mixedTierAlternatives', () => {
   // The copy is shared so the two tabs cannot drift, and it must not promise a speed-up: matching the
   // tiers is necessary for the fold, not sufficient (the weights have to match too, which is data).
   it('says what stands in the way without promising a number', () => {
-    expect(MIXED_TIER_NOTE).toMatch(/same answer/i);
+    expect(MIXED_TIER_NOTE).toMatch(/答えは同じ/);
     expect(MIXED_TIER_NOTE).not.toMatch(/\d+(\.\d+)?\s*(x|×|%|faster)/i);
   });
 });

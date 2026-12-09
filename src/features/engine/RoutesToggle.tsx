@@ -1,5 +1,6 @@
 import React from 'react';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /**
  * The fold over the step routes, once the true expected cost has answered — on both gear tabs.
@@ -34,7 +35,7 @@ const RoutesToggle: React.FC<{ open: boolean; count: number; onToggle: (open: bo
           models; this one says why the number behind this button is safe to ignore. Saying it twice
           reads as the panel arguing with itself. */}
       <span className="block mt-0.5">
-        {t('Every slam here must hit one')} <em>{t('named')}</em> {t('mod, where the policy above takes whatever lands — which is why this figure is so much larger. Kept for completeness.')}</span>
+        {tx("Every slam here must hit one <0>named</0> mod, where the policy above takes whatever lands — which is why this figure is so much larger. Kept for completeness.", [<em key="0">{null}</em>])}</span>
     </button>
   )
 );

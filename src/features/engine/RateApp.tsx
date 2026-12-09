@@ -4,6 +4,7 @@ import { Button } from '../../components/ui/button';
 import { cn } from '../../lib/utils';
 import { BotTrap, MAX_MESSAGE, SendFailed, sendFeedback, startBotCheck, type SendStatus } from './feedbackForm';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /**
  * "Rate the app" — stars and a few words, straight to the maintainer, with nothing asked of the player.
@@ -20,7 +21,7 @@ import { t } from '../../i18n/index.ts';
 
 export const RATE_PANEL_ID = 'rate-app-panel';
 
-const STAR_WORDS = ['Bad', 'Not great', 'OK', 'Good', 'Great'] as const;
+const STAR_WORDS = [t('Bad'), t('Not great'), t('OK'), t('Good'), t('Great')] as const;
 
 const RateApp: React.FC<{ version: string; open: boolean; onClose: () => void }> = ({ version, open, onClose }) => {
   const [stars, setStars] = useState<number | null>(null);
@@ -52,11 +53,11 @@ const RateApp: React.FC<{ version: string; open: boolean; onClose: () => void }>
 
       {status.kind === 'sent' ? (
         <p role="status" className="text-sm">
-          <strong>{t('Thank you!')}</strong> {t('It really helps.')}</p>
+          {tx("<0>Thank you!</0> It really helps.", [<strong key="0">{null}</strong>])}</p>
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); if (canSend) void send(); }} className="space-y-3">
           <p className="text-xs text-muted-foreground">
-            <strong className="text-foreground">{t('Your rating helps me a lot')}</strong> {t('— even just the stars. It tells me what works and what to fix next.')}</p>
+            {tx("<0>Your rating helps me a lot</0> — even just the stars. It tells me what works and what to fix next.", [<strong key="0" className="text-foreground">{null}</strong>])}</p>
 
           <fieldset>
             <legend className="text-xs font-medium">{t('How do you like the app?')}</legend>
@@ -79,7 +80,7 @@ const RateApp: React.FC<{ version: string; open: boolean; onClose: () => void }>
                     >
                       ★
                     </span>
-                    <span className="sr-only">{t('{n} star{v1} — {word}', { n: n, v1: n === 1 ? '' : 's', word: word })}</span>
+                    <span className="sr-only">{t('{n} star — {word}', { n: n, word: word })}</span>
                   </label>
                 );
               })}
@@ -89,7 +90,7 @@ const RateApp: React.FC<{ version: string; open: boolean; onClose: () => void }>
 
           <label className="block space-y-1">
             <span className="text-xs font-medium">
-              {t('What’s good, and what isn’t?')} <span className="font-normal text-muted-foreground">{t('(optional)')}</span>
+              {tx("What’s good, and what isn’t? <0>(optional)</0>", [<span key="0" className="font-normal text-muted-foreground">{null}</span>])}
             </span>
             <textarea
               value={message}

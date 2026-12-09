@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Spare } from '../../../packages/optimizer/src/slots.ts';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 /**
  * "Any prefix / any suffix" — a position on the finished item whose contents the player doesn't care
@@ -17,7 +18,7 @@ import { t } from '../../i18n/index.ts';
  * wearing one name.
  */
 
-const SIDE_WORD: Readonly<Record<'prefix' | 'suffix', string>> = { prefix: 'prefix', suffix: 'suffix' };
+const SIDE_WORD: Readonly<Record<'prefix' | 'suffix', string>> = { prefix: t('prefix'), suffix: t('suffix') };
 
 /** Read a side out of a `Spare` without either caller spelling the plural mapping again. */
 export const spareOn = (spare: Spare, side: 'prefix' | 'suffix'): number =>
@@ -88,7 +89,7 @@ export const FreeSlotRows: React.FC<{
             {side === 'prefix' ? t('P') : t('S')}
           </span>
           <span className="flex-1 min-w-40 text-sm text-muted-foreground">
-            <strong className="text-foreground">{t('Any')} {SIDE_WORD[side]}</strong> {t('— whatever lands here is fine, and so is leaving it empty')}</span>
+            {tx("<0>Any {v}</0> — whatever lands here is fine, and so is leaving it empty", [<strong key="0" className="text-foreground">{null}</strong>], { v: SIDE_WORD[side] })}</span>
           <button
             onClick={() => onRemove(side)}
             className="grid h-7 w-7 place-items-center rounded-md border border-border text-sm leading-none hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -116,9 +117,9 @@ export const FreeSlotNote: React.FC<{ readonly spare: Spare; readonly fromWhite:
   if (n === 0) return null;
   return (
     <p className="text-[11px] text-muted-foreground">
-      {t('✦ A')} <strong>{t('free slot')}</strong> {t('is one the craft may finish with anything in — or with nothing: you can always')}<strong>{t('Exalt')}</strong> {t('(or')} <strong>{t('Desecrate')}</strong>{t(') afterwards to fill it, and whatever lands counts.')}{fromWhite && (
+      {tx("✦ A <0>free slot</0> is one the craft may finish with anything in — or with nothing: you can always<1>Exalt</1> (or <2>Desecrate</2>) afterwards to fill it, and whatever lands counts.", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>, <strong key="2">{null}</strong>])}{fromWhite && (
         <>
-          {' '}{t('The')} <strong>{t('step-by-step plans')}</strong> {t('below don’t use it — every step in a route has to name the mod it’s aiming at, so a route can’t decide after the fact which roll was the spare. The')}<strong>{t('true expected cost')}</strong> {t('can, and does.')}</>
+          {tx(" The <0>step-by-step plans</0> below don’t use it — every step in a route has to name the mod it’s aiming at, so a route can’t decide after the fact which roll was the spare. The<1>true expected cost</1> can, and does.", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>])}</>
       )}
     </p>
   );

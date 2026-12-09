@@ -2,6 +2,7 @@ import React from 'react';
 import { cn } from '../../lib/utils';
 import type { CostLine } from '../../lib/profit';
 import { t } from '../../i18n/index.ts';
+import { tx } from '../../i18n/tx.ts';
 
 // A move a craft plays only now and then still gets its line — a rare Perfect Exalt can be a real share
 // of the bill — so a count too small for two decimals says so rather than rounding to "0".
@@ -32,7 +33,7 @@ export const ProfitBreakdown: React.FC<{
   about?: React.ReactNode;
   /** What is crafted — "a tablet", "an item". */
   noun?: string;
-}> = ({ spend, get, exactSpend, runs, stdErr, fmt, about, noun = 'a tablet' }) => {
+}> = ({ spend, get, exactSpend, runs, stdErr, fmt, about, noun = t('per tablet') }) => {
   const spent = spend.reduce((a, l) => a + l.total, 0);
   const got = get.reduce((a, l) => a + l.total, 0);
   const verdictSpend = exactSpend ?? spent;
@@ -70,23 +71,21 @@ export const ProfitBreakdown: React.FC<{
         {t('How is this worked out?')}</summary>
       <div className="mt-3 space-y-3">
         <p className="text-xs text-muted-foreground">
-          {t('One craft, on average —')} {runs.toLocaleString('en')} {t('crafts played out following the plan below, each')}{' '}
-          {about ?? t('starting from a plain tablet and ending on the tablet you asked for, filled to four modifiers.')}
+          {tx("One craft, on average — {v} crafts played out following the plan below, each {v2}", [], { v: runs.toLocaleString('en'), v2: about ?? t('starting from a plain tablet and ending on the tablet you asked for, filled to four modifiers.') })}
         </p>
-        <div className="overflow-x-auto">{table('You spend', spend, spent, 'text-amber-300')}</div>
+        <div className="overflow-x-auto">{table(t('You spend'), spend, spent, 'text-amber-300')}</div>
         {exactSpend !== undefined && (
           <p className="text-xs text-muted-foreground">
-            {t('The crafts played out spent')} {fmt(spent)} {t('on average; the verdict uses the solver’s exact figure,')}{' '}
-            {fmt(exactSpend)} {t('— the same plan, without the dice.')}</p>
+            {tx("The crafts played out spent {v} on average; the verdict uses the solver’s exact figure, {v2} — the same plan, without the dice.", [], { v: fmt(spent), v2: fmt(exactSpend) })}</p>
         )}
-        <div className="overflow-x-auto">{table('You get', get, got, 'text-emerald-300')}</div>
+        <div className="overflow-x-auto">{table(t('You get'), get, got, 'text-emerald-300')}</div>
         <p className={cn('font-semibold', profit >= 0 ? 'text-emerald-400' : 'text-amber-400')}>
           {fmt(got)} − {fmt(verdictSpend)} = {profit >= 0 ? '' : '−'}{fmt(Math.abs(profit))} {profit >= 0 ? t('profit') : t('loss')} {noun}
         </p>
         <p className="text-xs text-muted-foreground">
-          {t('How sure:')} {runs.toLocaleString('en')} {t('crafts pin the average spend to within ±')}{fmt(margin)}{t(', 19 times in 20.')}{' '}{Math.abs(profit) <= margin
+          {tx("How sure: {v} crafts pin the average spend to within ±{v2}, 19 times in 20. {v3}", [], { v: runs.toLocaleString('en'), v2: fmt(margin), v3: Math.abs(profit) <= margin
             ? t('The profit is inside that — it could as well be a small loss. Check the prices before counting on it.')
-            : t('The {v0} is bigger than that, so it is not an accident of the dice — it is only as good as the prices you typed.', { v0: profit >= 0 ? 'profit' : 'loss' })}
+            : t('The {v0} is bigger than that, so it is not an accident of the dice — it is only as good as the prices you typed.', { v0: profit >= 0 ? t('profit') : t('loss') }) })}
         </p>
       </div>
     </details>

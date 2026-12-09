@@ -121,8 +121,7 @@ export function nextSlotId(targets: readonly TargetInput[]): number {
  * necessary for the solver to fold these together, not sufficient.
  */
 export const MIXED_TIER_NOTE =
-  'These alternatives ask different tiers, so the solver tracks them separately — slower to compute, '
-  + 'same answer. Asking the same tier of each lets it treat them as one.';
+  t('These alternatives ask different tiers, so the solver tracks them separately — slower to compute, same answer. Asking the same tier of each lets it treat them as one.');
 
 export function mixedTierAlternatives(
   slot: Slot, targets: readonly TargetInput[], modById: ReadonlyMap<string, EngineMod>,
