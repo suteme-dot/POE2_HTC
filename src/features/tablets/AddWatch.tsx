@@ -27,7 +27,7 @@ export const AddWatch: React.FC<{
       <option value="">{none}</option>
       {(['prefix', 'suffix'] as const).map((side) => (
         <optgroup key={side} label={side === 'prefix' ? t('Prefixes') : t('Suffixes')}>
-          {options.filter((m) => m.side === side).map((m) => <option key={m.id} value={m.id}>{m.text}</option>)}
+          {options.filter((m) => m.side === side).map((m) => <option key={m.id} value={m.id}>{m.textJa ?? m.text}</option>)}
         </optgroup>
       ))}
     </select>

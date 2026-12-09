@@ -1,3 +1,4 @@
+import { matchesSearch } from '../../i18n/gameTerms.ts';
 import React, { useState } from 'react';
 import { Badge } from '../../components/ui/badge';
 import { cn } from '../../lib/utils';
@@ -32,7 +33,7 @@ const Row: React.FC<{ mod: TabletMod; picked: boolean; reason: string | undefine
       disabled={reason !== undefined}
       title={reason ?? (picked ? t('Click to remove') : t('Click to add'))}
       aria-pressed={picked}
-      aria-label={picked ? t('Remove {v0} from the tablet', { v0: mod.text }) : t('Add {v0}', { v0: mod.text })}
+      aria-label={picked ? t('Remove {v0} from the tablet', { v0: mod.textJa ?? mod.text }) : t('Add {v0}', { v0: mod.textJa ?? mod.text })}
       {...(reasonId ? { 'aria-describedby': reasonId } : {})}
       className={cn(
         'flex w-full items-start gap-2 border-l-2 px-2 py-1.5 text-left text-sm transition-colors',
@@ -51,7 +52,7 @@ const Row: React.FC<{ mod: TabletMod; picked: boolean; reason: string | undefine
         {picked ? '✓' : ''}
       </span>
       <span className="min-w-0 flex-1">
-        <span className={cn('block', picked && 'font-medium')}>{mod.text}</span>
+        <span className={cn('block', picked && 'font-medium')} title={mod.textJa === undefined ? undefined : mod.text}>{mod.textJa ?? mod.text}</span>
         <span className="block text-xs text-muted-foreground">
           {tx("<0>{v}</0> rolls on this side", [<span key="0" className="tabular-nums">{null}</span>], { v: oneIn(mod.share) })}{mod.seen < THIN_EVIDENCE && (
             <span title={t('Read from few sightings, so the odds are rough')}> {tx(" · seen {v} times", [], { v: mod.seen })}</span>
@@ -104,7 +105,7 @@ export const TabletModPicker: React.FC<{
   const picked = new Set(chosen);
   const needle = search.trim().toLowerCase();
   const shown = (mods: readonly TabletMod[]): TabletMod[] =>
-    mods.filter((m) => needle === '' || m.text.toLowerCase().includes(needle));
+    mods.filter((m) => needle === '' || matchesSearch(needle, m.text, m.textJa));
   const count = (mods: readonly TabletMod[]): number => mods.filter((m) => picked.has(m.id)).length;
   // A picked modifier is never blocked — it has to stay clickable to come off again.
   const blockFor = (mods: readonly TabletMod[]) => (m: TabletMod): string | undefined =>
@@ -127,12 +128,12 @@ export const TabletModPicker: React.FC<{
                 <Badge variant={m.side === 'prefix' ? 'default' : 'secondary'} className="px-1 text-[10px]">
                   {m.side === 'prefix' ? t('P') : t('S')}
                 </Badge>
-                <span className="truncate">{m.text}</span>
+                <span className="truncate">{m.textJa ?? m.text}</span>
                 <button
                   type="button"
                   onClick={() => onToggle(id)}
                   className={cn('px-1 text-muted-foreground hover:text-destructive', FOCUS_RING)}
-                  aria-label={t('Remove {v0}', { v0: m.text })}
+                  aria-label={t('Remove {v0}', { v0: m.textJa ?? m.text })}
                   title={t('Remove')}
                 >
                   <span aria-hidden="true">✕</span>

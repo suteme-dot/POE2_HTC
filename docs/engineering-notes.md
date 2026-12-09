@@ -1376,6 +1376,17 @@ Enforced in `packages/engine` (mostly `probability.ts`).
   useLabCraft.ts), never saved and never in a share link; Reset, a build-type example, a share link and
   a Streamer gear craft all put it back on trade.
 
+- **Japanese game terms (this fork, 2026-12-09)** — `src/i18n/gameTerms.ts`. The tables in `data/i18n/ja/`
+  (PoE2DB's Japanese pages, CC BY-NC-SA 3.0) ship as their own assets, renamed `ja-*.json` by
+  `sourceName` in vite.config.ts: the table's `mods.json` would otherwise be taken for the patch data's,
+  projected onto `Mod` (emptying it) and preloaded. `loadEngine` fetches and installs them in the page and
+  in the worker alike, and a failed fetch leaves English. The test suite mocks `loadEngine`, so every
+  older test still sees English; `gameTerms.test.ts` installs the tables itself. Step and move labels are
+  rebuilt from FULL item names (`ORB_NAME`, `omenName` over `stepOmenIds`) because the table holds item
+  names, not the English abbreviations. A multi-line modifier whose Japanese has numbers on more than one
+  line is shown in ENGLISH when values are filled in: the tables' README says the Japanese line order
+  can differ and must not be matched line by line, and 123 such mods exist.
+
 ## Tablets
 
 `src/features/tablets/`, `src/lib/tablet*.ts`. The tablet DATA — bases, weights, the curated watch list —

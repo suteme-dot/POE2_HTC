@@ -3,7 +3,7 @@ import { Card } from '../../components/ui/card';
 import { Badge } from '../../components/ui/badge';
 import { Button } from '../../components/ui/button';
 import { priceBasis } from '../../lib/engine';
-import { modSourceLabel, modTextAtTier } from '../../lib/engineMap';
+import { modSourceLabel, modTextAtTier, modLabel } from '../../lib/engineMap';
 import { MIXED_TIER_NOTE, mixedTierAlternatives } from '../../lib/targetSlots';
 import { slotsOfTargets } from '../../lib/gearTrade';
 import { SearchEffort, SearchEffortHint } from './SearchEffort';
@@ -80,7 +80,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
               const why = blockFor(m);
               return (
                 <option key={m.id} value={m.id} disabled={why !== null}>
-                  {m.type === 'prefix' ? t('P') : t('S')} · {m.text}
+                  {m.type === 'prefix' ? t('P') : t('S')} · {modLabel(m)}
                   {modSourceLabel(m.source)}
                   {/* Which of these you already hold is the thing this panel was worst at
                       saying. The row it becomes says it too, but by then you have picked. */}
@@ -212,7 +212,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
                   className={selectCls}
                   value={row.tierDisplay}
                   onChange={(e) => patchTarget(row.modId, Number(e.target.value))}
-                  aria-label={t('Target tier for {v0}', { v0: mod.text })}
+                  aria-label={t('Target tier for {v0}', { v0: modLabel(mod) })}
                   title={t('Target tier (or better)')}
                 >
                   {mod.tiers.map((ti) => <option key={ti.display} value={ti.display}>{ti.label}</option>)}
@@ -220,7 +220,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
                 <button
                   onClick={() => removeTargetMod(row.modId)}
                   className={`text-muted-foreground hover:text-destructive px-1 ${FOCUS_RING}`}
-                  aria-label={t('Remove {v0} from the target', { v0: mod.text })}
+                  aria-label={t('Remove {v0} from the target', { v0: modLabel(mod) })}
                   title={t('Remove from target')}
                 >
                   <span aria-hidden="true">✕</span>

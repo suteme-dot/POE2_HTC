@@ -327,7 +327,7 @@ describe('engine facade — the Quick check prices what the routes charge', () =
 
   it('offers an Ancient bone, drawn at modifier level 40 and charged the Ancient jawbone', () => {
     const acts = currencyActions(shipped, wand, { addModId: 'Wands/Intelligence' });
-    const ancient = acts.find((a) => a.label === '冒涜 (Ancient bone)')!;
+    const ancient = acts.find((a) => a.label === '冒涜 (古代の骨)')!;
     const draw = desecrationProbability(shipped.data, buildItemState(shipped.data, wand), 'Wands/Intelligence',
       { floor: ANCIENT_BONE_FLOOR });
     expect(ancient.prob).toBeCloseTo(1 - (1 - draw) ** 3, 12);

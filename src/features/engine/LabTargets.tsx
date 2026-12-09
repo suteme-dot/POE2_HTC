@@ -3,7 +3,7 @@ import { Card } from '../../components/ui/card';
 import { Badge } from '../../components/ui/badge';
 import { priceBasis } from '../../lib/engine';
 import { MIXED_TIER_NOTE, mixedTierAlternatives } from '../../lib/targetSlots';
-import { modTextAtTier } from '../../lib/engineMap';
+import { modTextAtTier, modLabel } from '../../lib/engineMap';
 import { slotsOfTargets } from '../../lib/gearTrade';
 import { FreeSlotNote, FreeSlotRows, withSpare } from './FreeSlots';
 import { GearTradeLink } from './GearTradeLink';
@@ -98,7 +98,7 @@ const LabTargets: React.FC<{ lab: LabCraft }> = ({ lab }) => {
                 value={row.tierDisplay}
                 disabled={isFractured}
                 onChange={(e) => patchTarget(row.modId, { tierDisplay: Number(e.target.value) })}
-                aria-label={(mod.source === 'essence' ? t('Essence level for {mod}', { mod: mod.text }) : t('Target tier for {mod}', { mod: mod.text }))}
+                aria-label={(mod.source === 'essence' ? t('Essence level for {mod}', { mod: modLabel(mod) }) : t('Target tier for {mod}', { mod: modLabel(mod) }))}
                 title={mod.source === 'essence' ? t('Essence level (fixes value, ilvl gate, and price)') : t('Target tier (or better)')}
               >
                 {mod.tiers.map((ti) => (
@@ -122,7 +122,7 @@ const LabTargets: React.FC<{ lab: LabCraft }> = ({ lab }) => {
                       onClick={() => toggleFractured(row.modId)}
                       disabled={lockBlocked}
                       aria-pressed={isFractured}
-                      aria-label={t('Fractured on the base: {v0}', { v0: mod.text })}
+                      aria-label={t('Fractured on the base: {v0}', { v0: modLabel(mod) })}
                       {...(whyId ? { 'aria-describedby': whyId } : {})}
                       className={`px-0.5 ${FOCUS_RING} ${isFractured ? 'text-amber-500' : 'text-muted-foreground hover:text-amber-500'} ${lockBlocked ? 'opacity-30 cursor-not-allowed' : ''}`}
                       title={why}
@@ -145,7 +145,7 @@ const LabTargets: React.FC<{ lab: LabCraft }> = ({ lab }) => {
                 onClick={() => !isFractured && togglePinned(row.modId)}
                 disabled={isFractured}
                 aria-pressed={isPinned}
-                aria-label={t('Pin as non-negotiable: {v0}', { v0: mod.text })}
+                aria-label={t('Pin as non-negotiable: {v0}', { v0: modLabel(mod) })}
                 {...(isFractured ? { 'aria-describedby': `why-pin-${row.modId}` } : {})}
                 className={`px-0.5 ${FOCUS_RING} ${isPinned ? 'opacity-100' : 'opacity-40 hover:opacity-100'} ${isFractured ? 'cursor-not-allowed' : ''}`}
                 title={isFractured
@@ -159,7 +159,7 @@ const LabTargets: React.FC<{ lab: LabCraft }> = ({ lab }) => {
               <button
                 onClick={() => removeTarget(row.modId)}
                 className={`text-muted-foreground hover:text-destructive px-1 ${FOCUS_RING}`}
-                aria-label={t('Remove {v0} from the target', { v0: mod.text })}
+                aria-label={t('Remove {v0} from the target', { v0: modLabel(mod) })}
                 title={t('Remove')}
               >
                 <span aria-hidden="true">✕</span>

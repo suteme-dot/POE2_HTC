@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import type { EngineBase } from '../../lib/engine';
 import { t } from '../../i18n/index.ts';
+import { baseJa, itemClassJa } from '../../i18n/gameTerms.ts';
 
 // Two-level base picker: a CATEGORY menu (Helmets, Body Armours, Wands, …) plus a VARIANT menu that
 // appears only when the category has attribute variants (the armour/shield Str/Dex/Int splits). Weapons
@@ -11,10 +12,16 @@ const selectCls =
   'h-9 rounded-md border border-input bg-background px-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring';
 const labelCls = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
 
-// "Body_Armours" -> "Body Armours"; "OneHand_Maces" -> "One Hand Maces".
+// "Body_Armours" -> "Body Armours"; "OneHand_Maces" -> "One Hand Maces". With the term table installed,
+// the Japanese class name with the English beside it ("鎧 (Body Armours)"): the trade site is in English.
 function categoryLabel(category: string): string {
-  return category.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
+  const en = category.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
+  const ja = itemClassJa(category) ?? itemClassJa(en);
+  return ja === undefined ? en : `${ja} (${en})`;
 }
+
+/** A game base's name for display: Japanese where the term table has it. */
+const baseNameJa = (en: string): string => baseJa(en) ?? en;
 
 // The attribute suffix of a base id, e.g. Helmets_str_int (category Helmets) -> "str_int" ("" if none).
 function variantSuffix(base: EngineBase): string {
@@ -48,7 +55,7 @@ const ELEMENT: Record<string, string> = {
  * `<select>`, so two are shown and the rest counted; the full list rides in the `title`.
  */
 function shortNames(name: string): string {
-  const all = name.split(', ').filter(Boolean);
+  const all = name.split(', ').filter(Boolean).map(baseNameJa);
   if (all.length <= 2) return all.join(', ');
   return `${all.slice(0, 2).join(', ')} +${all.length - 2}`;
 }

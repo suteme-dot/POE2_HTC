@@ -16,6 +16,10 @@ import type {
   TargetInput, AltTargetInput,
 } from './engineTypes.ts';
 import { t } from '../i18n/index.ts';
+import {
+  ORB_NAME, modName, modNameWithValues, modTextJa, omenName, termJa, termLabel, tierName,
+} from '../i18n/gameTerms.ts';
+import { currencyKey, stepOmenIds, type PricedStep } from '../../packages/optimizer/src/cost.ts';
 import { START_OVER } from './stateWords';
 
 // ── Labels ────────────────────────────────────────────────────────────────────
@@ -118,10 +122,17 @@ export function rollLabel(r: readonly number[] | undefined): string {
  */
 export function modTextAtTier(mod: EngineMod, tierDisplay: number): string {
   const tier = mod.tiers.find((t) => t.display === tierDisplay);
-  if (tier === undefined || tier.values.length === 0) return mod.text;
-  let i = 0;
-  return mod.text.replace(/#/g, () => tier.values[i++] ?? '#');
+  return modNameWithValues(mod.id, mod.text, tier?.values ?? []);
 }
+
+/** A mod's text for display: the Japanese where the term table has it, the English otherwise. */
+export const modLabel = (mod: Pick<EngineMod, 'text' | 'textJa'>): string => mod.textJa ?? mod.text;
+
+/** `textJa` for a mod, as an optional field: absent when the table has no Japanese for it. */
+const textJaOf = (id: string): { textJa?: string } => {
+  const ja = modTextJa(id);
+  return ja === undefined ? {} : { textJa: ja };
+};
 
 export function toEngineMod(data: PatchData, modId: string, type: 'prefix' | 'suffix'): EngineMod | null {
   const mod = data.mods.get(modId);
@@ -139,12 +150,14 @@ export function toEngineMod(data: PatchData, modId: string, type: 'prefix' | 'su
       const values = (t.ranges ?? []).map(rollLabel).filter((v) => v !== '');
       const range = values[0] ?? '';
       const suffix = range ? ` · ${range}` : '';
-      const label = isEssence ? essenceTierLabel(t.name, t.ilvl, suffix) : tierLabel(display, n, t.name, t.ilvl, suffix);
+      const label = isEssence
+        ? essenceTierLabel(termJa(t.name) ?? t.name, t.ilvl, suffix)
+        : tierLabel(display, n, tierName(mod.id, t.name), t.ilvl, suffix);
       return { display, name: t.name, ilvl: t.ilvl, label, range, values };
     })
     .sort((a, b) => a.display - b.display);
   return {
-    id: mod.id, text: mod.text ?? mod.id, type, family: mod.family,
+    id: mod.id, text: mod.text ?? mod.id, ...textJaOf(mod.id), type, family: mod.family,
     ...(mod.families && mod.families.length > 1 ? { families: mod.families } : {}),
     // A rune-pool modifier is `normal` to the engine and its own thing to a player: it is on offer
     // only because a rune is socketed, and the picker has to say so. `mod.rune` is the marker
@@ -232,7 +245,7 @@ export function addBlockedReason(data: PatchData, state: ItemState, mod: Mod): s
 
 /** Map an optimizer ParetoResult into the UI-shaped EngineResult (shared by from-white and from-item). */
 export function mapFrontier(data: PatchData, res: ParetoResult, poolAssumed = false): EngineResult {
-  const text = (id: string): string => data.mods.get(id)?.text ?? id;
+  const text = (id: string): string => modName(id, data.mods.get(id)?.text ?? id);
   const frontier: EnginePlan[] = res.frontier.map((plan) => {
     // A throwaway names no mod, so the step that removes it is labelled by the side it was rolled on.
     const throwaways = new Map(plan.steps.flatMap((s) =>
@@ -269,10 +282,10 @@ export function mapFrontier(data: PatchData, res: ParetoResult, poolAssumed = fa
         : constrainTo ? (constrainTo === 'prefix' ? ' + Sinistral' : ' + Dextral')
         : peOmen ? (peOmen === 'sinistral' ? ' + Sinistral' : ' + Dextral')
         : boss ? ` + Omen of the ${BOSS_LABEL[boss]}` : '';
-      const label = CURRENCY_LABEL[step.currency === 'throwaway' ? step.orb : step.currency]
+      const label = stepLabelJa(data, step) ?? (CURRENCY_LABEL[step.currency === 'throwaway' ? step.orb : step.currency]
         + (orb ? ORB_SUFFIX[orb] : '')
         + (essenceLevel && essenceLevel !== 'normal' ? ` (${essenceLevel})` : '')
-        + omen;
+        + omen);
       // Each step names what it acts on: alchemy supplies 4 mods, chaos swaps one for another, annul
       // removes one, everything else adds one.
       const target = step.currency === 'alchemy' ? step.adds.map(text).join(' + ')
@@ -340,7 +353,7 @@ function paretoOnDisplayed(plans: readonly EnginePlan[]): EnginePlan[] {
 
 /** Engine slot → UI slot: turns minTierIndex back into a 1-based display tier and a compact label. */
 function toEngineSlot(data: PatchData, slot: SlotChange): EngineSlot {
-  const text = (id: string): string => data.mods.get(id)?.text ?? id;
+  const text = (id: string): string => modName(id, data.mods.get(id)?.text ?? id);
   if (slot.kind === 'dropped') return { kind: 'dropped', text: text(slot.from), fromText: text(slot.from) };
   const mod = resolveMod(data, slot.modId);
   const n = mod.tiers.length;
@@ -353,7 +366,85 @@ function toEngineSlot(data: PatchData, slot: SlotChange): EngineSlot {
   return slot.kind === 'swapped' ? { ...kept, fromText: text(slot.from) } : kept;
 }
 
+// ── Japanese currency labels ─────────────────────────────────────────────────
+//
+// A step or move is named in Japanese from the FULL names of what it spends — the orb ("Greater Exalted
+// Orb") and each omen — because the term table holds item names, not the abbreviations the English labels
+// use ("Exalted (Greater) + Sinistral"). Which omens a step spends is read from `stepOmenIds`, the function
+// that prices them, so a label can never name an omen the price did not charge. Undefined while no term
+// table is installed (or one part has no name), and the English label is used.
+
+/** The name of what a priced step spends, before its omens: an orb, an Essence, or a Desecration. */
+function spendNameJa(step: PricedStep, essenceName?: string): string | undefined {
+  if (step.currency === 'essence' || step.currency === 'perfect-essence') {
+    const named = essenceName === undefined ? undefined : termJa(essenceName);
+    return named ?? termJa(step.currency === 'essence' ? 'Essence' : 'Perfect Essence');
+  }
+  if (step.currency === 'desecrate') {
+    const bone = termJa('Desecration');
+    return bone === undefined ? undefined : step.ancient ? `${bone} (${termJa('Ancient bone') ?? 'Ancient'})` : bone;
+  }
+  const orb = ORB_NAME[currencyKey(step)];
+  return orb === undefined ? undefined : termJa(orb);
+}
+
+/** "<what it spends> + <omen> + <omen>", in Japanese, or undefined. */
+function labelJa(step: PricedStep, essenceName?: string): string | undefined {
+  const head = spendNameJa(step, essenceName);
+  if (head === undefined) return undefined;
+  const omens = stepOmenIds(step).map((id) => termJa(omenName(id)) ?? omenName(id));
+  return [head, ...omens].join(' + ');
+}
+
+/** A route step's label in Japanese. An Essence step is named by the Essence it uses. */
+function stepLabelJa(data: PatchData, step: PlanStep): string | undefined {
+  const essenceName = step.currency === 'essence' ? (step.essenceTier === undefined ? undefined : data.mods.get(step.add)?.tiers[step.essenceTier]?.name)
+    : step.currency === 'perfect-essence' ? data.mods.get(step.add)?.tiers[0]?.name
+    : undefined;
+  return labelJa(step, essenceName);
+}
+
+/** A move of the true-cost policy as the priced step it spends — the omens and orb it buys. */
+function movePricedStep(action: McAction): PricedStep | undefined {
+  const omenOf = (side?: 'prefix' | 'suffix'): 'sinistral' | 'dextral' | undefined =>
+    side === 'prefix' ? 'sinistral' : side === 'suffix' ? 'dextral' : undefined;
+  switch (action.currency) {
+    case 'exalt': return { currency: 'exalt', tier: action.strength, ...(action.side ? { constrainTo: action.side } : {}) };
+    case 'annul': {
+      const omen = action.light ? 'light' : omenOf(action.side);
+      return { currency: 'annul', ...(omen ? { omen } : {}) };
+    }
+    case 'chaos': return { currency: 'chaos', ...(action.whittling ? { omen: 'whittling' } : {}) };
+    case 'desecrate': return {
+      currency: 'desecrate', ...(action.boss ? { boss: action.boss } : {}), ...(action.side ? { constrainTo: action.side } : {}),
+      ...(action.ancient ? { ancient: true } : {}), ...(action.echoes ? { echoes: true } : {}),
+    };
+    case 'perfect-essence': {
+      const omen = omenOf(action.side);
+      return { currency: 'perfect-essence', add: action.target, ...(omen ? { omen } : {}) };
+    }
+    case 'essence': return { currency: 'essence', add: action.target, essenceLevel: action.level };
+    case 'transmute': case 'augment': case 'regal': return { currency: action.currency, tier: action.strength };
+    default: return undefined;
+  }
+}
+
+/** A policy move's label in Japanese. */
+function actionLabelJa(data: PatchData, action: McAction): string | undefined {
+  if (action.currency === 'restart') return undefined;
+  const step = movePricedStep(action);
+  if (step === undefined) return undefined;
+  const essenceName = action.currency === 'essence' ? data.mods.get(action.target)?.tiers[action.tierIndex]?.name
+    : action.currency === 'perfect-essence' ? data.mods.get(action.target)?.tiers[0]?.name
+    : undefined;
+  return labelJa(step, essenceName);
+}
+
 function actionLabel(data: PatchData, action: McAction): string {
+  return actionLabelJa(data, action) ?? actionLabelEn(data, action);
+}
+
+function actionLabelEn(data: PatchData, action: McAction): string {
   if (action.currency === 'exalt') {
     const sideLabel = action.side === 'prefix' ? 'Sinistral' : action.side === 'suffix' ? 'Dextral' : null;
     const strengthLabel = action.strength === 'base' ? null : action.strength === 'greater' ? 'Greater' : 'Perfect';
@@ -414,7 +505,7 @@ const omenLabel = (id: string): string => id.replace(/^Omenof/, 'Omen of ').repl
 
 /** A filled position named: the texts of the ids that could be filling it, joined with "or". */
 const positionLabel = (data: PatchData, ids: readonly string[]): string =>
-  ids.map((id) => data.mods.get(id)?.text ?? id).join(' or ');
+  ids.map((id) => modName(id, data.mods.get(id)?.text ?? id)).join(' or ');
 
 /** How a result's states name a position — every label a state gets goes through one of these. */
 type PositionNamer = (ids: readonly string[]) => string;
@@ -589,7 +680,7 @@ export function mapMarkov(
     ...(uses ? {
       uses: uses.uses.map((u) => ({
         key: u.key, kind: u.kind, count: u.count, price: u.price,
-        label: u.action ? actionLabel(data, u.action) : omenLabel(u.key),
+        label: u.action ? actionLabel(data, u.action) : termLabel(omenLabel(u.key)),
       })),
       restarts: uses.restarts,
     } : {}),

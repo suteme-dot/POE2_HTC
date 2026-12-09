@@ -5,7 +5,7 @@ import {
   type CurrencyAction, type EngineMod, type ExistingItem, type loadEngine,
 } from '../../lib/engine';
 import { exactExalts, formatChance, formatCost, type Rates } from '../../lib/currency';
-import { modSourceLabel } from '../../lib/engineMap';
+import { modSourceLabel, modLabel } from '../../lib/engineMap';
 import { t } from '../../i18n/index.ts';
 import { tx } from '../../i18n/tx.ts';
 
@@ -85,7 +85,7 @@ const QuickCurrencyCheck: React.FC<{
               <option value="">{t('— none —')}</option>
               {addable.map((m) => (
                 <option key={m.id} value={m.id}>
-                  {m.type === 'prefix' ? t('P') : t('S')} · {m.text}{modSourceLabel(m.source)}
+                  {m.type === 'prefix' ? t('P') : t('S')} · {modLabel(m)}{modSourceLabel(m.source)}
                 </option>
               ))}
             </select>
@@ -94,7 +94,7 @@ const QuickCurrencyCheck: React.FC<{
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('Mod to sacrifice (Chaos / Annul)')}</span>
             <select className={`${selectCls} min-w-72`} value={removeModId ?? ''} onChange={(e) => setRemovePick(e.target.value || null)}>
               <option value="">{t('— none —')}</option>
-              {itemMods.map((m) => <option key={m.id} value={m.id}>{m.type === 'prefix' ? t('P') : t('S')} · {m.text}</option>)}
+              {itemMods.map((m) => <option key={m.id} value={m.id}>{m.type === 'prefix' ? t('P') : t('S')} · {modLabel(m)}</option>)}
             </select>
           </label>
         </div>

@@ -1,3 +1,4 @@
+import { modName } from '../i18n/gameTerms.ts';
 import type { PatchData } from '../../packages/engine/src/types.ts';
 import { familiesOf } from '../../packages/engine/src/pool.ts';
 import { runeRoute } from '../../packages/engine/src/runeConvert.ts';
@@ -243,7 +244,7 @@ export function readGear(data: PatchData, it: StreamerItem): GearReading {
   for (const m of it.mods) copies.set(m.modId, (copies.get(m.modId) ?? 0) + 1);
 
   const substitute = new Map<string, readonly (readonly string[])[]>();
-  const textOf = (id: string): string => data.mods.get(id)?.text ?? id;
+  const textOf = (id: string): string => modName(id, data.mods.get(id)?.text ?? id);
   let rune: GearReading['rune'];
   if (base) {
     for (const [modId, n] of copies) {

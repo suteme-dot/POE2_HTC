@@ -752,7 +752,7 @@ describe('EngineLab — a free slot', () => {
     await user.click(addButton('Normal Prefix'));
     await user.click(anyRow('suffix'));
     expect(screen.getByText(/はこれを使いません/)).toBeInTheDocument();
-    expect(screen.getByText(/Exalt/)).toBeInTheDocument();
+    expect(screen.getByText(/^高貴なオーブ$/)).toBeInTheDocument();
   });
 
   /**

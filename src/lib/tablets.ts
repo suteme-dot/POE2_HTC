@@ -6,6 +6,7 @@
 // costs and how often a watched modifier turns up on the way are the solver's answers (`solve.ts`), and
 // this file never guesses at them.
 
+import { baseJa, modName, modTextJa, termJa } from '../i18n/gameTerms.ts';
 import type { CostLine } from './profit';
 import type { PatchData } from '../../packages/engine/src/types.ts';
 import { TABLET_CATEGORY } from '../../packages/engine/src/types.ts';
@@ -33,7 +34,9 @@ export const THIN_EVIDENCE = 100;
 
 export interface TabletMod {
   readonly id: string;
+  /** English: searching and the trade site read this. The screen shows `textJa` where there is one. */
   readonly text: string;
+  readonly textJa?: string;
   readonly side: 'prefix' | 'suffix';
   /** Share of the rolls that land on this side — `weight / the side's total`. */
   readonly share: number;
@@ -43,7 +46,9 @@ export interface TabletMod {
 
 export interface TabletBase {
   readonly id: string;
+  /** English: the trade site searches by it. The screen shows `nameJa` where there is one. */
   readonly name: string;
+  readonly nameJa?: string;
   readonly prefixes: readonly TabletMod[];
   readonly suffixes: readonly TabletMod[];
 }
@@ -60,12 +65,17 @@ export function listTablets(data: PatchData): TabletBase[] {
         return ids
           .map((id): TabletMod => {
             const mod = resolveMod(data, id);
-            return { id, text: mod.text ?? id, side: type, share: mod.tiers[0]!.weight / total, seen: seenOf(id) };
+            const ja = modTextJa(id);
+            return {
+              id, text: mod.text ?? id, ...(ja === undefined ? {} : { textJa: ja }),
+              side: type, share: mod.tiers[0]!.weight / total, seen: seenOf(id),
+            };
           })
           .sort((x, y) => y.share - x.share);
       };
+      const nameJa = baseJa(b.name);
       return {
-        id: b.id, name: b.name,
+        id: b.id, name: b.name, ...(nameJa === undefined ? {} : { nameJa }),
         prefixes: side(b.pools.normal.prefixes, 'prefix'),
         suffixes: side(b.pools.normal.suffixes, 'suffix'),
       };
@@ -85,7 +95,7 @@ export function ruledOutBy(data: PatchData, chosen: readonly string[]): Map<stri
     for (const other of data.mods.keys()) {
       if (other === id || !other.startsWith('Tablets/') || out.has(other)) continue;
       if (familiesOf(resolveMod(data, other)).some((f) => fams.has(f))) {
-        out.set(other, `a tablet holds one of these at a time — you picked “${resolveMod(data, id).text ?? id}”`);
+        out.set(other, t('a tablet holds one of these at a time — you picked “{v}”', { v: modName(id, resolveMod(data, id).text ?? id) }));
       }
     }
   }
@@ -244,13 +254,29 @@ const MOVE_NAMES: Record<string, [string, string]> = {
   annul: ['Annulment Orb', 'Annulment Orbs'],
 };
 
+/** The full item name of each orb a tablet plan plays, for the Japanese name (no plural in Japanese). */
+const MOVE_ORB: Record<string, string> = {
+  transmute: 'Orb of Transmutation', augment: 'Orb of Augmentation', regal: 'Regal Orb',
+  exalt: 'Exalted Orb', chaos: 'Chaos Orb', annul: 'Orb of Annulment',
+};
+
+/** A move's name for `count` of it: the start's own words, the Japanese orb name, or the English. */
+function moveName(key: string, count: number, start: StartKind): string {
+  const one = Math.abs(count - 1) < 0.05;
+  if (key === 'restart') return START_NAMES[start][one ? 0 : 1];
+  const orb = MOVE_ORB[key];
+  const ja = orb === undefined ? undefined : termJa(orb);
+  if (ja !== undefined) return ja;
+  return (MOVE_NAMES[key] ?? [key, key])[one ? 0 : 1];
+}
+
 /** Name the plan's strategy from the moves it plays per craft (`ReplayResult.movesPerCraft`). */
 export function summarizePlan(moves: Readonly<Record<string, number>>, start: StartKind = 'plain'): PlanSummary {
   // Every craft starts from one tablet — plain, or the Magic one it is planned from; each restart is another.
   const counts = { ...moves, restart: (moves['restart'] ?? 0) + 1 };
   const uses = Object.entries(counts)
     .filter(([, n]) => n >= 0.05)
-    .map(([k, n]) => ({ name: ((k === 'restart' ? START_NAMES[start] : MOVE_NAMES[k]) ?? [k, k])[Math.abs(n - 1) < 0.05 ? 0 : 1], perCraft: n }))
+    .map(([k, n]) => ({ name: moveName(k, n, start), perCraft: n }))
     .sort((a, b) => b.perCraft - a.perCraft);
   const fresh = (moves['restart'] ?? 0) >= 1;
   const chaos = (moves['chaos'] ?? 0) >= 1;
@@ -270,10 +296,8 @@ export function spendBreakdown(
   moves: Readonly<Record<string, number>>, plainCost: number, meanCost: number,
   priceOf: (currency: string) => number | undefined, start: StartKind = 'plain',
 ): CostLine[] {
-  const line = (key: string, count: number, each: number): CostLine => {
-    const [one, many] = (key === 'restart' ? START_NAMES[start] : MOVE_NAMES[key]) ?? [key, key];
-    return { name: Math.abs(count - 1) < 0.05 ? one : many, count, each, total: count * each };
-  };
+  const line = (key: string, count: number, each: number): CostLine =>
+    ({ name: moveName(key, count, start), count, each, total: count * each });
   const lines: CostLine[] = [{ ...line('restart', 1 + (moves['restart'] ?? 0) + (moves['sell'] ?? 0), plainCost), plain: true }];
   for (const key of ['transmute', 'augment', 'regal', 'exalt', 'chaos', 'annul']) {
     const n = moves[key] ?? 0;

@@ -147,6 +147,14 @@ export const modWords = (text: string): string => text.split('\n')
   .map((l) => l.replace(/\+#%? to /g, '+').replace(/(#|\d+) to # /g, '').replace(/#%? /g, '').trim())
   .join(' and ');
 
+/**
+ * The same for a Japanese modifier text: "#から#の物理ダメージを追加する" → "物理ダメージを追加する",
+ * "物理ダメージが#%増加する" → "物理ダメージが増加する", "命中力 +#" → "命中力". Lines joined with "、".
+ */
+export const modWordsJa = (text: string): string => text.split('\n')
+  .map((l) => l.replace(/#から#の?/g, '').replace(/\s*[+-]?#%?/g, '').trim())
+  .join('、');
+
 /** An inclusive range of whole numbers. */
 type Range = { readonly from: number; readonly to: number };
 

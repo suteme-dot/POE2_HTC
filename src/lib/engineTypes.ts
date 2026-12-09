@@ -31,7 +31,10 @@ export interface EngineTier {
 
 export interface EngineMod {
   readonly id: string;
+  /** The English text. Searching, trade links and pastes read this; the screen shows `modLabel`. */
   readonly text: string;
+  /** The Japanese text, when the term table has it (src/i18n/gameTerms.ts). Display only. */
+  readonly textJa?: string;
   readonly type: 'prefix' | 'suffix';
   /** Primary family-exclusion group — an item may hold at most one mod per family. */
   readonly family: string;

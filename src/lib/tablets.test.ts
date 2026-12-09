@@ -43,7 +43,7 @@ describe('what one pick rules out', () => {
   it('rules out the same family on the OTHER side — the three tablet pairs', () => {
     const out = ruledOutBy(data, ['Tablets/MapAdditionalEssence']);
     expect(out.has('Tablets/MapAdditionalEssenceChance')).toBe(true);
-    expect(out.get('Tablets/MapAdditionalEssenceChance')).toMatch(/one of these at a time/);
+    expect(out.get('Tablets/MapAdditionalEssenceChance')).toMatch(/このうち1つしか付けられません/);
     expect(out.has('Tablets/MapDroppedGoldIncrease')).toBe(false);
   });
 

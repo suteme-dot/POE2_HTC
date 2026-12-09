@@ -183,7 +183,7 @@ const TabletsTab: React.FC = () => {
               // A solve still running is for the tablet being left: stop it, as its Cancel button would.
               onClick={() => { runner.cancel(); setTabletId(t.id); setChosen([]); setSolved(null); }}
             >
-              {t.name}
+              {t.nameJa ?? t.name}
             </button>
           ))}
         </div>
@@ -234,8 +234,8 @@ const TabletsTab: React.FC = () => {
               rel="noopener noreferrer"
               className={cn('rounded border border-border px-2 py-1 text-xs hover:border-primary/60 hover:text-foreground', FOCUS)}
               title={startKind === 'plain'
-                ? t('Opens the trade site: Normal {v0}s with all 10 uses, instant buyout, cheapest first', { v0: tablet.name })
-                : t('Opens the trade site: Magic {v0}s holding only a {startKind}, all 10 uses, instant buyout, cheapest first', { v0: tablet.name, startKind: startKind })}
+                ? t('Opens the trade site: Normal {v0}s with all 10 uses, instant buyout, cheapest first', { v0: tablet.nameJa ?? tablet.name })
+                : t('Opens the trade site: Magic {v0}s holding only a {startKind}, all 10 uses, instant buyout, cheapest first', { v0: tablet.nameJa ?? tablet.name, startKind: startKind })}
             >
               {startKind === 'plain' ? t('Find a plain one on trade') : t('Find one on trade')}
             </a>

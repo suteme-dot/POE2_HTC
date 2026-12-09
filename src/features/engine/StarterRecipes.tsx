@@ -1,6 +1,7 @@
 import React, { useId, useState } from 'react';
 import { cn } from '../../lib/utils';
-import { STARTER_RECIPES, modWords, targetsAt, type StarterRecipe } from '../../lib/starterRecipes';
+import { STARTER_RECIPES, modWords, modWordsJa, targetsAt, type StarterRecipe } from '../../lib/starterRecipes';
+import { modTextJa } from '../../i18n/gameTerms.ts';
 import { STOP_LINE } from '../../lib/foundUses';
 import { FOCUS_RING, selectCls } from './ui';
 import type { LabCraft } from './useLabCraft';
@@ -58,7 +59,10 @@ const StarterRecipes: React.FC<{ lab: LabCraft }> = ({ lab }) => {
   const n = Number(shown);
   const level = shown.trim() !== '' && Number.isInteger(n) && n >= 1 && n <= 100 ? n : null;
   const data = lab.data;
-  const words = (id: string): string => modWords(data?.mods.get(id)?.text ?? id);
+  const words = (id: string): string => {
+    const ja = modTextJa(id);
+    return ja === undefined ? modWords(data?.mods.get(id)?.text ?? id) : modWordsJa(ja);
+  };
 
   return (
     <div className="space-y-3">
@@ -130,7 +134,7 @@ const StarterRecipes: React.FC<{ lab: LabCraft }> = ({ lab }) => {
                   {' '}
                   <span className="block text-[11px] text-muted-foreground">
                     {i > 0 && t('and ')}
-                    {s.modIds.length === 1 ? s.words : <>{i > 0 ? t('any') : t('Any')} {t('one of:')} {s.modIds.map(words).join(' · ')}</>}
+                    {s.modIds.length === 1 ? (modTextJa(s.modIds[0]!) === undefined ? s.words : words(s.modIds[0]!)) : <>{i > 0 ? t('any') : t('Any')} {t('one of:')} {s.modIds.map(words).join(' · ')}</>}
                   </span>
                 </React.Fragment>
               ))}

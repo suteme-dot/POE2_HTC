@@ -38,7 +38,9 @@ async function waitForReady(page: Page) {
  * precondition rather than on anything it meant to check.
  */
 async function addFirstMod(page: Page, within?: Locator) {
-  const add = (within ?? page.locator('body')).getByRole('button', { name: /を追加/ }).first();
+  // Anchored at the end: a Japanese modifier text can itself end in "を追加する" ("物理ダメージを追加する"),
+  // so an unanchored match also hits a starter recipe that names one.
+  const add = (within ?? page.locator('body')).getByRole('button', { name: /\sを追加$/ }).first();
   await expect(add).toBeVisible();
   await add.click();
 }
@@ -188,7 +190,7 @@ test('2e — a starter recipe loads at the typed item level and reads as what yo
   await expect(page.getByRole('button', { name: 'サフィックスを空けておくのをやめる' }).first()).toBeVisible();
   const uses = page.getByRole('list', { name: '使用するもの' });
   await expect(uses).toBeVisible({ timeout: 60_000 });
-  await expect(uses.getByText('Orb of Transmutation')).toBeVisible();
+  await expect(uses.getByText('変成のオーブ')).toBeVisible();
   await expect(uses.getByText('ベースの数（最初の1つを含む）')).toBeVisible();
   // Counted, never priced: no cost in a currency anywhere, and no true-cost card.
   await expect(page.getByText('真の期待コスト')).toHaveCount(0);
@@ -274,8 +276,8 @@ test('4b — a share link on a base other than the default keeps its targets', a
   await page.goto('/');
   await waitForReady(page);
 
-  await page.getByRole('combobox', { name: /^ベース$/ }).selectOption({ label: 'Bows' });
-  await page.getByRole('button', { name: /を追加/ }).first().click();
+  await page.getByRole('combobox', { name: /^ベース$/ }).selectOption({ label: '弓 (Bows)' });
+  await page.getByRole('button', { name: /\sを追加$/ }).first().click();
   const target = await page.getByRole('button', { name: /ターゲットから/ }).first().getAttribute('aria-label');
   expect(target, 'a target was actually added on the non-default base').toBeTruthy();
 

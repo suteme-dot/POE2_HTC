@@ -1,4 +1,5 @@
 import React from 'react';
+import { modLabel } from '../../lib/engineMap';
 import type { EngineMod } from '../../lib/engine';
 import { AnyModRow } from './FreeSlots';
 import { selectCls } from './ui';
@@ -75,7 +76,7 @@ const ModColumn: React.FC<ModColumnProps> = ({
             className={`flex items-center gap-1.5 px-2 py-1 ${disabled ? 'opacity-40' : ''}`}
             title={disabled ? reason : m.id}
           >
-            <span className="flex-1 min-w-0 truncate text-sm">{m.text}</span>
+            <span className="flex-1 min-w-0 truncate text-sm" title={m.textJa === undefined ? undefined : m.text}>{modLabel(m)}</span>
             {isEssence && <span className="shrink-0 rounded bg-purple-500/15 px-1 text-[10px] text-purple-600 dark:text-purple-300">{t('ess')}</span>}
             {isPerfect && <span className="shrink-0 rounded bg-fuchsia-500/15 px-1 text-[10px] text-fuchsia-600 dark:text-fuchsia-300">{t('perf')}</span>}
             {isAlloy && <span className="shrink-0 rounded bg-amber-500/15 px-1 text-[10px] text-amber-600 dark:text-amber-300">{t('alloy')}</span>}
@@ -87,7 +88,7 @@ const ModColumn: React.FC<ModColumnProps> = ({
               disabled={disabled}
               onChange={(e) => onPickTier(m.id, Number(e.target.value))}
               // "T1 · 165–179" means nothing without knowing which mod it belongs to.
-              aria-label={(isEssence ? t('Essence level for {mod}', { mod: m.text }) : t('Target tier for {mod}', { mod: m.text }))}
+              aria-label={(isEssence ? t('Essence level for {mod}', { mod: modLabel(m) }) : t('Target tier for {mod}', { mod: modLabel(m) }))}
               {...(reasonId ? { 'aria-describedby': reasonId } : {})}
             >
               {m.tiers.map((ti) => <option key={ti.display} value={ti.display}>{tierOption(m, ti)}</option>)}
@@ -96,7 +97,7 @@ const ModColumn: React.FC<ModColumnProps> = ({
               onClick={() => onAdd(m, tier)}
               disabled={disabled}
               className="shrink-0 grid h-7 w-7 place-items-center rounded-md border border-border text-lg leading-none hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed"
-              aria-label={t('Add {v0} at {v1}', { v0: m.text, v1: tierOption(m, m.tiers.find((x) => x.display === tier) ?? m.tiers[0]!) })}
+              aria-label={t('Add {v0} at {v1}', { v0: modLabel(m), v1: tierOption(m, m.tiers.find((x) => x.display === tier) ?? m.tiers[0]!) })}
               {...(reasonId ? { 'aria-describedby': reasonId } : {})}
             >
               <span aria-hidden="true">+</span>

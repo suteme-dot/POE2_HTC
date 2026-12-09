@@ -1,3 +1,4 @@
+import { matchesSearch } from '../../i18n/gameTerms.ts';
 import { useEffect, useMemo, useState } from 'react';
 import {
   listBases, listMods, listPerfectEssences, listDesecrated, priceBasis, modFamilies, isRollable,
@@ -264,7 +265,7 @@ export function useItemCraft() {
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     const pick = (list: readonly EngineMod[]) =>
-      (q ? list.filter((m) => m.text.toLowerCase().includes(q)) : list).filter((m) => !onItem.has(m.id));
+      (q ? list.filter((m) => matchesSearch(q, m.text, m.textJa)) : list).filter((m) => !onItem.has(m.id));
     return { prefixes: pick(pool.prefixes), suffixes: pick(pool.suffixes) };
   }, [pool, search, onItem]);
 

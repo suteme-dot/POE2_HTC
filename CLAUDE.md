@@ -133,6 +133,9 @@ npm run lint && npm run type-check && npm run type-check:engine && npm run type-
 - An `aria-label` replaces the visible label, so it must contain the visible words.
 - `vercel.json` takes no comments (its schema rejects unknown keys). The CSP is a response header there,
   never a `<meta>` tag.
+- **Japanese game-term names (this fork) are display only.** They come from `data/i18n/ja/` (PoE2DB, never
+  edited here) through `src/i18n/gameTerms.ts`, installed by `loadEngine`; nothing under `packages/`, no
+  price key, trade link or paste ever reads them. A name the tables lack stays English.
 - **Prices come from poe.ninja**, never poe2db. **The trade site is links only**: `tradeUrl` builds a
   search the player opens; nothing fetches pathofexile.com (GGG ToS §7(c)/(f)).
 - **Secrets**: the app's Sentry DSN (`VITE_SENTRY_DSN`) is public by design. The feedback inbox's

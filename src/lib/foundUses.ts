@@ -9,6 +9,7 @@
 import sheet from '../../data/found/prices.json';
 import type { EngineUse } from './engineTypes.ts';
 import { t } from '../i18n/index.ts';
+import { termJa } from '../i18n/gameTerms.ts';
 
 /**
  * The found sheet's own names for its orbs ("Orb of Transmutation"), by sheet key. Its Essence entries
@@ -17,8 +18,10 @@ import { t } from '../i18n/index.ts';
 const NAMES: Readonly<Record<string, string>> = sheet.names;
 
 /** A currency as a player knows it: the sheet's name for an orb, the route's for an Essence ("Lesser Essence of Abrasion"). */
-export const currencyName = (u: Pick<EngineUse, 'key' | 'label'>): string =>
-  (u.key.startsWith('essence') ? undefined : NAMES[u.key]) ?? u.label;
+export const currencyName = (u: Pick<EngineUse, 'key' | 'label'>): string => {
+  const en = u.key.startsWith('essence') ? undefined : NAMES[u.key];
+  return en === undefined ? u.label : termJa(en) ?? en;
+};
 
 /**
  * An average count in words. At one or more, or close enough that one craft in two or fewer shares it:

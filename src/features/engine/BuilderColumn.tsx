@@ -1,4 +1,5 @@
 import React from 'react';
+import { modLabel } from '../../lib/engineMap';
 import { modFamilies, type EngineMod } from '../../lib/engine';
 import { FOCUS_RING } from './ui';
 import { t } from '../../i18n/index.ts';
@@ -35,11 +36,11 @@ const BuilderColumn: React.FC<BuilderColumnProps> = ({ title, list, count, cap, 
             onClick={() => onAdd(m)}
             disabled={disabled}
             className={`flex w-full items-center gap-2 text-left px-2 py-1.5 text-sm hover:bg-accent ${FOCUS_RING} disabled:opacity-40 disabled:hover:bg-transparent disabled:cursor-not-allowed`}
-            aria-label={t('Add {v0} to your item', { v0: m.text })}
+            aria-label={t('Add {v0} to your item', { v0: modLabel(m) })}
             {...(reasonId ? { 'aria-describedby': reasonId } : {})}
             title={reason || (m.source === 'desecrated' ? t('Add this desecrated mod to your item (occupies a slot; Omen of Light can target it)') : t('Add to your item'))}
           >
-            <span className="flex-1 min-w-0 truncate">{m.text}</span>
+            <span className="flex-1 min-w-0 truncate" title={m.textJa === undefined ? undefined : m.text}>{modLabel(m)}</span>
             {m.source === 'desecrated' && <span className="shrink-0 rounded bg-rose-500/15 px-1 text-[10px] text-rose-600 dark:text-rose-300">{t('desecrated')}</span>}
             {famTaken && <span className="shrink-0 text-[10px] text-muted-foreground">{t('family in use')}</span>}
             {reasonId && <span id={reasonId} className="sr-only">{reason}</span>}

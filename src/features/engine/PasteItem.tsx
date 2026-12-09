@@ -178,6 +178,10 @@ const PasteItem: React.FC<{
           <p className="text-[11px] text-muted-foreground">
             {i18nT('Hover the item in game and press')} <strong>{i18nT('Ctrl+C')}</strong>{i18nT(', then paste it below.')}{' '}
             <strong>{i18nT('Ctrl+Alt+C')}</strong> {i18nT('is better if you can: it includes each modifier’s tier and whether it’s a prefix or a suffix, which saves you answering that here.')}</p>
+          {/* The reader (pasteItem.ts) matches the game's ENGLISH item text; a copy from another client
+              language reads as no item at all, so the player is told before they try. */}
+          <p className="text-[11px] text-amber-300">
+            {i18nT('Copy the item from the game running in English. Text copied from the Japanese client cannot be read.')}</p>
           <label htmlFor={inputId} className="sr-only">{i18nT('Paste your item’s text from the game')}</label>
           <textarea
             id={inputId}

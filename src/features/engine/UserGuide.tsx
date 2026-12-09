@@ -156,6 +156,10 @@ const UserGuide: React.FC = () => {
             <span className="text-xs text-muted-foreground">
               {tx("— something wrong? Use <0>🐛</0> Report a problem, up top.", [<span key="0" aria-hidden="true">{null}</span>])}</span>
           </div>
+          {/* The Japanese game terms are PoE2DB's (data/i18n/ja/README.md), shared under CC BY-NC-SA 3.0,
+              which asks for the credit wherever they are shown. */}
+          <p className="text-[11px] text-muted-foreground">
+            {t('Japanese names of modifiers, bases and currencies: PoE2DB (poe2db.tw), CC BY-NC-SA 3.0. A name it has no Japanese for is shown in English.')}</p>
         </div>
       )}
     </div>

@@ -2,7 +2,7 @@ import React from 'react';
 import { Card } from '../../components/ui/card';
 import { Badge } from '../../components/ui/badge';
 import { Button } from '../../components/ui/button';
-import { modTextAtTier } from '../../lib/engineMap';
+import { modTextAtTier, modLabel } from '../../lib/engineMap';
 import { importToItem } from '../../lib/importItem';
 import BaseSelect from './BaseSelect';
 import RunePicker from './RunePicker';
@@ -99,7 +99,7 @@ const YourItemCard: React.FC<{ it: ItemCraft }> = ({ it }) => {
                     className="h-6 rounded border border-input bg-background px-1 text-[11px]"
                     value={heldTier.get(m.id) ?? 1}
                     onChange={(e) => patchItemMod(m.id, Number(e.target.value))}
-                    aria-label={t('Tier this mod is rolled at: {v0}', { v0: m.text })}
+                    aria-label={t('Tier this mod is rolled at: {v0}', { v0: modLabel(m) })}
                     title={t('The tier this mod is actually rolled at')}
                   >
                     {m.tiers.map((ti) => <option key={ti.display} value={ti.display}>{ti.label}</option>)}
@@ -109,7 +109,7 @@ const YourItemCard: React.FC<{ it: ItemCraft }> = ({ it }) => {
                   <button
                     onClick={() => toggleFractured(m.id)}
                     aria-pressed={isFractured}
-                    aria-label={t('Fractured (locked on the item): {v0}', { v0: m.text })}
+                    aria-label={t('Fractured (locked on the item): {v0}', { v0: modLabel(m) })}
                     className={`px-0.5 ${FOCUS_RING} ${isFractured ? 'text-amber-500' : 'text-muted-foreground hover:text-amber-500'}`}
                     title={isFractured ? t('Fractured (locked) — click to unlock') : t('Mark fractured: locked on the item, can’t be removed')}
                   >
@@ -119,7 +119,7 @@ const YourItemCard: React.FC<{ it: ItemCraft }> = ({ it }) => {
                     <button
                       onClick={() => toggleDesecrated(m.id)}
                       aria-pressed={isDesecrated}
-                      aria-label={t('Placed by a Desecration: {v0}', { v0: m.text })}
+                      aria-label={t('Placed by a Desecration: {v0}', { v0: modLabel(m) })}
                       className={`px-0.5 ${FOCUS_RING} ${isDesecrated ? 'text-rose-500' : 'text-muted-foreground hover:text-rose-500'}`}
                       title={isDesecrated
                         ? t('Placed by a Desecration — click to unmark')
@@ -131,7 +131,7 @@ const YourItemCard: React.FC<{ it: ItemCraft }> = ({ it }) => {
                   <button
                     onClick={() => dropItemMod(m.id)}
                     className={`text-muted-foreground hover:text-destructive ${FOCUS_RING}`}
-                    aria-label={t('Remove {v0} from your item', { v0: m.text })}
+                    aria-label={t('Remove {v0} from your item', { v0: modLabel(m) })}
                     title={t('Remove from item')}
                   >
                     <span aria-hidden="true">✕</span>

@@ -59,7 +59,16 @@ import {
 import modsUrl from '../../data/patches/0.5.0/mods.json?url';
 import basesUrl from '../../data/patches/0.5.0/base_items.json?url';
 import pricesUrl from '../../data/patches/0.5.0/prices.json?url';
+// The Japanese names of game terms, display only (src/i18n/gameTerms.ts). Separate assets, so the
+// patch data and its hashes are untouched by them.
+import jaModsUrl from '../../data/i18n/ja/mods.json?url';
+import jaBasesUrl from '../../data/i18n/ja/bases.json?url';
+import jaCurrenciesUrl from '../../data/i18n/ja/currencies.json?url';
 import { t } from '../i18n/index.ts';
+import {
+  gameTermsFromFiles, installGameTerms, modName, modTextJa, termJa, termLabel,
+  type BasesTermFile, type CurrenciesTermFile, type ModsTermFile,
+} from '../i18n/gameTerms.ts';
 
 // Re-export the UI-shaped types so components keep importing them from '../../lib/engine'.
 export { modFamilies, isRollable } from './engineTypes.ts';
@@ -109,10 +118,28 @@ async function jsonOf<T>(res: Response, what: string): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+/**
+ * Load the Japanese game-term tables and install them. Never fails the engine: a table that does not
+ * load leaves every name in English, which is what the tables' own rule says for a missing name.
+ */
+async function loadGameTerms(): Promise<void> {
+  try {
+    const [mods, bases, currencies] = await Promise.all([
+      fetch(jaModsUrl).then((r) => jsonOf<ModsTermFile>(r, 'the Japanese mod names')),
+      fetch(jaBasesUrl).then((r) => jsonOf<BasesTermFile>(r, 'the Japanese base names')),
+      fetch(jaCurrenciesUrl).then((r) => jsonOf<CurrenciesTermFile>(r, 'the Japanese currency names')),
+    ]);
+    installGameTerms(gameTermsFromFiles(mods, bases, currencies));
+  } catch (err) {
+    if (import.meta.env.DEV) console.warn('[i18n] game-term tables not loaded; names stay English', err);
+  }
+}
+
 /** Load and index the patch snapshot once; subsequent calls reuse the same promise. */
 export function loadEngine(): Promise<Engine> {
   if (!cache) {
     cache = (async () => {
+      const terms = loadGameTerms();
       // `mods.json` is the biggest asset the app fetches and its download would otherwise not START
       // until this function runs —
       // after the JS bundle has been fetched and parsed. The build injects a tiny head script that
@@ -129,6 +156,7 @@ export function loadEngine(): Promise<Engine> {
         fetch(basesUrl).then((r) => jsonOf<BasesFile>(r, 'the base-item data')),
         fetch(pricesUrl).then((r) => jsonOf<PricesFile>(r, 'the price sheet')),
       ]);
+      await terms;
       return { data: indexPatch(mods, bases), prices: indexPrices(prices) };
     })();
     // A FAILED load must not be memoised. It was: one dropped request left `cache` holding a rejected
@@ -175,6 +203,12 @@ export function priceBasis(eng: { prices: Prices }): EnginePriceBasis {
 
 // ── Listing ───────────────────────────────────────────────────────────────────
 
+/** `textJa` for a mod, as an optional field: absent when the term table has no Japanese for it. */
+const textJaOf = (id: string): { textJa?: string } => {
+  const ja = modTextJa(id);
+  return ja === undefined ? {} : { textJa: ja };
+};
+
 /** All craftable bases, sorted by display name. */
 export function listBases(data: PatchData): EngineBase[] {
   return [...data.bases.values()]
@@ -205,7 +239,7 @@ export function listMods(data: PatchData, baseId: string, runes: readonly string
   const base = withRunes(raw, runes);
   const map = (ids: readonly string[], type: 'prefix' | 'suffix'): EngineMod[] =>
     ids.map((id) => toEngineMod(data, id, type)).filter((m): m is EngineMod => m !== null);
-  const byText = (a: EngineMod, b: EngineMod) => a.text.localeCompare(b.text);
+  const byText = (a: EngineMod, b: EngineMod) => (a.textJa ?? a.text).localeCompare(b.textJa ?? b.text);
   return {
     prefixes: [...map(base.pools.normal.prefixes, 'prefix'), ...map(base.pools.essence.prefixes, 'prefix')].sort(byText),
     suffixes: [...map(base.pools.normal.suffixes, 'suffix'), ...map(base.pools.essence.suffixes, 'suffix')].sort(byText),
@@ -228,14 +262,14 @@ export function listPerfectEssences(data: PatchData, baseId: string): EngineMod[
       const values = (tier.ranges ?? []).map(rollLabel).filter((v) => v !== '');
       const range = values[0] ?? '';
       return [{
-        id: mod.id, text: mod.text ?? mod.id, type, family: mod.family,
+        id: mod.id, text: mod.text ?? mod.id, ...textJaOf(mod.id), type, family: mod.family,
         ...(mod.families && mod.families.length > 1 ? { families: mod.families } : {}),
         source: mod.alloy === true ? 'alloy' : 'perfect',
-        tiers: [{ display: 1, name: tier.name, ilvl: tier.ilvl, label: t('{v0} · ilvl {v1}{v2}', { v0: tier.name, v1: tier.ilvl, v2: range ? ` · ${range}` : '' }), range, values }],
+        tiers: [{ display: 1, name: tier.name, ilvl: tier.ilvl, label: t('{v0} · ilvl {v1}{v2}', { v0: termJa(tier.name) ?? tier.name, v1: tier.ilvl, v2: range ? ` · ${range}` : '' }), range, values }],
       }];
     });
   return [...build(base.pools.essence.prefixes, 'prefix'), ...build(base.pools.essence.suffixes, 'suffix')]
-    .sort((a, b) => a.text.localeCompare(b.text));
+    .sort((a, b) => (a.textJa ?? a.text).localeCompare(b.textJa ?? b.text));
 }
 
 /**
@@ -255,14 +289,14 @@ export function listDesecrated(data: PatchData, baseId: string): EngineMod[] {
       const values = (tier.ranges ?? []).map(rollLabel).filter((v) => v !== '');
       const range = values[0] ?? '';
       return [{
-        id: mod.id, text: mod.text ?? mod.id, type, family: mod.family,
+        id: mod.id, text: mod.text ?? mod.id, ...textJaOf(mod.id), type, family: mod.family,
         ...(mod.families && mod.families.length > 1 ? { families: mod.families } : {}),
         source: 'desecrated',
         tiers: [{ display: 1, name: tier.name, ilvl: tier.ilvl, label: t('desecrated · ilvl {v0}{v1}', { v0: tier.ilvl, v1: range ? ` · ${range}` : '' }), range, values }],
       }];
     });
   return [...build(base.pools.desecrated.prefixes, 'prefix'), ...build(base.pools.desecrated.suffixes, 'suffix')]
-    .sort((a, b) => a.text.localeCompare(b.text));
+    .sort((a, b) => (a.textJa ?? a.text).localeCompare(b.textJa ?? b.text));
 }
 
 // ── Compute ───────────────────────────────────────────────────────────────────
@@ -491,13 +525,13 @@ function desecrationRows(data: PatchData, state: ItemState, add: Mod, sheet: Pri
   // The plain bone draws by weight from the COMBINED normal ∪ desecrated pool, so it can land an
   // ordinary mod as well as a carved one — which is why this row belongs on every add, not only on
   // desecrated ones.
-  offer({ currency: 'desecrate' }, 'Desecration', t('offers 3 mods — the odds one of them is {v0}', { v0: add.text }),
+  offer({ currency: 'desecrate' }, 'Desecration', t('offers 3 mods — the odds one of them is {v0}', { v0: modName(add.id, add.text ?? add.id) }),
     carried ? 0 : desecrationProbability(data, state, add.id));
   // An Ancient bone reads "Minimum Modifier Level: 40": the same draw with every normal tier below ilvl
   // 40 taken out — better odds for a high tier, at a much dearer bone.
   if (sheet.currency.desecrate_ancient !== undefined) {
     offer({ currency: 'desecrate', ancient: true }, t('Desecration (Ancient bone)'),
-      t('offers 3 mods of modifier level 40+ — the odds one of them is {v0}', { v0: add.text }),
+      t('offers 3 mods of modifier level 40+ — the odds one of them is {v0}', { v0: modName(add.id, add.text ?? add.id) }),
       carried ? 0 : desecrationProbability(data, state, add.id, { floor: ANCIENT_BONE_FLOOR }));
   }
 
@@ -540,12 +574,13 @@ export function currencyActions(
   // second copy of the pricing rule, which is the exact shape the D8 mispricing hid in. A row that
   // quotes a different number from the route that uses the same orb is worse than no row.
   const sheet = pricesForBase(prices, state.base);
-  const text = (id: string): string => data.mods.get(id)?.text ?? id;
+  const text = (id: string): string => modName(id, data.mods.get(id)?.text ?? id);
   const push = (
     step: PricedStep, label: string, detail: string, prob: number, reason?: string, extraCost = 0,
   ): void => {
+    // Named in Japanese part by part where the term table has the names (`termLabel`).
     const row = {
-      currency: step.currency, label, detail, prob, cost: stepCost(sheet, step) + extraCost, feasible: prob > 0,
+      currency: step.currency, label: termLabel(label), detail, prob, cost: stepCost(sheet, step) + extraCost, feasible: prob > 0,
     };
     actions.push(reason === undefined ? row : { ...row, reason });
   };
@@ -581,7 +616,7 @@ export function currencyActions(
     const onItem = (id: string): boolean => state.prefixes.concat(state.suffixes).some((m) => m.modId === id);
     if (state.rarity === 'rare') {
       const p = exaltProbability(data, state, addModId);
-      const exalt = t('adds {v0} to an open {v1}', { v0: text(addModId), v1: add.type });
+      const exalt = t('adds {v0} to an open {v1}', { v0: text(addModId), v1: t(add.type) });
       push({ currency: 'exalt' }, 'Exalted Orb', exalt, p, p > 0 ? undefined : reason());
       pushStrengths({ currency: 'exalt', add: addModId }, 'Exalted Orb', exalt);
       if (removeModId) {
@@ -618,7 +653,7 @@ export function currencyActions(
     }
     if (state.rarity === 'magic') {
       const a = augmentationProbability(data, state, addModId);
-      const augment = t('adds {v0} to the open {v1}', { v0: text(addModId), v1: add.type });
+      const augment = t('adds {v0} to the open {v1}', { v0: text(addModId), v1: t(add.type) });
       push({ currency: 'augment' }, 'Orb of Augmentation', augment, a, a > 0 ? undefined : reason());
       pushStrengths({ currency: 'augment', add: addModId }, 'Orb of Augmentation', augment);
       const rg = regalProbability(data, state, addModId);
@@ -634,7 +669,7 @@ export function currencyActions(
         const level = essenceLevelOf(add.tiers[essenceTier]?.name ?? '');
         const step: PlanStep = { currency: 'essence', add: addModId, essenceTier, ...(level ? { essenceLevel: level } : {}) };
         const prob = stepProbability(data, state, step);
-        push(step, 'Essence', t('forces {v0} onto the open {v1} and makes the item Rare', { v0: text(addModId), v1: add.type }), prob,
+        push(step, 'Essence', t('forces {v0} onto the open {v1} and makes the item Rare', { v0: text(addModId), v1: t(add.type) }), prob,
           prob > 0 ? undefined : reason());
       }
     }

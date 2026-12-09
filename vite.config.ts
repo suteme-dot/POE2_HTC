@@ -49,9 +49,16 @@ function shipPatchData(): Plugin {
 const asText = (source: string | Uint8Array): string =>
   typeof source === "string" ? source : Buffer.from(source).toString("utf8")
 
-/** The original filename of an emitted asset, across Rollup's `name` (deprecated) and `names`. */
-const sourceName = (info: { names?: readonly string[]; name?: string | undefined }): string =>
-  info.names?.[0] ?? info.name ?? ""
+/**
+ * The original filename of an emitted asset, across Rollup's `name` (deprecated) and `names`.
+ *
+ * The Japanese term tables (`data/i18n/ja/`) are renamed `ja-<name>`: their `mods.json` would otherwise
+ * be taken for the patch data's, projected onto `Mod` (which would empty it) and offered to the preload.
+ */
+const sourceName = (info: { names?: readonly string[]; name?: string | undefined; originalFileNames?: readonly string[] }): string => {
+  const name = info.names?.[0] ?? info.name ?? ""
+  return info.originalFileNames?.some((f) => f.replace(/\\/g, "/").includes("data/i18n/ja/")) ? `ja-${name}` : name
+}
 
 /** The bytes a patch-data asset ships as. Minified always; the mods file also projected onto `Mod`. */
 function shippedJson(sourceFileName: string, text: string): string {
@@ -74,7 +81,7 @@ function shippedJson(sourceFileName: string, text: string): string {
  * over bytes the build then does not write would be worse than not hashing at all.
  */
 const DEFAULT_ASSET_NAMES = "static/[ext]/[name]-[hash].[ext]"
-function assetFileNames(info: { names?: readonly string[]; name?: string | undefined; source: string | Uint8Array }): string {
+function assetFileNames(info: { names?: readonly string[]; name?: string | undefined; originalFileNames?: readonly string[]; source: string | Uint8Array }): string {
   const name = sourceName(info)
   if (!name.endsWith(".json")) return DEFAULT_ASSET_NAMES
   const hash = createHash("sha256").update(shippedJson(name, asText(info.source))).digest("base64url").slice(0, 8)

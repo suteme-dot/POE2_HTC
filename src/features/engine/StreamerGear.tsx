@@ -1,3 +1,4 @@
+import { modName } from '../../i18n/gameTerms.ts';
 import React, { useEffect, useMemo, useState } from 'react';
 import type { PatchData } from '../../../packages/engine/src/types.ts';
 import { Button } from '../../components/ui/button';
@@ -48,7 +49,7 @@ const selectCls =
 const ModLine: React.FC<{ data: PatchData; modId: string; tier: number; fractured: boolean; desecrated: boolean; sanctified: boolean }> =
   ({ data, modId, tier, fractured, desecrated, sanctified }) => (
     <li className="flex flex-wrap items-baseline gap-x-2">
-      <span className="text-[11px]">{data.mods.get(modId)?.text ?? modId}</span>
+      <span className="text-[11px]">{modName(modId, data.mods.get(modId)?.text ?? modId)}</span>
       <span className="text-[10px] text-muted-foreground">{t('T')}{tier}</span>
       {fractured && <span className="text-[10px] text-amber-300">{t('🔒 fractured')}</span>}
       {desecrated && <span className="text-[10px] text-purple-300">{t('💀 desecrated')}</span>}

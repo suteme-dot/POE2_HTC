@@ -97,7 +97,7 @@ export const TabletResult: React.FC<{
   // The tablet the craft starts from and buys again on each start over, as every line names it.
   const [startOne] = START_NAMES[start];
   const modOf = (id: string) => [...tablet.prefixes, ...tablet.suffixes].find((m) => m.id === id);
-  const modText = (id: string): string => modOf(id)?.text ?? id;
+  const modText = (id: string): string => { const m = modOf(id); return m?.textJa ?? m?.text ?? id; };
   const asMods = (ids: readonly string[]): WatchMod[] => ids.map((id) => ({ id }));
   const label = (mods: readonly WatchMod[]): string[] => mods.map((m) => watchText(modText(m.id), m));
   const keyOf = (mods: readonly WatchMod[]): string => setPriceKey(tablet.id, mods);
@@ -115,7 +115,7 @@ export const TabletResult: React.FC<{
       units={units}
       price={prices[keyOf(mods)]}
       onPrice={(p) => onPrice(keyOf(mods), p)}
-      label={t('Price of a {tablet} with {mods}', { tablet: tablet.name, mods: label(mods).join(', ') })}
+      label={t('Price of a {tablet} with {mods}', { tablet: tablet.nameJa ?? tablet.name, mods: label(mods).join(', ') })}
     />
   );
 

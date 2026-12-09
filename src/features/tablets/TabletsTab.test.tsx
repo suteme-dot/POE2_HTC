@@ -87,7 +87,7 @@ describe('the Tablets tab — picking what you want', () => {
     await user.click(screen.getByRole('button', { name: /Map contains an additional Essence を追加/ }));
     const essenceChance = screen.getByRole('button', { name: /increased chance to contain Essences を追加/ });
     expect(essenceChance).toBeDisabled();
-    expect(essenceChance.textContent).toMatch(/one of these at a time/); // on the row itself
+    expect(essenceChance.textContent).toMatch(/このうち1つしか付けられません/); // on the row itself
   });
 
   it('stops at two a side', async () => {
@@ -467,11 +467,11 @@ describe('the Tablets tab — what it costs and what it sells for', () => {
     const box = (await screen.findByText('このプランの理由')).parentElement!.parentElement!;
     expect(box.textContent).toMatch(/未使用の石板/); // the strategy, as a badge
     // Restarts and no Chaos: a fresh tablet each miss, set against the Chaos Orb it beat.
-    expect(box.textContent).toMatch(/ロールが外れるたびに新しい石板で始めます.*Chaos Orb は1個 \d.*新しい通常の石板は 1 ex です/);
+    expect(box.textContent).toMatch(/ロールが外れるたびに新しい石板で始めます.*カオスオーブは1個 \d.*新しい通常の石板は 1 ex です/);
     // One chip per currency, most used first.
     expect([...box.querySelectorAll('strong')].map((c) => c.parentElement!.textContent)).toEqual(
       ['72 通常の石板', '72 Transmutations', '3.2 Augmentations', '2 Exalted Orbs', '1 Regal Orb']);
-    expect(box.textContent).toMatch(/Annulment Orb（1個 .*）は使いません/);
+    expect(box.textContent).toMatch(/消去のオーブ（1個 .*）は使いません/);
   });
 
   it('never carries a price typed for one tablet into the next one’s box', async () => {

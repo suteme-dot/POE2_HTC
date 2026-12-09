@@ -1,0 +1,4058 @@
+{
+ "meta": {
+  "patch": "0.5.0",
+  "source": "poe2db.tw (/us/ と /jp/ の同じページを突き合わせ)",
+  "generated": "2026-12-05",
+  "appData": "POE2_HTC data/patches/0.5.0 (commit 8485bdd)"
+ },
+ "note": "ここに載っているものは英語のまま表示される。それで正常。",
+ "modText": [
+  {
+   "id": "Body_Armours_dex_int/Rune_soul_ReducedAilmentDuration",
+   "en": "#% reduced Duration of Ailments on You",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Body_Armours_dex/Rune_soul_ReducedAilmentDuration",
+   "en": "#% reduced Duration of Ailments on You",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Body_Armours_int/Rune_soul_ReducedAilmentDuration",
+   "en": "#% reduced Duration of Ailments on You",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Body_Armours_str_dex/Rune_soul_ReducedAilmentDuration",
+   "en": "#% reduced Duration of Ailments on You",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Body_Armours_str_int/Rune_soul_ReducedAilmentDuration",
+   "en": "#% reduced Duration of Ailments on You",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Body_Armours_str/Rune_soul_ReducedAilmentDuration",
+   "en": "#% reduced Duration of Ailments on You",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_dex_int/Rune_chronomancy_ChargeChanceToNotConsume",
+   "en": "Skills have #% chance to not remove Charges but still count as consuming them",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_dex_int/Rune_chronomancy_DebuffTime",
+   "en": "Debuffs on you expire #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_dex_int/Rune_chronomancy_MovementVelocity",
+   "en": "#% increased Movement Speed\n#% reduced Slowing Potency of Debuffs on You",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_dex_int/Rune_chronomancy_MovementVelocityWhileSprinting",
+   "en": "#% increased Movement Speed while Sprinting",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_dex/Rune_chronomancy_ChargeChanceToNotConsume",
+   "en": "Skills have #% chance to not remove Charges but still count as consuming them",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_dex/Rune_chronomancy_DebuffTime",
+   "en": "Debuffs on you expire #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_dex/Rune_chronomancy_MovementVelocity",
+   "en": "#% increased Movement Speed\n#% reduced Slowing Potency of Debuffs on You",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_dex/Rune_chronomancy_MovementVelocityWhileSprinting",
+   "en": "#% increased Movement Speed while Sprinting",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_int/Rune_chronomancy_ChargeChanceToNotConsume",
+   "en": "Skills have #% chance to not remove Charges but still count as consuming them",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_int/Rune_chronomancy_DebuffTime",
+   "en": "Debuffs on you expire #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_int/Rune_chronomancy_MovementVelocity",
+   "en": "#% increased Movement Speed\n#% reduced Slowing Potency of Debuffs on You",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_int/Rune_chronomancy_MovementVelocityWhileSprinting",
+   "en": "#% increased Movement Speed while Sprinting",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_str_dex/Rune_chronomancy_ChargeChanceToNotConsume",
+   "en": "Skills have #% chance to not remove Charges but still count as consuming them",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_str_dex/Rune_chronomancy_DebuffTime",
+   "en": "Debuffs on you expire #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_str_dex/Rune_chronomancy_MovementVelocity",
+   "en": "#% increased Movement Speed\n#% reduced Slowing Potency of Debuffs on You",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_str_dex/Rune_chronomancy_MovementVelocityWhileSprinting",
+   "en": "#% increased Movement Speed while Sprinting",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_str_int/Rune_chronomancy_ChargeChanceToNotConsume",
+   "en": "Skills have #% chance to not remove Charges but still count as consuming them",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_str_int/Rune_chronomancy_DebuffTime",
+   "en": "Debuffs on you expire #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_str_int/Rune_chronomancy_MovementVelocity",
+   "en": "#% increased Movement Speed\n#% reduced Slowing Potency of Debuffs on You",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_str_int/Rune_chronomancy_MovementVelocityWhileSprinting",
+   "en": "#% increased Movement Speed while Sprinting",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_str/Rune_chronomancy_ChargeChanceToNotConsume",
+   "en": "Skills have #% chance to not remove Charges but still count as consuming them",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_str/Rune_chronomancy_DebuffTime",
+   "en": "Debuffs on you expire #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_str/Rune_chronomancy_MovementVelocity",
+   "en": "#% increased Movement Speed\n#% reduced Slowing Potency of Debuffs on You",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Boots_str/Rune_chronomancy_MovementVelocityWhileSprinting",
+   "en": "#% increased Movement Speed while Sprinting",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Bows/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Bows/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Bows/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Bows/Rune_destruction_ManaModifierEffect",
+   "en": "#% increased Explicit Mana Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Bows/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Bows/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Crossbows/AdditionalAmmo",
+   "en": "Loads an additional bolt",
+   "ja_candidate": "ボルトを追加で#本装填する",
+   "reason": "# の数が英語と一致しない"
+  },
+  {
+   "id": "Crossbows/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Crossbows/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Crossbows/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Crossbows/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Crossbows/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_BaseCurseDuration",
+   "en": "#% increased Curse Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_FasterAilmentDamage",
+   "en": "Damaging Ailments deal damage #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_LifeLeech",
+   "en": "Leech #% of Physical Attack Damage as Life\nLeech Life #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_PoisonEffect",
+   "en": "#% increased Magnitude of Poison you inflict",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_WitheredEffect",
+   "en": "#% increased Withered Magnitude",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex_int/Rune_marksman_AdditionalProjectileChance",
+   "en": "+#% Surpassing chance to fire an additional Projectile",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex_int/Rune_marksman_ForkingProjectiles",
+   "en": "Projectiles have #% chance for an additional Projectile when Forking",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex_int/Rune_marksman_IncreaseSocketedGemLevel",
+   "en": "+# to Level of all Mark Skills",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex_int/Rune_marksman_MarkDuration",
+   "en": "Mark Skills have #% increased Skill Effect Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex_int/Rune_marksman_MarkUseSpeed",
+   "en": "Mark Skills have #% increased Use Speed",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex_int/Rune_marksman_ProjectileDamage",
+   "en": "#% increased Projectile Damage",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_BaseCurseDuration",
+   "en": "#% increased Curse Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_FasterAilmentDamage",
+   "en": "Damaging Ailments deal damage #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_LifeLeech",
+   "en": "Leech #% of Physical Attack Damage as Life\nLeech Life #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_PoisonEffect",
+   "en": "#% increased Magnitude of Poison you inflict",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_WitheredEffect",
+   "en": "#% increased Withered Magnitude",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex/Rune_marksman_AdditionalProjectileChance",
+   "en": "+#% Surpassing chance to fire an additional Projectile",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex/Rune_marksman_ForkingProjectiles",
+   "en": "Projectiles have #% chance for an additional Projectile when Forking",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex/Rune_marksman_IncreaseSocketedGemLevel",
+   "en": "+# to Level of all Mark Skills",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex/Rune_marksman_MarkDuration",
+   "en": "Mark Skills have #% increased Skill Effect Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex/Rune_marksman_MarkUseSpeed",
+   "en": "Mark Skills have #% increased Use Speed",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_dex/Rune_marksman_ProjectileDamage",
+   "en": "#% increased Projectile Damage",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_int/Rune_decay_BaseCurseDuration",
+   "en": "#% increased Curse Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_int/Rune_decay_FasterAilmentDamage",
+   "en": "Damaging Ailments deal damage #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_int/Rune_decay_LifeLeech",
+   "en": "Leech #% of Physical Attack Damage as Life\nLeech Life #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_int/Rune_decay_PoisonEffect",
+   "en": "#% increased Magnitude of Poison you inflict",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_int/Rune_decay_WitheredEffect",
+   "en": "#% increased Withered Magnitude",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_int/Rune_marksman_AdditionalProjectileChance",
+   "en": "+#% Surpassing chance to fire an additional Projectile",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_int/Rune_marksman_ForkingProjectiles",
+   "en": "Projectiles have #% chance for an additional Projectile when Forking",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_int/Rune_marksman_IncreaseSocketedGemLevel",
+   "en": "+# to Level of all Mark Skills",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_int/Rune_marksman_MarkDuration",
+   "en": "Mark Skills have #% increased Skill Effect Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_int/Rune_marksman_MarkUseSpeed",
+   "en": "Mark Skills have #% increased Use Speed",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_int/Rune_marksman_ProjectileDamage",
+   "en": "#% increased Projectile Damage",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_BaseCurseDuration",
+   "en": "#% increased Curse Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_FasterAilmentDamage",
+   "en": "Damaging Ailments deal damage #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_LifeLeech",
+   "en": "Leech #% of Physical Attack Damage as Life\nLeech Life #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_PoisonEffect",
+   "en": "#% increased Magnitude of Poison you inflict",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_WitheredEffect",
+   "en": "#% increased Withered Magnitude",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_dex/Rune_marksman_AdditionalProjectileChance",
+   "en": "+#% Surpassing chance to fire an additional Projectile",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_dex/Rune_marksman_ForkingProjectiles",
+   "en": "Projectiles have #% chance for an additional Projectile when Forking",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_dex/Rune_marksman_IncreaseSocketedGemLevel",
+   "en": "+# to Level of all Mark Skills",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_dex/Rune_marksman_MarkDuration",
+   "en": "Mark Skills have #% increased Skill Effect Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_dex/Rune_marksman_MarkUseSpeed",
+   "en": "Mark Skills have #% increased Use Speed",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_dex/Rune_marksman_ProjectileDamage",
+   "en": "#% increased Projectile Damage",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_BaseCurseDuration",
+   "en": "#% increased Curse Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_FasterAilmentDamage",
+   "en": "Damaging Ailments deal damage #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_LifeLeech",
+   "en": "Leech #% of Physical Attack Damage as Life\nLeech Life #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_PoisonEffect",
+   "en": "#% increased Magnitude of Poison you inflict",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_WitheredEffect",
+   "en": "#% increased Withered Magnitude",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_int/Rune_marksman_AdditionalProjectileChance",
+   "en": "+#% Surpassing chance to fire an additional Projectile",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_int/Rune_marksman_ForkingProjectiles",
+   "en": "Projectiles have #% chance for an additional Projectile when Forking",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_int/Rune_marksman_IncreaseSocketedGemLevel",
+   "en": "+# to Level of all Mark Skills",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_int/Rune_marksman_MarkDuration",
+   "en": "Mark Skills have #% increased Skill Effect Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_int/Rune_marksman_MarkUseSpeed",
+   "en": "Mark Skills have #% increased Use Speed",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str_int/Rune_marksman_ProjectileDamage",
+   "en": "#% increased Projectile Damage",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str/Rune_decay_BaseCurseDuration",
+   "en": "#% increased Curse Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str/Rune_decay_FasterAilmentDamage",
+   "en": "Damaging Ailments deal damage #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str/Rune_decay_LifeLeech",
+   "en": "Leech #% of Physical Attack Damage as Life\nLeech Life #% faster",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str/Rune_decay_PoisonEffect",
+   "en": "#% increased Magnitude of Poison you inflict",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str/Rune_decay_WitheredEffect",
+   "en": "#% increased Withered Magnitude",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str/Rune_marksman_AdditionalProjectileChance",
+   "en": "+#% Surpassing chance to fire an additional Projectile",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str/Rune_marksman_ForkingProjectiles",
+   "en": "Projectiles have #% chance for an additional Projectile when Forking",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str/Rune_marksman_IncreaseSocketedGemLevel",
+   "en": "+# to Level of all Mark Skills",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str/Rune_marksman_MarkDuration",
+   "en": "Mark Skills have #% increased Skill Effect Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str/Rune_marksman_MarkUseSpeed",
+   "en": "Mark Skills have #% increased Use Speed",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Gloves_str/Rune_marksman_ProjectileDamage",
+   "en": "#% increased Projectile Damage",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_AreaOfEffect",
+   "en": "Warcry Skills have #% increased Area of Effect",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_ArmourBreakDuration",
+   "en": "#% increased Armour Break Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_ArmourBreakEffect",
+   "en": "#% increased effect of Fully Broken Armour",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_GainRage",
+   "en": "Gain # Rage when Hit by an Enemy",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_MaximumRage",
+   "en": "+# to Maximum Rage",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_RageCost",
+   "en": "#% increased Rage Cost Efficiency",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_RageLossDelay",
+   "en": "Inherent Rage loss starts # seconds later",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_WarcryDamage",
+   "en": "#% increased Damage with Warcries",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_WarcryLifeRecovery",
+   "en": "Recover #% of maximum Life when you use a Warcry",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_WarcryPower",
+   "en": "#% increased total Power counted by Warcries",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_WarcrySpeed",
+   "en": "#% increased Warcry Speed",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_AreaOfEffect",
+   "en": "Warcry Skills have #% increased Area of Effect",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_ArmourBreakDuration",
+   "en": "#% increased Armour Break Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_ArmourBreakEffect",
+   "en": "#% increased effect of Fully Broken Armour",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_GainRage",
+   "en": "Gain # Rage when Hit by an Enemy",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_MaximumRage",
+   "en": "+# to Maximum Rage",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_RageCost",
+   "en": "#% increased Rage Cost Efficiency",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_RageLossDelay",
+   "en": "Inherent Rage loss starts # seconds later",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_WarcryDamage",
+   "en": "#% increased Damage with Warcries",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_WarcryLifeRecovery",
+   "en": "Recover #% of maximum Life when you use a Warcry",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_WarcryPower",
+   "en": "#% increased total Power counted by Warcries",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_WarcrySpeed",
+   "en": "#% increased Warcry Speed",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_AreaOfEffect",
+   "en": "Warcry Skills have #% increased Area of Effect",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_ArmourBreakDuration",
+   "en": "#% increased Armour Break Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_ArmourBreakEffect",
+   "en": "#% increased effect of Fully Broken Armour",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_GainRage",
+   "en": "Gain # Rage when Hit by an Enemy",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_MaximumRage",
+   "en": "+# to Maximum Rage",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_RageCost",
+   "en": "#% increased Rage Cost Efficiency",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_RageLossDelay",
+   "en": "Inherent Rage loss starts # seconds later",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_WarcryDamage",
+   "en": "#% increased Damage with Warcries",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_WarcryLifeRecovery",
+   "en": "Recover #% of maximum Life when you use a Warcry",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_WarcryPower",
+   "en": "#% increased total Power counted by Warcries",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_WarcrySpeed",
+   "en": "#% increased Warcry Speed",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_AreaOfEffect",
+   "en": "Warcry Skills have #% increased Area of Effect",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_ArmourBreakDuration",
+   "en": "#% increased Armour Break Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_ArmourBreakEffect",
+   "en": "#% increased effect of Fully Broken Armour",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_GainRage",
+   "en": "Gain # Rage when Hit by an Enemy",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_MaximumRage",
+   "en": "+# to Maximum Rage",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_RageCost",
+   "en": "#% increased Rage Cost Efficiency",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_RageLossDelay",
+   "en": "Inherent Rage loss starts # seconds later",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_WarcryDamage",
+   "en": "#% increased Damage with Warcries",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_WarcryLifeRecovery",
+   "en": "Recover #% of maximum Life when you use a Warcry",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_WarcryPower",
+   "en": "#% increased total Power counted by Warcries",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_WarcrySpeed",
+   "en": "#% increased Warcry Speed",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_AreaOfEffect",
+   "en": "Warcry Skills have #% increased Area of Effect",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_ArmourBreakDuration",
+   "en": "#% increased Armour Break Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_ArmourBreakEffect",
+   "en": "#% increased effect of Fully Broken Armour",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_GainRage",
+   "en": "Gain # Rage when Hit by an Enemy",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_MaximumRage",
+   "en": "+# to Maximum Rage",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_RageCost",
+   "en": "#% increased Rage Cost Efficiency",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_RageLossDelay",
+   "en": "Inherent Rage loss starts # seconds later",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_WarcryDamage",
+   "en": "#% increased Damage with Warcries",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_WarcryLifeRecovery",
+   "en": "Recover #% of maximum Life when you use a Warcry",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_WarcryPower",
+   "en": "#% increased total Power counted by Warcries",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_WarcrySpeed",
+   "en": "#% increased Warcry Speed",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_AreaOfEffect",
+   "en": "Warcry Skills have #% increased Area of Effect",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_ArmourBreakDuration",
+   "en": "#% increased Armour Break Duration",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_ArmourBreakEffect",
+   "en": "#% increased effect of Fully Broken Armour",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_GainRage",
+   "en": "Gain # Rage when Hit by an Enemy",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_MaximumRage",
+   "en": "+# to Maximum Rage",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_RageCost",
+   "en": "#% increased Rage Cost Efficiency",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_RageLossDelay",
+   "en": "Inherent Rage loss starts # seconds later",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_WarcryDamage",
+   "en": "#% increased Damage with Warcries",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_WarcryLifeRecovery",
+   "en": "Recover #% of maximum Life when you use a Warcry",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_WarcryPower",
+   "en": "#% increased total Power counted by Warcries",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_WarcrySpeed",
+   "en": "#% increased Warcry Speed",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "OneHand_Maces/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "OneHand_Maces/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "OneHand_Maces/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "OneHand_Maces/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "OneHand_Maces/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Quarterstaves/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Quarterstaves/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Quarterstaves/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Quarterstaves/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Quarterstaves/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Sceptres/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Sceptres/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Sceptres/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Sceptres/Rune_destruction_ManaModifierEffect",
+   "en": "#% increased Explicit Mana Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Sceptres/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Sceptres/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Spears/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Spears/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Spears/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Spears/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Spears/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_chaos/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_chaos/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_chaos/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_chaos/Rune_destruction_ManaModifierEffect",
+   "en": "#% increased Explicit Mana Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_chaos/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_chaos/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_cold/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_cold/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_cold/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_cold/Rune_destruction_ManaModifierEffect",
+   "en": "#% increased Explicit Mana Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_cold/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_cold/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_fire/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_fire/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_fire/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_fire/Rune_destruction_ManaModifierEffect",
+   "en": "#% increased Explicit Mana Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_fire/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_fire/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_lightning/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_lightning/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_lightning/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_lightning/Rune_destruction_ManaModifierEffect",
+   "en": "#% increased Explicit Mana Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_lightning/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_lightning/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_physical/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_physical/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_physical/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_physical/Rune_destruction_ManaModifierEffect",
+   "en": "#% increased Explicit Mana Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_physical/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves_physical/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves/Rune_destruction_ManaModifierEffect",
+   "en": "#% increased Explicit Mana Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Staves/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "TwoHand_Maces/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "TwoHand_Maces/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "TwoHand_Maces/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "TwoHand_Maces/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "TwoHand_Maces/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_chaos/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_chaos/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_chaos/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_chaos/Rune_destruction_ManaModifierEffect",
+   "en": "#% increased Explicit Mana Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_chaos/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_chaos/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_cold/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_cold/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_cold/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_cold/Rune_destruction_ManaModifierEffect",
+   "en": "#% increased Explicit Mana Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_cold/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_cold/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_fire/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_fire/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_fire/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_fire/Rune_destruction_ManaModifierEffect",
+   "en": "#% increased Explicit Mana Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_fire/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_fire/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_lightning/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_lightning/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_lightning/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_lightning/Rune_destruction_ManaModifierEffect",
+   "en": "#% increased Explicit Mana Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_lightning/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_lightning/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_physical/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_physical/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_physical/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_physical/Rune_destruction_ManaModifierEffect",
+   "en": "#% increased Explicit Mana Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_physical/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands_physical/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands/Rune_destruction_ChaosModifierEffect",
+   "en": "#% increased Explicit Chaos Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands/Rune_destruction_CriticalModifierEffect",
+   "en": "#% increased Explicit Critical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands/Rune_destruction_ElementalModifierEffect",
+   "en": "#% increased Explicit Fire Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands/Rune_destruction_ManaModifierEffect",
+   "en": "#% increased Explicit Mana Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands/Rune_destruction_PhysicalModifierEffect",
+   "en": "#% increased Explicit Physical Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  },
+  {
+   "id": "Wands/Rune_destruction_SpeedModifierEffect",
+   "en": "#% increased Explicit Speed Modifier magnitudes",
+   "reason": "PoE2DB に対応する行も訳文も見つからない"
+  }
+ ],
+ "tierNames": [
+  {
+   "id": "Amulets/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex_int/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex_int/Rune_soul_BaseLocalDefencesAndLife",
+   "tiers": [
+    "Medved's",
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex_int/Rune_soul_ColdAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex_int/Rune_soul_FireAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex_int/Rune_soul_IncreasedLife",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex_int/Rune_soul_LightningAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex_int/Rune_soul_MaximumLifeIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex_int/Rune_soul_MaximumManaIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex_int/Rune_soul_MaximumSpiritIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex_int/Rune_soul_ReducedAilmentDuration",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex_int/Rune_soul_ReducedCriticalStrikeDamageTaken",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex/Rune_soul_BaseLocalDefencesAndLife",
+   "tiers": [
+    "Medved's",
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex/Rune_soul_ColdAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex/Rune_soul_FireAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex/Rune_soul_IncreasedLife",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex/Rune_soul_LightningAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex/Rune_soul_MaximumLifeIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex/Rune_soul_MaximumManaIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex/Rune_soul_MaximumSpiritIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex/Rune_soul_ReducedAilmentDuration",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_dex/Rune_soul_ReducedCriticalStrikeDamageTaken",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_int/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Body_Armours_int/Rune_soul_BaseLocalDefencesAndLife",
+   "tiers": [
+    "Medved's",
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_int/Rune_soul_ColdAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_int/Rune_soul_FireAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_int/Rune_soul_IncreasedLife",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_int/Rune_soul_LightningAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_int/Rune_soul_MaximumLifeIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_int/Rune_soul_MaximumManaIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_int/Rune_soul_MaximumSpiritIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_int/Rune_soul_ReducedAilmentDuration",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_int/Rune_soul_ReducedCriticalStrikeDamageTaken",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_dex/Rune_soul_BaseLocalDefencesAndLife",
+   "tiers": [
+    "Medved's",
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_dex/Rune_soul_ColdAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_dex/Rune_soul_FireAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_dex/Rune_soul_IncreasedLife",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_dex/Rune_soul_LightningAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_dex/Rune_soul_MaximumLifeIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_dex/Rune_soul_MaximumManaIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_dex/Rune_soul_MaximumSpiritIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_dex/Rune_soul_ReducedAilmentDuration",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_dex/Rune_soul_ReducedCriticalStrikeDamageTaken",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_int/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_int/Rune_soul_BaseLocalDefencesAndLife",
+   "tiers": [
+    "Medved's",
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_int/Rune_soul_ColdAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_int/Rune_soul_FireAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_int/Rune_soul_IncreasedLife",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_int/Rune_soul_LightningAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_int/Rune_soul_MaximumLifeIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_int/Rune_soul_MaximumManaIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_int/Rune_soul_MaximumSpiritIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_int/Rune_soul_ReducedAilmentDuration",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_str_int/Rune_soul_ReducedCriticalStrikeDamageTaken",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_str/Rune_soul_BaseLocalDefencesAndLife",
+   "tiers": [
+    "Medved's",
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_str/Rune_soul_ColdAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_str/Rune_soul_FireAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_str/Rune_soul_IncreasedLife",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_str/Rune_soul_LightningAndChaosDamageResistance",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_str/Rune_soul_MaximumLifeIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_str/Rune_soul_MaximumManaIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_str/Rune_soul_MaximumSpiritIncreasePercent",
+   "tiers": [
+    "Medved's"
+   ]
+  },
+  {
+   "id": "Body_Armours_str/Rune_soul_ReducedAilmentDuration",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Body_Armours_str/Rune_soul_ReducedCriticalStrikeDamageTaken",
+   "tiers": [
+    "of the Soul"
+   ]
+  },
+  {
+   "id": "Boots_dex_int/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Boots_dex_int/Rune_chronomancy_ChargeChanceToNotConsume",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_dex_int/Rune_chronomancy_CooldownRecovery",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_dex_int/Rune_chronomancy_DebuffTime",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_dex_int/Rune_chronomancy_DodgeRoll",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_dex_int/Rune_chronomancy_MovementVelocity",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_dex_int/Rune_chronomancy_MovementVelocityWhileSprinting",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_dex_int/Rune_chronomancy_SkillEffectDuration",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_dex/Rune_chronomancy_ChargeChanceToNotConsume",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_dex/Rune_chronomancy_CooldownRecovery",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_dex/Rune_chronomancy_DebuffTime",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_dex/Rune_chronomancy_DodgeRoll",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_dex/Rune_chronomancy_MovementVelocity",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_dex/Rune_chronomancy_MovementVelocityWhileSprinting",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_dex/Rune_chronomancy_SkillEffectDuration",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_int/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Boots_int/Rune_chronomancy_ChargeChanceToNotConsume",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_int/Rune_chronomancy_CooldownRecovery",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_int/Rune_chronomancy_DebuffTime",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_int/Rune_chronomancy_DodgeRoll",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_int/Rune_chronomancy_MovementVelocity",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_int/Rune_chronomancy_MovementVelocityWhileSprinting",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_int/Rune_chronomancy_SkillEffectDuration",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_str_dex/Rune_chronomancy_ChargeChanceToNotConsume",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_str_dex/Rune_chronomancy_CooldownRecovery",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_str_dex/Rune_chronomancy_DebuffTime",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_str_dex/Rune_chronomancy_DodgeRoll",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_str_dex/Rune_chronomancy_MovementVelocity",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_str_dex/Rune_chronomancy_MovementVelocityWhileSprinting",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_str_dex/Rune_chronomancy_SkillEffectDuration",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_str_int/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Boots_str_int/Rune_chronomancy_ChargeChanceToNotConsume",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_str_int/Rune_chronomancy_CooldownRecovery",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_str_int/Rune_chronomancy_DebuffTime",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_str_int/Rune_chronomancy_DodgeRoll",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_str_int/Rune_chronomancy_MovementVelocity",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_str_int/Rune_chronomancy_MovementVelocityWhileSprinting",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_str_int/Rune_chronomancy_SkillEffectDuration",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_str/Rune_chronomancy_ChargeChanceToNotConsume",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_str/Rune_chronomancy_CooldownRecovery",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_str/Rune_chronomancy_DebuffTime",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Boots_str/Rune_chronomancy_DodgeRoll",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_str/Rune_chronomancy_MovementVelocity",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_str/Rune_chronomancy_MovementVelocityWhileSprinting",
+   "tiers": [
+    "Uhtred's",
+    "Uhtred's"
+   ]
+  },
+  {
+   "id": "Boots_str/Rune_chronomancy_SkillEffectDuration",
+   "tiers": [
+    "of Chronomancy",
+    "of Chronomancy",
+    "of Chronomancy"
+   ]
+  },
+  {
+   "id": "Bows/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Bows/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Crossbows/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Crossbows/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Foci/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_AilmentEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_BaseCurseDuration",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_BleedingDamage",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_CurseDelay",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_CurseEffectiveness",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_DamagingAilmentDuration",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_ExposureEffect",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_FasterAilmentDamage",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_IgniteEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_LifeLeech",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_LifeLeechAmount",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_PoisonEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_decay_WitheredEffect",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_marksman_AdditionalProjectileChance",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_marksman_ChainFromTerrain",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_marksman_ChanceToPierce",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_marksman_CriticalStrikeChanceIncrease",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_marksman_CurseEffectiveness",
+   "tiers": [
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_marksman_ForkingProjectiles",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_marksman_IncreaseSocketedGemLevel",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_marksman_MarkDuration",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_marksman_MarkUseSpeed",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_marksman_ProjectileDamage",
+   "tiers": [
+    "Kolr's",
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Gloves_dex_int/Rune_marksman_ProjectileSpeed",
+   "tiers": [
+    "Kolr's",
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_AilmentEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_BaseCurseDuration",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_BleedingDamage",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_CurseDelay",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_CurseEffectiveness",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_DamagingAilmentDuration",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_ExposureEffect",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_FasterAilmentDamage",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_IgniteEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_LifeLeech",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_LifeLeechAmount",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_PoisonEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_decay_WitheredEffect",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_marksman_AdditionalProjectileChance",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_marksman_ChainFromTerrain",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_marksman_ChanceToPierce",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_marksman_CriticalStrikeChanceIncrease",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_marksman_CurseEffectiveness",
+   "tiers": [
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_marksman_ForkingProjectiles",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_marksman_IncreaseSocketedGemLevel",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_marksman_MarkDuration",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_marksman_MarkUseSpeed",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_marksman_ProjectileDamage",
+   "tiers": [
+    "Kolr's",
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Gloves_dex/Rune_marksman_ProjectileSpeed",
+   "tiers": [
+    "Kolr's",
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Gloves_int/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_decay_AilmentEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_decay_BaseCurseDuration",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_decay_BleedingDamage",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_decay_CurseDelay",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_decay_CurseEffectiveness",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_decay_DamagingAilmentDuration",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_decay_ExposureEffect",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_decay_FasterAilmentDamage",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_decay_IgniteEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_decay_LifeLeech",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_decay_LifeLeechAmount",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_decay_PoisonEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_decay_WitheredEffect",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_marksman_AdditionalProjectileChance",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_marksman_ChainFromTerrain",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_marksman_ChanceToPierce",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_marksman_CriticalStrikeChanceIncrease",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_marksman_CurseEffectiveness",
+   "tiers": [
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_marksman_ForkingProjectiles",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_marksman_IncreaseSocketedGemLevel",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_marksman_MarkDuration",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_marksman_MarkUseSpeed",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_marksman_ProjectileDamage",
+   "tiers": [
+    "Kolr's",
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Gloves_int/Rune_marksman_ProjectileSpeed",
+   "tiers": [
+    "Kolr's",
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_AilmentEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_BaseCurseDuration",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_BleedingDamage",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_CurseDelay",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_CurseEffectiveness",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_DamagingAilmentDuration",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_ExposureEffect",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_FasterAilmentDamage",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_IgniteEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_LifeLeech",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_LifeLeechAmount",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_PoisonEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_decay_WitheredEffect",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_marksman_AdditionalProjectileChance",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_marksman_ChainFromTerrain",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_marksman_ChanceToPierce",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_marksman_CriticalStrikeChanceIncrease",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_marksman_CurseEffectiveness",
+   "tiers": [
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_marksman_ForkingProjectiles",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_marksman_IncreaseSocketedGemLevel",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_marksman_MarkDuration",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_marksman_MarkUseSpeed",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_marksman_ProjectileDamage",
+   "tiers": [
+    "Kolr's",
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Gloves_str_dex/Rune_marksman_ProjectileSpeed",
+   "tiers": [
+    "Kolr's",
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_AilmentEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_BaseCurseDuration",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_BleedingDamage",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_CurseDelay",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_CurseEffectiveness",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_DamagingAilmentDuration",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_ExposureEffect",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_FasterAilmentDamage",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_IgniteEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_LifeLeech",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_LifeLeechAmount",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_PoisonEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_decay_WitheredEffect",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_marksman_AdditionalProjectileChance",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_marksman_ChainFromTerrain",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_marksman_ChanceToPierce",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_marksman_CriticalStrikeChanceIncrease",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_marksman_CurseEffectiveness",
+   "tiers": [
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_marksman_ForkingProjectiles",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_marksman_IncreaseSocketedGemLevel",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_marksman_MarkDuration",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_marksman_MarkUseSpeed",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_marksman_ProjectileDamage",
+   "tiers": [
+    "Kolr's",
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Gloves_str_int/Rune_marksman_ProjectileSpeed",
+   "tiers": [
+    "Kolr's",
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_decay_AilmentEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_decay_BaseCurseDuration",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_decay_BleedingDamage",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_decay_CurseDelay",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_decay_CurseEffectiveness",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_decay_DamagingAilmentDuration",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_decay_ExposureEffect",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_decay_FasterAilmentDamage",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_decay_IgniteEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_decay_LifeLeech",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_decay_LifeLeechAmount",
+   "tiers": [
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_decay_PoisonEffect",
+   "tiers": [
+    "Katla's",
+    "Katla's"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_decay_WitheredEffect",
+   "tiers": [
+    "of Decay",
+    "of Decay"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_marksman_AdditionalProjectileChance",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_marksman_ChainFromTerrain",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_marksman_ChanceToPierce",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_marksman_CriticalStrikeChanceIncrease",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_marksman_CurseEffectiveness",
+   "tiers": [
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_marksman_ForkingProjectiles",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_marksman_IncreaseSocketedGemLevel",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_marksman_MarkDuration",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_marksman_MarkUseSpeed",
+   "tiers": [
+    "of the Hunt",
+    "of the Hunt"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_marksman_ProjectileDamage",
+   "tiers": [
+    "Kolr's",
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Gloves_str/Rune_marksman_ProjectileSpeed",
+   "tiers": [
+    "Kolr's",
+    "Kolr's",
+    "Kolr's"
+   ]
+  },
+  {
+   "id": "Helmets_dex_int/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_AdditionalComboChance",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_AreaOfEffect",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_ArmourBreakDuration",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_ArmourBreakEffect",
+   "tiers": [
+    "Vorana's",
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_GainRage",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_GloryGeneration",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_MaximumRage",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_RageCost",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_RageLossDelay",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_WarcryCooldownSpeed",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_WarcryDamage",
+   "tiers": [
+    "Vorana's",
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_WarcryLifeRecovery",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_WarcryPower",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_dex_int/Rune_berserking_WarcrySpeed",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_dex/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_AdditionalComboChance",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_AreaOfEffect",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_ArmourBreakDuration",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_ArmourBreakEffect",
+   "tiers": [
+    "Vorana's",
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_GainRage",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_GloryGeneration",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_MaximumRage",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_RageCost",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_RageLossDelay",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_WarcryCooldownSpeed",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_WarcryDamage",
+   "tiers": [
+    "Vorana's",
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_WarcryLifeRecovery",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_WarcryPower",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_dex/Rune_berserking_WarcrySpeed",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_int/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_AdditionalComboChance",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_AreaOfEffect",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_ArmourBreakDuration",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_ArmourBreakEffect",
+   "tiers": [
+    "Vorana's",
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_GainRage",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_GloryGeneration",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_MaximumRage",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_RageCost",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_RageLossDelay",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_WarcryCooldownSpeed",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_WarcryDamage",
+   "tiers": [
+    "Vorana's",
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_WarcryLifeRecovery",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_WarcryPower",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_int/Rune_berserking_WarcrySpeed",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str_dex/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_AdditionalComboChance",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_AreaOfEffect",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_ArmourBreakDuration",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_ArmourBreakEffect",
+   "tiers": [
+    "Vorana's",
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_GainRage",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_GloryGeneration",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_MaximumRage",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_RageCost",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_RageLossDelay",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_WarcryCooldownSpeed",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_WarcryDamage",
+   "tiers": [
+    "Vorana's",
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_WarcryLifeRecovery",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_WarcryPower",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str_dex/Rune_berserking_WarcrySpeed",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str_int/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_AdditionalComboChance",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_AreaOfEffect",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_ArmourBreakDuration",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_ArmourBreakEffect",
+   "tiers": [
+    "Vorana's",
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_GainRage",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_GloryGeneration",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_MaximumRage",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_RageCost",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_RageLossDelay",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_WarcryCooldownSpeed",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_WarcryDamage",
+   "tiers": [
+    "Vorana's",
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_WarcryLifeRecovery",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_WarcryPower",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str_int/Rune_berserking_WarcrySpeed",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_AdditionalComboChance",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_AreaOfEffect",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_ArmourBreakDuration",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_ArmourBreakEffect",
+   "tiers": [
+    "Vorana's",
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_GainRage",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_GloryGeneration",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_MaximumRage",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_RageCost",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_RageLossDelay",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_WarcryCooldownSpeed",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_WarcryDamage",
+   "tiers": [
+    "Vorana's",
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_WarcryLifeRecovery",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_WarcryPower",
+   "tiers": [
+    "Vorana's",
+    "Vorana's"
+   ]
+  },
+  {
+   "id": "Helmets_str/Rune_berserking_WarcrySpeed",
+   "tiers": [
+    "of the Berserker",
+    "of the Berserker"
+   ]
+  },
+  {
+   "id": "OneHand_Maces/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "OneHand_Maces/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Quarterstaves/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Quarterstaves/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Quarterstaves/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Rings/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Sceptres/AlliesInPresenceAllDamage",
+   "tiers": [
+    "Agitative"
+   ]
+  },
+  {
+   "id": "Sceptres/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Sceptres/LocalIncreasedSpiritPercent",
+   "tiers": [
+    "Baron's"
+   ]
+  },
+  {
+   "id": "Sceptres/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Sceptres/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Shields_str_int/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Spears/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Spears/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Staves_chaos/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Staves_chaos/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Staves_cold/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Staves_cold/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Staves_fire/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Staves_fire/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Staves_lightning/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Staves_lightning/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Staves_physical/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Staves_physical/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Staves/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Staves/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Staves/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "TwoHand_Maces/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "TwoHand_Maces/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Wands_chaos/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Wands_chaos/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Wands_cold/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Wands_cold/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Wands_fire/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Wands_fire/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Wands_lightning/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Wands_lightning/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Wands_physical/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Wands_physical/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Wands/Intelligence",
+   "tiers": [
+    "of the Student"
+   ]
+  },
+  {
+   "id": "Wands/Rune_destruction_CriticalModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  },
+  {
+   "id": "Wands/Rune_destruction_SpeedModifierEffect",
+   "tiers": [
+    "Thrud's"
+   ]
+  }
+ ],
+ "bases": [],
+ "currenciesNeededByApp": []
+}

@@ -139,6 +139,8 @@ it goes.
 | 18 | The frontier empty state, "the craft may still be possible by a route the planner doesn't explore" | `FrontierView.tsx:97-101` | **Traced 2026-08-28 and ACCURATE.** TODO 2 asked whether this "calls unsearched" a route the MDP now searches. It does not: it claims no impossibility, names the tier/ilvl causes as the *usual* one, and admits the guess. It could be more helpful — the policy graph beside it does explore the desecration filler route — but that is an improvement, not a correction. Left alone deliberately. |
 | 18 | "orb search reduced to strongest only (target too large for full)" | `FrontierView.tsx:25` | Accurate description of `currencyDepth` |
 | 19 | "(weights are unknown, so this is an approximation)" | `EngineLab.tsx:636` | States its own uncertainty |
+| J1 | "Copy the item from the game running in English. Text copied from the Japanese client cannot be read." (Japanese fork) | `PasteItem.tsx` | Traced 2026-12-09: `parseItemText` (`packages/engine/src/parseItem.ts`) finds the block by the English header `Item Class:` and returns null without it, and `resolveMods` matches modifier lines against the English `mods[].text`. A Japanese copy therefore reads as no item |
+| J2 | Modifier, base, item-class and currency names shown in Japanese (Japanese fork) | `src/i18n/gameTerms.ts` | Names come only from `data/i18n/ja/` (PoE2DB's Japanese pages), never written here; a name the tables lack stays English. Display only: `gameTerms.test.ts` checks no file under `packages/` reads them and that a solve's numbers are identical with and without them |
 
 ---
 
