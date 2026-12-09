@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import GuidePage from './GuidePage';
 
-// Rendered against the REAL docs/USER_GUIDE.md — vitest.config.ts registers the same `user-guide`
+// Rendered against the REAL guide (docs/USER_GUIDE.ja.md) — vitest.config.ts registers the same `user-guide`
 // plugin the build uses, so these assertions are about the document that actually ships.
 
 beforeEach(() => {
@@ -17,10 +17,10 @@ beforeEach(() => {
 describe('the guide page', () => {
   it('renders the guide, headings and all', () => {
     render(<GuidePage />);
-    expect(screen.getByRole('heading', { level: 1, name: /User Guide/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /ユーザーガイド/ })).toBeInTheDocument();
     // A couple of section headings that would only be here if the whole document rendered.
-    expect(screen.getByRole('heading', { name: /^Glossary$/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /Troubleshooting/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^用語集$/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /トラブルシューティング/ })).toBeInTheDocument();
   });
 
   it('gives every heading an id, so the contents list can reach it', () => {
@@ -79,7 +79,7 @@ describe('the guide page', () => {
     // modifier at a time", plus poe.ninja filing every Essence, Perfect Essence and Alloy modifier as
     // crafted), so the box states the game's rule and names the rune that lifts it. The phrase is a
     // canary for blockquotes surviving the render at all, so it stays short and central to the claim.
-    expect(container.textContent).toContain('One crafted modifier per item');
+    expect(container.textContent).toContain('クラフト Mod はアイテムに 1 つ');
     expect(container.querySelectorAll('.border-sky-500\\/50').length).toBeGreaterThan(0);
   });
 

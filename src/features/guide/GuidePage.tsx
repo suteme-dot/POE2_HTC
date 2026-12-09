@@ -5,7 +5,7 @@ import { closeGuide } from '../../lib/guideRoute.ts';
 import { t } from '../../i18n/index.ts';
 
 /**
- * The user guide, rendered at poe2htc.com from `docs/USER_GUIDE.md`.
+ * The user guide, rendered from `docs/USER_GUIDE.ja.md` (GUIDE_FILE; the English source is `docs/USER_GUIDE.md`).
  *
  * The content is not written here — it is the repo's guide, parsed at build time into a typed tree
  * (see `src/lib/guide/parseGuide.ts`). One source of truth, so the page and the file cannot drift.

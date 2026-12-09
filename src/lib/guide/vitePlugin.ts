@@ -4,7 +4,7 @@ import type { Plugin } from 'vite';
 import { parseGuide } from './parseGuide.ts';
 
 /**
- * BUILD-TIME ONLY. Serves `docs/USER_GUIDE.md`, parsed, as the module `virtual:user-guide`.
+ * BUILD-TIME ONLY. Serves the guide (`GUIDE_FILE`), parsed, as the module `virtual:user-guide`.
  *
  * This file imports the markdown parser and therefore `marked`. It must never be imported by
  * application code — only by `vite.config.ts` and `vitest.config.ts`. `guideParserIsolation.test.ts`
@@ -24,10 +24,12 @@ import { parseGuide } from './parseGuide.ts';
  */
 
 export const GUIDE_MODULE_ID = 'virtual:user-guide';
+/** The guide the app shows: the Japanese translation. `docs/USER_GUIDE.md` stays as the English source. */
+export const GUIDE_FILE = 'docs/USER_GUIDE.ja.md';
 const RESOLVED = `\0${GUIDE_MODULE_ID}`;
 
 export function userGuidePlugin(root: string): Plugin {
-  const file = resolve(root, 'docs/USER_GUIDE.md');
+  const file = resolve(root, GUIDE_FILE);
   return {
     name: 'user-guide',
     resolveId: (id) => (id === GUIDE_MODULE_ID ? RESOLVED : null),

@@ -88,7 +88,15 @@ function blocks(tokens: readonly Token[]): GuideNode[] {
         if (h.depth > 3) {
           throw new GuideParseError(`a level-${String(h.depth)} heading (only 1-3 are styled)`, h.raw);
         }
-        return [{ k: 'h', level: h.depth as 1 | 2 | 3, id: ANCHOR_PREFIX + slug(h.text), v: inlines(h.tokens) }];
+        // `## はじめに {#getting-started}` keeps the English anchor: slug() keeps only ASCII word
+        // characters, so a Japanese heading would otherwise get an empty id, and the app links to
+        // `#guide-getting-started`, `#guide-faq` and `#guide-glossary` by name.
+        const explicit = /\s*\{#([a-z0-9-]+)\}\s*$/.exec(h.text);
+        const text = explicit ? h.text.slice(0, explicit.index) : h.text;
+        const id = explicit ? explicit[1]! : slug(text);
+        if (id === '') throw new GuideParseError('a heading with no ASCII words needs an explicit {#id}', h.raw);
+        const v = explicit ? inlines(marked.Lexer.lexInline(text)) : inlines(h.tokens);
+        return [{ k: 'h', level: h.depth as 1 | 2 | 3, id: ANCHOR_PREFIX + id, v }];
       }
       case 'paragraph': return [{ k: 'p', v: inlines((token as Tokens.Paragraph).tokens) }];
       case 'list': return [listOf(token as Tokens.List)];

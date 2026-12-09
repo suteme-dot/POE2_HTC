@@ -6,7 +6,10 @@ import {
   type GuideNode, type Inline,
 } from './guideTypes.ts';
 
-const guide = readFileSync('docs/USER_GUIDE.md', 'utf8');
+import { GUIDE_FILE } from './vitePlugin.ts';
+
+const GUIDES = { en: 'docs/USER_GUIDE.md', ja: GUIDE_FILE } as const;
+const read = (file: string): string => readFileSync(file, 'utf8');
 
 /** Every link reachable from a node, following nesting. */
 function hrefsOf(nodes: readonly GuideNode[]): string[] {
@@ -85,7 +88,36 @@ describe('anchors match what the guide already links to', () => {
   });
 });
 
-describe('the real docs/USER_GUIDE.md', () => {
+describe('a translated heading keeps its English anchor through {#id}', () => {
+  // A Japanese heading has no ASCII words to slug, so it names its anchor. The table of contents
+  // and every in-page link then keep working unchanged against the English ids.
+  it('takes the id from {#id} and leaves it out of the heading text', () => {
+    const [h] = parseGuide('## はじめに {#getting-started}');
+    expect(h?.k === 'h' && h.id).toBe(`${ANCHOR_PREFIX}getting-started`);
+    expect(h?.k === 'h' && plain(h.v)).toBe('はじめに');
+  });
+
+  it('keeps inline markup in a heading that names its id', () => {
+    const [h] = parseGuide('### `or` と代替 {#or-alternatives}');
+    expect(h?.k === 'h' && h.v.map((x) => x.k)).toEqual(['code', 'text']);
+  });
+
+  it('throws on a heading with no ASCII words and no {#id}, rather than an empty anchor', () => {
+    expect(() => parseGuide('## 用語集')).toThrow(GuideParseError);
+  });
+});
+
+describe('the translated guide has every anchor the English one has', () => {
+  // When the upstream guide gains or renames a section, this fails until the translation follows.
+  it('heading ids match one for one', () => {
+    const ids = (file: string): string[] =>
+      parseGuide(read(file)).flatMap((n) => (n.k === 'h' ? [n.id] : [])).sort();
+    expect(ids(GUIDES.ja)).toEqual(ids(GUIDES.en));
+  });
+});
+
+describe.each(Object.entries(GUIDES))('the real guide (%s)', (_lang, file) => {
+  const guide = read(file);
   const nodes = parseGuide(guide);
 
   it('parses without throwing, and yields the whole document', () => {

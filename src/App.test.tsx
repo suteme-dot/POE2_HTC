@@ -36,7 +36,7 @@ describe('the guide route', () => {
   it('shows the lab, not the guide, on arrival', () => {
     render(<App />);
     expect(screen.getByText('the crafting lab')).toBeVisible();
-    expect(screen.queryByRole('heading', { level: 1, name: /User Guide/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 1, name: /ユーザーガイド/ })).not.toBeInTheDocument();
   });
 
   it('shows the guide at #guide and comes back again', async () => {
@@ -45,11 +45,11 @@ describe('the guide route', () => {
 
     await user.click(screen.getByRole('button', { name: /初めての方へ/ }));
     await user.click(screen.getByRole('button', { name: /ガイド全文を読む/ }));
-    expect(await screen.findByRole('heading', { level: 1, name: /User Guide/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /ユーザーガイド/ })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /アプリに戻る/ }));
     await waitFor(() => {
-      expect(screen.queryByRole('heading', { level: 1, name: /User Guide/i })).not.toBeInTheDocument();
+      expect(screen.queryByRole('heading', { level: 1, name: /ユーザーガイド/ })).not.toBeInTheDocument();
     });
     expect(screen.getByText('the crafting lab')).toBeVisible();
   });
@@ -69,7 +69,7 @@ describe('the guide route', () => {
 
     await user.click(screen.getByRole('button', { name: /初めての方へ/ }));
     await user.click(screen.getByRole('button', { name: /ガイド全文を読む/ }));
-    await screen.findByRole('heading', { level: 1, name: /User Guide/i });
+    await screen.findByRole('heading', { level: 1, name: /ユーザーガイド/ });
 
     // Still in the tree, merely not on screen — this is the assertion that fails if App ever swaps
     // to `showGuide ? <GuidePage/> : <EngineLab/>`.
