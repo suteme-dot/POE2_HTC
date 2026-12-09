@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, type MockInstance } from 'vitest';
 
 /**
  * A TAB OLDER THAN THE LIVE SITE.
@@ -75,11 +75,13 @@ describe('servesNewerBuild — has the site moved on under this tab?', () => {
 });
 
 describe('engineClient — a solve that fails on a stale tab', () => {
-  const reportError = vi.fn();
+  // A real solver failure is logged to the console (this fork reports errors nowhere else); a stale tab
+  // is not a failure, so it must log nothing.
+  let logged: MockInstance<typeof console.error>;
+  const solverLogs = (): unknown[][] => logged.mock.calls.filter((c: unknown[]) => String(c[0]).startsWith('[solver'));
   beforeEach(() => {
     vi.resetModules();
-    reportError.mockReset();
-    vi.doMock('./sentry.ts', () => ({ reportError }));
+    logged = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     // The worker's data load fails the way the live site makes it fail.
     vi.doMock('./engine.ts', async (orig) => ({
       ...(await orig<typeof import('./engine.ts')>()),
@@ -89,7 +91,7 @@ describe('engineClient — a solve that fails on a stale tab', () => {
   });
   afterEach(() => {
     vi.unstubAllGlobals();
-    vi.doUnmock('./sentry.ts');
+    logged.mockRestore();
     vi.doUnmock('./engine.ts');
     document.head.innerHTML = '';
   });
@@ -100,7 +102,7 @@ describe('engineClient — a solve that fails on a stale tab', () => {
       new Response('<script type="module" src="./static/js/index-NEWHASH1.js"></script>', { status: 200 }))));
     const { solve, isAppUpdated } = await import('./engineClient.ts');
     await expect(solve(req).promise).rejects.toSatisfy(isAppUpdated);
-    expect(reportError).not.toHaveBeenCalled();
+    expect(solverLogs()).toEqual([]);
   });
 
   it('still reports a SolverError when the build is live — a real failure stays visible', async () => {
@@ -111,7 +113,7 @@ describe('engineClient — a solve that fails on a stale tab', () => {
     expect(isAppUpdated(err)).toBe(false);
     expect(err!.name).toBe('SolverError');
     expect(err!.message).toMatch(/price sheet \(HTTP 404/);
-    expect(reportError).toHaveBeenCalledTimes(1);
+    expect(solverLogs()).toHaveLength(1);
   });
 });
 
@@ -138,10 +140,10 @@ describe('engineClient — a worker that fails before anyone asks it anything', 
   beforeEach(() => {
     vi.resetModules();
     spawned.length = 0;
-    vi.doMock('./sentry.ts', () => ({ reportError: vi.fn() }));
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
     vi.stubGlobal('Worker', DeadOnArrival);
   });
-  afterEach(() => { vi.unstubAllGlobals(); vi.doUnmock('./sentry.ts'); });
+  afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
   it('is dropped, so the next solve starts a fresh one and fails loudly instead of hanging', async () => {
     const { prewarm, solve } = await import('./engineClient.ts');

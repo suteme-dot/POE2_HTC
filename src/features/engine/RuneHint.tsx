@@ -1,3 +1,4 @@
+import { elementWord, runeCaveat, runeLabel } from '../../lib/runeWords.ts';
 import React from 'react';
 import type { PatchData } from '../../../packages/engine/src/types.ts';
 import { runeHint } from '../../lib/engine';
@@ -43,8 +44,8 @@ const RuneHint: React.FC<{
   return (
     <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 rounded-md border border-sky-500/50 bg-sky-500/10 px-2 py-1.5 text-[11px] text-sky-700 dark:text-sky-300">
       <span>
-        {tx("<0>{v}× {v2}</0> is reachable: these {v3} are different families, so they can all sit on one item. Socket <1>{v4}</1>{v5} afterwards and every one of them becomes {v6}.", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>], { v: o.count, v2: o.element, v3: o.count, v4: o.rune, v5: cost ? ` (${cost})` : '', v6: o.element })}</span>
-      <span className="opacity-80">{o.caveat}</span>
+        {tx("<0>{v}× {v2}</0> is reachable: these {v3} are different families, so they can all sit on one item. Socket <1>{v4}</1>{v5} afterwards and every one of them becomes {v6}.", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>], { v: o.count, v2: elementWord(o.element), v3: o.count, v4: runeLabel(o.rune), v5: cost ? ` (${cost})` : '', v6: elementWord(o.element) })}</span>
+      <span className="opacity-80">{runeCaveat(o.rune, o.element)}</span>
     </p>
   );
 };

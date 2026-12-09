@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { DISCORD_URL } from './ReportProblem.tsx';
 import { openGuide } from '../../lib/guideRoute.ts';
 import { useMode } from '../../lib/workspace';
 import { t } from '../../i18n/index.ts';
@@ -58,7 +57,6 @@ export const QUOTED_UI = [
 // small on purpose — raising those too would just make the panel shout.
 const P = 'text-sm leading-relaxed text-muted-foreground';
 const LABEL = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
-const LINK = 'underline underline-offset-2 hover:text-foreground';
 const OL = `${P} ml-4 list-decimal space-y-1 marker:text-muted-foreground`;
 
 /** A control named in the copy. Bold, so the words a reader hunts for on screen stand out. */
@@ -148,11 +146,6 @@ const UserGuide: React.FC = () => {
               className="text-xs font-medium text-primary underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
             >
               {t('Read the full guide →')}</button>
-            <a
-              href={DISCORD_URL} target="_blank" rel="noopener noreferrer"
-              className={`text-xs text-muted-foreground ${LINK}`}
-            >
-              {t('Ask on Discord')}</a>
             <span className="text-xs text-muted-foreground">
               {tx("— something wrong? Use <0>🐛</0> Report a problem, up top.", [<span key="0" aria-hidden="true">{null}</span>])}</span>
           </div>

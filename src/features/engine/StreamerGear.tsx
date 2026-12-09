@@ -1,4 +1,5 @@
 import { modName } from '../../i18n/gameTerms.ts';
+import { elementWord, runeCaveat, runeLabel } from '../../lib/runeWords.ts';
 import React, { useEffect, useMemo, useState } from 'react';
 import type { PatchData } from '../../../packages/engine/src/types.ts';
 import { Button } from '../../components/ui/button';
@@ -225,7 +226,7 @@ const StreamerGear: React.FC<{ data: PatchData; routes?: GearRoutes }> = ({ data
               BEFORE the buttons, because it changes what two of the three of them do. */}
           {reading.rune && (
             <p className="rounded border border-sky-500/40 bg-sky-500/5 px-2 py-1.5 text-[11px] text-sky-200">
-              {tx("<0>This one was made with a rune.</0> It holds two modifiers of one family, which no amount of currency can roll — so the craft aims at <1>{v} cross-family modifiers</1> ({v2}) and finishes by socketing a <2>{v3}</2>, which converts them all to {v4}.<3> Craft this from scratch</3> and <4>I have some of these</4> plan that craft; <5>I own this one</5> loads the {v5} this planner can hold.<6/>{v6}", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>, <strong key="2">{null}</strong>, <em key="3">{null}</em>, <em key="4">{null}</em>, <em key="5">{null}</em>, <br key="6" />], { v: goalCount(reading), v2: reading.rune.converts.join(' and '), v3: reading.rune.rune, v4: reading.rune.element, v5: placedCount(reading), v6: reading.rune.caveat })}
+              {tx("<0>This one was made with a rune.</0> It holds two modifiers of one family, which no amount of currency can roll — so the craft aims at <1>{v} cross-family modifiers</1> ({v2}) and finishes by socketing a <2>{v3}</2>, which converts them all to {v4}.<3> Craft this from scratch</3> and <4>I have some of these</4> plan that craft; <5>I own this one</5> loads the {v5} this planner can hold.<6/>{v6}", [<strong key="0">{null}</strong>, <strong key="1">{null}</strong>, <strong key="2">{null}</strong>, <em key="3">{null}</em>, <em key="4">{null}</em>, <em key="5">{null}</em>, <br key="6" />], { v: goalCount(reading), v2: reading.rune.converts.join(t(', ')), v3: runeLabel(reading.rune.rune), v4: elementWord(reading.rune.element), v5: placedCount(reading), v6: runeCaveat(reading.rune.rune, reading.rune.element) })}
             </p>
           )}
 

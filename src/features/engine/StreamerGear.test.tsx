@@ -165,7 +165,7 @@ describe('an item a rune made', () => {
     const note = (await screen.findByText(/ルーンを使って作られています/)).closest('p')!;
     // Named twice on purpose — once as the step that finishes the craft, once in the caveat about
     // what it converts — so this asserts the paragraph, not a unique node.
-    expect(note.textContent).toMatch(/passion-of-aldur/);
+    expect(note.textContent).toMatch(/Passion of Aldur/);
     expect(note.textContent).toMatch(/ファミリーの異なる/);
   });
 });

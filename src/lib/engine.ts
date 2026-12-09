@@ -64,10 +64,11 @@ import pricesUrl from '../../data/patches/0.5.0/prices.json?url';
 import jaModsUrl from '../../data/i18n/ja/mods.json?url';
 import jaBasesUrl from '../../data/i18n/ja/bases.json?url';
 import jaCurrenciesUrl from '../../data/i18n/ja/currencies.json?url';
+import jaRunesUrl from '../../data/i18n/ja-extra/runes.json?url';
 import { t } from '../i18n/index.ts';
 import {
   gameTermsFromFiles, installGameTerms, modName, modTextJa, termJa, termLabel,
-  type BasesTermFile, type CurrenciesTermFile, type ModsTermFile,
+  type BasesTermFile, type CurrenciesTermFile, type ModsTermFile, type RuneTerms,
 } from '../i18n/gameTerms.ts';
 
 // Re-export the UI-shaped types so components keep importing them from '../../lib/engine'.
@@ -124,12 +125,14 @@ async function jsonOf<T>(res: Response, what: string): Promise<T> {
  */
 async function loadGameTerms(): Promise<void> {
   try {
-    const [mods, bases, currencies] = await Promise.all([
+    const [mods, bases, currencies, runes] = await Promise.all([
       fetch(jaModsUrl).then((r) => jsonOf<ModsTermFile>(r, 'the Japanese mod names')),
       fetch(jaBasesUrl).then((r) => jsonOf<BasesTermFile>(r, 'the Japanese base names')),
       fetch(jaCurrenciesUrl).then((r) => jsonOf<CurrenciesTermFile>(r, 'the Japanese currency names')),
+      // The supplement is optional: without it the runes alone stay English.
+      fetch(jaRunesUrl).then((r) => jsonOf<RuneTerms>(r, 'the Japanese rune names')).catch(() => undefined),
     ]);
-    installGameTerms(gameTermsFromFiles(mods, bases, currencies));
+    installGameTerms(gameTermsFromFiles(mods, bases, currencies, runes));
   } catch (err) {
     if (import.meta.env.DEV) console.warn('[i18n] game-term tables not loaded; names stay English', err);
   }
@@ -204,8 +207,8 @@ export function priceBasis(eng: { prices: Prices }): EnginePriceBasis {
 // ── Listing ───────────────────────────────────────────────────────────────────
 
 /** `textJa` for a mod, as an optional field: absent when the term table has no Japanese for it. */
-const textJaOf = (id: string): { textJa?: string } => {
-  const ja = modTextJa(id);
+const textJaOf = (id: string, en: string): { textJa?: string } => {
+  const ja = modTextJa(id, en);
   return ja === undefined ? {} : { textJa: ja };
 };
 
@@ -262,7 +265,7 @@ export function listPerfectEssences(data: PatchData, baseId: string): EngineMod[
       const values = (tier.ranges ?? []).map(rollLabel).filter((v) => v !== '');
       const range = values[0] ?? '';
       return [{
-        id: mod.id, text: mod.text ?? mod.id, ...textJaOf(mod.id), type, family: mod.family,
+        id: mod.id, text: mod.text ?? mod.id, ...textJaOf(mod.id, mod.text ?? mod.id), type, family: mod.family,
         ...(mod.families && mod.families.length > 1 ? { families: mod.families } : {}),
         source: mod.alloy === true ? 'alloy' : 'perfect',
         tiers: [{ display: 1, name: tier.name, ilvl: tier.ilvl, label: t('{v0} · ilvl {v1}{v2}', { v0: termJa(tier.name) ?? tier.name, v1: tier.ilvl, v2: range ? ` · ${range}` : '' }), range, values }],
@@ -289,7 +292,7 @@ export function listDesecrated(data: PatchData, baseId: string): EngineMod[] {
       const values = (tier.ranges ?? []).map(rollLabel).filter((v) => v !== '');
       const range = values[0] ?? '';
       return [{
-        id: mod.id, text: mod.text ?? mod.id, ...textJaOf(mod.id), type, family: mod.family,
+        id: mod.id, text: mod.text ?? mod.id, ...textJaOf(mod.id, mod.text ?? mod.id), type, family: mod.family,
         ...(mod.families && mod.families.length > 1 ? { families: mod.families } : {}),
         source: 'desecrated',
         tiers: [{ display: 1, name: tier.name, ilvl: tier.ilvl, label: t('desecrated · ilvl {v0}{v1}', { v0: tier.ilvl, v1: range ? ` · ${range}` : '' }), range, values }],

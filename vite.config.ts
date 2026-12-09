@@ -52,12 +52,12 @@ const asText = (source: string | Uint8Array): string =>
 /**
  * The original filename of an emitted asset, across Rollup's `name` (deprecated) and `names`.
  *
- * The Japanese term tables (`data/i18n/ja/`) are renamed `ja-<name>`: their `mods.json` would otherwise
+ * The Japanese term tables (`data/i18n/ja/`, `data/i18n/ja-extra/`) are renamed `ja-<name>`: their `mods.json` would otherwise
  * be taken for the patch data's, projected onto `Mod` (which would empty it) and offered to the preload.
  */
 const sourceName = (info: { names?: readonly string[]; name?: string | undefined; originalFileNames?: readonly string[] }): string => {
   const name = info.names?.[0] ?? info.name ?? ""
-  return info.originalFileNames?.some((f) => f.replace(/\\/g, "/").includes("data/i18n/ja/")) ? `ja-${name}` : name
+  return info.originalFileNames?.some((f) => /data\/i18n\/ja(-extra)?\//.test(f.replace(/\\/g, "/"))) ? `ja-${name}` : name
 }
 
 /** The bytes a patch-data asset ships as. Minified always; the mods file also projected onto `Mod`. */
@@ -127,33 +127,6 @@ function preloadPatchData(): Plugin {
   }
 }
 
-/**
- * Say out loud when a production build ships with no error reporting.
- *
- * `VITE_SENTRY_DSN` is read at BUILD time — Vite inlines `import.meta.env.*` as a literal, so with
- * the variable unset the guard in src/lib/sentry.ts is provably true and Rollup deletes the whole
- * init. The build succeeds, the site works, and not one error ever reaches anybody. That is a bad
- * thing to discover from a user report, and nothing in the pipeline mentioned it.
- *
- * A WARNING rather than a hard failure: reporting being off does not break the app, and failing the
- * build would take the site down over telemetry config — a worse outcome than the one being fixed.
- */
-function warnIfUnmonitored(): Plugin {
-  return {
-    name: "warn-if-unmonitored",
-    apply: "build",
-    configResolved(config) {
-      if (config.env.VITE_SENTRY_DSN || config.mode !== "production") return
-      config.logger.warn(
-        "\n  \x1b[33m⚠  No VITE_SENTRY_DSN — this build reports no errors to anyone.\x1b[0m\n" +
-        "     Sentry's init is dead-code-eliminated without it, by design.\n" +
-        "     To turn it on: Vercel → Settings → Environment Variables → VITE_SENTRY_DSN,\n" +
-        "     then redeploy. It is read at build time, so a redeploy is required.\n"
-      )
-    },
-  }
-}
-
 // Bundle analysis is OPT-IN (`ANALYZE=1 npm run build`) so an ordinary build stays byte-identical —
 // the visualiser only writes a report, but keeping it out of the default pipeline means CI and
 // deploys can never be affected by it. Opens nothing; writes dist/stats.html.
@@ -165,7 +138,6 @@ export default defineConfig({
     shipPatchData(),
     userGuidePlugin(__dirname),
     preloadPatchData(),
-    warnIfUnmonitored(),
     ...(analyze ? [visualizer({ filename: "dist/stats.html", gzipSize: true, brotliSize: false })] : []),
   ],
   base: "./",
@@ -181,15 +153,11 @@ export default defineConfig({
     /**
      * Source maps, served publicly alongside the bundles.
      *
-     * Without them a Sentry issue reads `index-R5rPqtGC.js:1:284729` inside a function called `Xe` —
-     * you learn that something broke and on which craft, but not where. With them the stack names the
-     * real file and line.
+     * Without them an error in the browser console reads `index-R5rPqtGC.js:1:284729` inside a
+     * function called `Xe`. With them the stack names the real file and line.
      *
-     * Public is the right trade HERE specifically: this repo is public and AGPL-3.0, so the source is
-     * already readable on GitHub and a `.map` reveals nothing new. That is also what makes this the
-     * cheap option — the alternative (`'hidden'` plus @sentry/vite-plugin uploading them) needs a
-     * SENTRY_AUTH_TOKEN, which unlike a DSN is a real secret to store and rotate. Reach for that only
-     * if this repo ever stops being public.
+     * Public is fine: the site's source is public under AGPL-3.0 anyway, so a `.map` reveals nothing
+     * new.
      *
      * Users do not pay for them: a browser fetches a `.map` only when devtools are open, so the cost
      * is deploy size, not page weight.

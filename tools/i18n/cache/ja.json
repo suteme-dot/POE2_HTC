@@ -1458,5 +1458,19 @@
   "the target item": "目標のアイテム",
   "a tablet holds one of these at a time — you picked “{v}”": "石板にはこのうち1つしか付けられません — 選択済み：「{v}」",
   "Copy the item from the game running in English. Text copied from the Japanese client cannot be read.": "アイテムは英語で起動したゲームからコピーしてください。日本語クライアントからコピーしたテキストは読み取れません。",
-  "Japanese names of modifiers, bases and currencies: PoE2DB (poe2db.tw), CC BY-NC-SA 3.0. A name it has no Japanese for is shown in English.": "Mod・ベース・通貨の日本語名：PoE2DB（poe2db.tw）、CC BY-NC-SA 3.0。日本語名のないものは英語で表示しています。"
+  "Japanese names of modifiers, bases and currencies: PoE2DB (poe2db.tw), CC BY-NC-SA 3.0. A name it has no Japanese for is shown in English.": "Mod・ベース・通貨の日本語名：PoE2DB（poe2db.tw）、CC BY-NC-SA 3.0。日本語名のないものは英語で表示しています。",
+  "Socketing {rune} spends a rune socket and converts EVERY {list} “gain as extra” modifier on the item to {element} — including any you meant to keep.": "{rune}をソケットするとルーンのソケットを1つ使い、アイテムにある{list}の「追加ダメージとして獲得」Mod をすべて{element}に変換します。残したかったものも変換されます。",
+  ", ": "、",
+  "other": "その他",
+  "Feedback and requests": "ご意見・要望",
+  "Feedback and requests — opens a form": "ご意見・要望 — フォームを開きます",
+  "Version {version} — open this site’s source": "v{version} ソース — このサイトのソースコードを開きます",
+  "Source": "ソース",
+  "Based on {name} ({licence}).": "元のアプリ：{name}（{licence}）。",
+  "Original app": "元のアプリ",
+  "This site’s source": "このサイトのソースコード",
+  "An unofficial fan site, not affiliated with or endorsed by Grinding Gear Games.": "Grinding Gear Games とは関係のない、非公式のファンサイトです。",
+  "Tell us through the feedback form": "ご意見フォームから知らせてください",
+  "Problem report — copy this and paste it into the feedback form": "問題の報告 — これをコピーして、ご意見フォームなどに貼り付けてください",
+  "Paste it into the feedback form": "ご意見フォームに貼り付ける"
 }

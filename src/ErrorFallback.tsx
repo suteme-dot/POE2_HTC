@@ -1,5 +1,5 @@
 import React from 'react';
-import { DISCORD_URL } from './features/engine/ReportProblem';
+import { SITE } from './siteConfig.ts';
 import { t } from './i18n/index.ts';
 
 /**
@@ -45,11 +45,13 @@ export function ErrorFallback() {
           {fromLink && <button onClick={clean} style={button(true)}>{t('Start fresh')}</button>}
           <button onClick={() => window.location.reload()} style={button(!fromLink)}>{t('Reload')}</button>
         </div>
-        <p style={{ margin: '1.5rem 0 0', fontSize: '0.85rem', color: '#8f939c' }}>
-          {t('Keeps happening?')}{' '}
-          <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" style={{ color: '#98849a' }}>
-            {t('Tell us on Discord')}</a>
-        </p>
+        {SITE.feedbackUrl !== '' && (
+          <p style={{ margin: '1.5rem 0 0', fontSize: '0.85rem', color: '#8f939c' }}>
+            {t('Keeps happening?')}{' '}
+            <a href={SITE.feedbackUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#98849a' }}>
+              {t('Tell us through the feedback form')}</a>
+          </p>
+        )}
       </div>
     </div>
   );

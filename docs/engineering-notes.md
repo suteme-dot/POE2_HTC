@@ -1386,6 +1386,10 @@ Enforced in `packages/engine` (mostly `probability.ts`).
   names, not the English abbreviations. A multi-line modifier whose Japanese has numbers on more than one
   line is shown in ENGLISH when values are filled in: the tables' README says the Japanese line order
   can differ and must not be matched line by line, and 123 such mods exist.
+  The rune supplement (`data/i18n/ja-extra/runes.json`, 2026-12-09) holds what the main tables lacked: the
+  8 rune names, the 6 pool names and all 66 rune-pool modifier texts, paired row by row between the /us
+  and /jp pages of each rune and kept only where the `#` count and line count agree. A rune-pool modifier
+  is looked up by its ENGLISH text (`modTextJa(id, en)`), since the same modifier has an id per base.
 
 ## Tablets
 
@@ -1419,6 +1423,15 @@ is under Data pipeline and what ships.
   can be typed in ex, chaos or div, and the shown unit is remembered per browser.
 
 ## Deploy, monitoring and security
+
+- **This fork (2026-12-09) sends nothing and has no server code.** Sentry, Vercel Analytics, BotID and
+  `api/feedback.ts` were removed rather than switched off: they reported to the original author's
+  projects, which a Japanese copy has no business doing. The CSP's `connect-src` is `'self'`; `vercel.json`
+  has no rewrites. Feedback is a plain link to `SITE.feedbackUrl` (`src/siteConfig.ts`, a form the
+  maintainer runs), hidden while empty. The page head carries no absolute URL until the site has its own
+  address (`socialMeta.test.ts`): the original's `canonical`, `og:url` and sitemap pointed at poe2htc.com,
+  and copied unchanged they would have sent search engines there. The notes below that describe Sentry,
+  BotID or the feedback function are the original app's history.
 
 - **Work lands on `beta`, production is `main`, and the gap between them is the point** (2026-09-02,
   replacing `revival`). Vercel builds every branch, so `beta` has its own preview URL — which is the

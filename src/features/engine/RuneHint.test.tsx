@@ -33,8 +33,9 @@ describe('the rune hint', () => {
 
   it('names the rune, the result and the price once two are chosen', () => {
     const text = show([FIRE, COLD]);
-    expect(text).toMatch(/passion-of-aldur/);
-    expect(text).toMatch(/2× fire/);
+    expect(text).toMatch(/Passion of Aldur/);
+    expect(text).not.toMatch(/passion-of-aldur/); // the rune's name, never its internal id
+    expect(text).toMatch(/2× 火/);
     expect(text).toMatch(/12\.1 ex/);
   });
 
@@ -45,8 +46,8 @@ describe('the rune hint', () => {
    */
   it('states the socket it spends and the conversion it forces', () => {
     const text = show([FIRE, COLD]);
-    expect(text).toMatch(/rune socket/);
-    expect(text).toMatch(/EVERY/);
+    expect(text).toMatch(/ルーンのソケットを1つ使い/);
+    expect(text).toMatch(/Mod をすべて火に変換します/);
   });
 
   /**
@@ -55,7 +56,7 @@ describe('the rune hint', () => {
    */
   it('quotes no price at all when the sheet has none, rather than quoting zero', () => {
     const text = show([FIRE, COLD], {});
-    expect(text).toMatch(/passion-of-aldur/);
+    expect(text).toMatch(/Passion of Aldur/);
     expect(text).not.toMatch(/ex\b/);
   });
 
@@ -83,7 +84,7 @@ describe('the rune hint', () => {
     ];
     const text = render(<RuneHint data={data} baseId="Staves" targets={targets} prices={PRICED} rates={RATES} />)
       .container.textContent ?? '';
-    expect(text).toMatch(/2× fire/);
+    expect(text).toMatch(/2× 火/);
     expect(text).not.toMatch(/3×/);
   });
 });

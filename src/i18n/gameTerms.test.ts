@@ -2,10 +2,11 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  baseName, gameTermsFromFiles, installGameTerms, matchesSearch, modName, modNameWithValues, modTextJa,
-  searchKey, termLabel, tierName,
-  type BasesTermFile, type CurrenciesTermFile, type ModsTermFile,
+  baseName, currencyJa, gameTermsFromFiles, installGameTerms, matchesSearch, modName, modNameWithValues, modTextJa,
+  runePoolJa, searchKey, termLabel, tierName,
+  type BasesTermFile, type CurrenciesTermFile, type ModsTermFile, type RuneTerms,
 } from './gameTerms.ts';
+import { runeLabel } from '../lib/runeWords.ts';
 import { loadShippedPatch } from '../../packages/engine/src/loadPatch.ts';
 import { loadFrozenPrices } from '../../packages/optimizer/src/frozenPrices.ts';
 import { listMods, optimize } from '../lib/engine.ts';
@@ -162,5 +163,41 @@ describe('the true cost’s moves are named in Japanese', () => {
 
   it('keeps the English names without the tables', () => {
     expect(name({ currency: 'exalt', strength: 'greater', side: 'prefix' })).toBe('Exalt (Sinistral, Greater)');
+  });
+});
+
+describe('runes and their modifiers, from the supplementary PoE2DB table', () => {
+  // data/i18n/ja-extra/runes.json: the rune names and rune-pool modifiers the main tables lack.
+  const RUNES = JSON.parse(readFileSync('data/i18n/ja-extra/runes.json', 'utf8')) as RuneTerms;
+  const WITH_RUNES = gameTermsFromFiles(
+    json<ModsTermFile>('mods.json'), json<BasesTermFile>('bases.json'), json<CurrenciesTermFile>('currencies.json'), RUNES,
+  );
+
+  it('names a rune whether the app spells it with a typographic or a plain apostrophe', () => {
+    installGameTerms(WITH_RUNES);
+    expect(currencyJa('Astrid’s Creativity')).toBe('アストリッドの創造性');
+    expect(currencyJa("Thrud's Might")).toBe('スルードの力');
+    expect(runeLabel('serles-triumph')).toBe('セールの凱旋');
+    expect(runePoolJa('destruction')).toBe('デストラクション');
+  });
+
+  it('shows a rune-pool modifier in Japanese, found by its English text since its id differs per base', () => {
+    installGameTerms(WITH_RUNES);
+    expect(modTextJa(RUNE_MOD, '#% reduced Duration of Ailments on You')).toBe('プレイヤーに対する状態異常の持続時間が#%減少する');
+    const data = loadShippedPatch('data/patches/0.5.0');
+    const listed = listMods(data, 'Body_Armours_dex', ['medveds-tending']);
+    const m = [...listed.prefixes, ...listed.suffixes].find((x) => x.id === RUNE_MOD)!;
+    expect(modLabel(m)).toBe('プレイヤーに対する状態異常の持続時間が#%減少する');
+  });
+
+  it('covers every rune-pool modifier the app can list', () => {
+    const data = loadShippedPatch('data/patches/0.5.0');
+    const texts = new Set([...data.mods.values()].filter((m) => m.id.includes('/Rune_')).map((m) => m.text ?? m.id));
+    expect([...texts].filter((x) => RUNES.modText[x] === undefined)).toEqual([]);
+  });
+
+  it('keeps the rune English without the supplement', () => {
+    installGameTerms(TABLES);
+    expect(runeLabel('serles-triumph')).toBe('Serle’s Triumph');
   });
 });

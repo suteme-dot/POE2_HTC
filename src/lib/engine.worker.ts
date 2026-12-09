@@ -17,9 +17,8 @@ export type WorkerRequest = { readonly id: number; readonly req: SolveRequest };
 export type WorkerResponse =
   | { readonly id: number; readonly type: 'progress'; readonly progress: SolveProgress }
   | { readonly id: number; readonly type: 'done'; readonly result: SolveResult }
-  // `stack` is carried because the main thread is the only side with Sentry on it: a worker error
-  // with no stack arrives in the issue tracker as a bare sentence and is nearly useless. See
-  // engineClient.ts, which rebuilds an Error from these two fields before reporting it.
+  // `stack` is carried so the main thread can log a real stack: a worker error with no stack is a bare
+  // sentence and nearly useless. See engineClient.ts, which rebuilds an Error from these two fields.
   | { readonly id: number; readonly type: 'error'; readonly message: string; readonly stack?: string };
 
 const post = (msg: WorkerResponse): void => { (self as unknown as DedicatedWorkerGlobalScope).postMessage(msg); };
@@ -62,9 +61,7 @@ self.onmessage = async (e: MessageEvent<WorkerRequest>): Promise<void> => {
     // This USED to be where the planner's own "that target is illegal" refusals surfaced. It mostly
     // is not any more: `runSolve` wraps both planners (`frontierOrReason`, `markovOrReason`) and turns
     // their refusals into a `reason` on a result that returns normally. So what reaches here should be
-    // genuinely unexpected, which is why engineClient reports it to Sentry. If the issue tracker fills
-    // with validation sentences, that is the signal that some path is not wrapped — not a reason to
-    // stop reporting.
+    // genuinely unexpected, which is why engineClient logs it as an error.
     post({
       id, type: 'error',
       message: err instanceof Error ? err.message : String(err),

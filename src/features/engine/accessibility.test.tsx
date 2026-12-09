@@ -192,7 +192,7 @@ describe('header actions are reachable by name', () => {
   it('every action has a real name, not an emoji', async () => {
     const App = (await import('../../App')).default;
     render(<App />);
-    for (const name of [/アプリを評価/, /次は何をしますか/, /問題を報告/, /Discord コミュニティに参加/, /プロジェクトを支援する/]) {
+    for (const name of [/問題を報告/, /ソース/]) {
       expect(screen.getByRole('button', { name })).toBeInTheDocument();
     }
     // Nothing is named by an emoji alone.
@@ -209,20 +209,14 @@ describe('header actions are reachable by name', () => {
     expect(trigger).toHaveAttribute('aria-controls');
   });
 
-  it('the rating trigger is a disclosure too, and opens the panel it names', async () => {
+  // The original app's header sent players to its author's Discord, donation page and rating inbox.
+  // None of those are this site's, so none of them may come back.
+  it('offers none of the original app’s channels', async () => {
     const App = (await import('../../App')).default;
-    const user = userEvent.setup();
     render(<App />);
-    const trigger = screen.getByRole('button', { name: /アプリを評価/ });
-    expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    await user.click(trigger);
-    expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    expect(document.getElementById(trigger.getAttribute('aria-controls')!)).toHaveTextContent(/評価はとても助かります/);
-
-    const next = screen.getByRole('button', { name: /次は何をしますか/ });
-    await user.click(next);
-    expect(next).toHaveAttribute('aria-expanded', 'true');
-    expect(document.getElementById(next.getAttribute('aria-controls')!)).toHaveTextContent(/ご自身の言葉で/);
+    for (const name of [/Discord/, /支援/, /評価/, /次は何/]) {
+      expect(screen.queryByRole('button', { name })).toBeNull();
+    }
   });
 });
 

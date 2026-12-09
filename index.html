@@ -8,41 +8,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- SEO Meta Tags -->
-    <title>POE2HTC - Path of Exile 2 クラフト計算・最適化ツール</title>
-    <meta name="description" content="無料の Path of Exile 2 クラフト計算ツールです。最適なクラフトのルート、上手に進めた場合の真の期待コスト、実際の成功率を、リアルタイムの市場データで価格を算出して調べられます。すべてブラウザ上で動作します。" />
-    <meta name="keywords" content="Path of Exile 2, PoE2, crafting calculator, item crafting, currency optimizer, crafting simulator, PoE2 tools, path of exile crafting" />
-    <meta name="author" content="Dboire" />
-    
-    <!-- Open Graph / Social Media.
-         The image is rendered from scripts/og-card.html by `npm run og` — edit the card, not the jpg.
+    <!-- SEO Meta Tags. The site's name and address are set in src/siteConfig.ts and README.ja.md;
+         keep this title and the fallback <h1> below in step with SITE.name there. -->
+    <title>PoE2 クラフト計算（日本語版） - Path of Exile 2 クラフト計算ツール</title>
+    <meta name="description" content="Path of Exile 2 のクラフト計算ツール（日本語版）です。最適なクラフトのルート、上手に進めた場合の真の期待コスト、実際の成功率を、poe.ninja の市場データで価格を算出して調べられます。すべてブラウザ上で動作します。" />
+    <meta name="keywords" content="Path of Exile 2, PoE2, クラフト, クラフト計算, PoE2 ツール, crafting calculator" />
 
-         The ?v= IS the point of that query string, not decoration. Discord, Slack, X and Facebook all
-         cache a link preview against the image URL and hold it for a long time, so replacing the file
-         at the same path leaves everyone who has seen the old card still seeing it — including in
-         messages already posted. Bump the number whenever the image changes; the URL is the only
-         cache key any of them expose. -->
+    <!-- Open Graph / Social Media. No absolute URL and no image until the site has its own address:
+         an og:url or canonical pointing anywhere else would send search engines and link previews
+         to that other site. README.ja.md says how to add them once the address is fixed. -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://poe2htc.com/" />
-    <meta property="og:title" content="POE2HTC - Path of Exile 2 クラフト計算ツール" />
-    <meta property="og:description" content="無料の Path of Exile 2 クラフト計算ツールです。最適なルート、真の期待コスト、実際の成功率を、リアルタイムの市場データで価格を算出して調べられます。" />
-    <meta property="og:image" content="https://poe2htc.com/og.jpg?v=2" />
-    <meta property="og:image:width" content="2400" />
-    <meta property="og:image:height" content="1260" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:alt" content="POE2 HTC — 「Path of Exile 2 のクラフトは、推測ではなく解く」の文の上に金槌と金床のロゴ。最適ルート、真の期待コスト、正確な成功率、リアルタイム価格" />
-    <meta property="og:site_name" content="POE2 HTC" />
-    
+    <meta property="og:title" content="PoE2 クラフト計算（日本語版）" />
+    <meta property="og:description" content="Path of Exile 2 のクラフト計算ツール（日本語版）です。最適なルート、真の期待コスト、実際の成功率を、poe.ninja の市場データで価格を算出して調べられます。" />
+    <meta property="og:site_name" content="PoE2 クラフト計算（日本語版）" />
+
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://poe2htc.com/" />
-    <meta name="twitter:title" content="POE2HTC - Path of Exile 2 クラフト計算ツール" />
-    <meta name="twitter:description" content="無料の Path of Exile 2 クラフト計算ツールです。最適なルート、真の期待コスト、実際の成功率を、リアルタイムの市場データで価格を算出して調べられます。" />
-    <meta name="twitter:image" content="https://poe2htc.com/og.jpg?v=2" />
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://poe2htc.com/" />
-    
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="PoE2 クラフト計算（日本語版）" />
+    <meta name="twitter:description" content="Path of Exile 2 のクラフト計算ツール（日本語版）です。最適なルート、真の期待コスト、実際の成功率を調べられます。" />
+
     <!-- Caching is set by real response headers in vercel.json, not here: browsers ignore
          http-equiv Cache-Control for the document and never applied it to subresources at all. The
          tags that used to sit here said "no-store", which is the opposite of what this site wants —
@@ -80,9 +64,9 @@
     -->
     <div id="root">
       <main style="max-width:44rem;margin:0 auto;padding:3rem 1.25rem;font-family:system-ui,sans-serif;color:#e7e5e4">
-        <h1 style="font-size:1.6rem;margin:0 0 .75rem">POE2HTC — Path of Exile 2 クラフト計算ツール</h1>
+        <h1 style="font-size:1.6rem;margin:0 0 .75rem">PoE2 クラフト計算（日本語版） — Path of Exile 2 クラフト計算ツール</h1>
         <p style="line-height:1.6;margin:0 0 1rem">
-          ベースと欲しい Mod を指定すると、アイテムのクラフト方法とそのコストを算出します。確率は Path of Exile 2 の実際の Mod ウェイトプールから正確に計算しており（シミュレーションではありません）、すべてのルートは poe.ninja のリアルタイム市場データで価格を付けています。
+          ベースと欲しい Mod を指定すると、アイテムのクラフト方法とそのコストを算出します。確率は Path of Exile 2 の実際の Mod ウェイトプールから正確に計算しており（シミュレーションではありません）、すべてのルートは poe.ninja の市場データ（毎日更新）で価格を付けています。
         </p>
         <ul style="line-height:1.7;padding-left:1.1rem;margin:0 0 1rem">
           <li>白ベース、または手持ちのアイテムからクラフトをプランします</li>
@@ -91,7 +75,7 @@
           <li>予算モード、所持していない通貨、共有リンク</li>
         </ul>
         <p style="line-height:1.6;margin:0">
-          無料、アカウント不要、インストール不要です。エンジン全体がブラウザ上で動作します。
+          無料、アカウント不要、インストール不要です。エンジン全体がブラウザ上で動作します。元のアプリは POE2 How To Craft（AGPL-3.0）です。Grinding Gear Games とは関係のない非公式のファンサイトです。
           <noscript><strong>JavaScript を有効にする必要があります。</strong></noscript>
         </p>
       </main>

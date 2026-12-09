@@ -10,7 +10,6 @@
 
 import type { SolveProgress, SolveRequest, SolveResult } from './solve.ts';
 import type { WorkerRequest, WorkerResponse } from './engine.worker.ts';
-import { reportError } from './sentry.ts';
 
 /** Thrown into the rejected promise when a solve is cancelled or superseded. Not a failure. */
 export class SolveCancelled extends Error {
@@ -86,16 +85,10 @@ let inFlight: InFlight | null = null;
 let nextId = 1;
 
 /**
- * Turn a worker failure into a reported Error on the main thread.
- *
- * **The worker carries no Sentry SDK, deliberately.** It would be the whole 158 kB (gzip) of it, on a
- * thread whose entire job is to keep heavy work off the one the user is looking at — and this app
- * spawns a fresh worker on every cancel. The main thread already has the SDK loaded, and the worker
- * already had an error channel to it, so the cheap move is to send the stack across and report from
- * here. Nothing new is downloaded and nothing about the worker's startup cost changes.
+ * Turn a worker failure into an Error on the main thread, logged to the console.
  *
  * The stack belongs to worker code, so the frames are real but the SOURCE is the worker bundle
- * (`engine.worker-*.js`), not the entry chunk. `tags.origin` says which handler saw it so a crash in
+ * (`engine.worker-*.js`), not the entry chunk. `origin` says which handler saw it so a crash in
  * the solver is not filed next to one in the UI.
  *
  * Cancellation never reaches here: `cancelInFlight` rejects with `SolveCancelled` directly, without
@@ -106,7 +99,8 @@ function fromWorker(message: string, stack: string | undefined, origin: string):
   const err = new Error(message);
   err.name = 'SolverError';
   if (stack) err.stack = stack;
-  reportError(err, { tags: { origin } });
+  // Logged here, for a player's console and the "問題を報告" copy; this fork sends errors nowhere.
+  console.error(`[solver:${origin}]`, err);
   return err;
 }
 

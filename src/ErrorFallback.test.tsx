@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ErrorFallback } from './ErrorFallback';
-import { ErrorBoundary } from './lib/sentry';
+import { ErrorBoundary } from './lib/errorBoundary';
 
 /**
  * This pair is the app's last line of defence, so the bar is different from other components: it has
@@ -79,10 +79,11 @@ describe('ErrorFallback', () => {
     expect(screen.getByRole('button', { name: /再読み込み/ })).toBeInTheDocument();
   });
 
-  it('always offers somewhere to report it', () => {
-    setUrl('https://poe2htc.com/');
+  // The original app pointed here at its author's Discord, which is not this site's to send people to.
+  // The site's own form takes its place when one is set (SITE.feedbackUrl); with none set, no link.
+  it('sends no one to another site’s channel', () => {
+    setUrl('https://example.test/');
     render(<ErrorFallback />);
-    const link = screen.getByRole('link', { name: /discord/i });
-    expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
+    expect(screen.queryByRole('link', { name: /discord/i })).toBeNull();
   });
 });

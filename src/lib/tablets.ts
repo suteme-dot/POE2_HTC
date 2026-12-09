@@ -65,7 +65,7 @@ export function listTablets(data: PatchData): TabletBase[] {
         return ids
           .map((id): TabletMod => {
             const mod = resolveMod(data, id);
-            const ja = modTextJa(id);
+            const ja = modTextJa(id, mod.text ?? id);
             return {
               id, text: mod.text ?? id, ...(ja === undefined ? {} : { textJa: ja }),
               side: type, share: mod.tiers[0]!.weight / total, seen: seenOf(id),

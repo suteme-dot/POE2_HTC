@@ -3,8 +3,8 @@
 A React web app (poe2htc.com). A player picks an item base and the modifiers they want; the app prices
 the cheapest way to craft it — step routes with their odds, and the true expected cost of playing the
 craft optimally (an MDP). It also plans from an item the player already holds, reads streamers' gear and
-prices Precursor Tablets. Everything runs in the browser on a pure-TypeScript engine; the only server
-code is one function, `api/feedback.ts`.
+prices Precursor Tablets. Everything runs in the browser on a pure-TypeScript engine; there is no server
+code. **This repository is a Japanese fork** of it (see `README.ja.md`): it sends nothing anywhere.
 
 > **This file is the canonical project instructions**, version-controlled here; `../CLAUDE.md` is a stub
 > pointing at it. It holds the rules, one line each. **The reasons — the bug, the measurement, the design
@@ -63,25 +63,20 @@ npm run lint && npm run type-check && npm run type-check:engine && npm run type-
   `npx playwright install chromium` once). If it was skipped, say so.
 - Some solve tests take minutes on a loaded machine (their timeouts are 300 s): a timeout there is load
   until a re-run says otherwise.
-- Visual checks happen in the maintainer's browser (the beta preview sits behind Vercel's login): say
-  what changed on screen instead of claiming a visual pass.
+- Visual checks happen in the maintainer's browser: say what changed on screen instead of claiming a
+  visual pass.
 
 ## Branches and shipping
 
-- **Work lands on `beta`; production is `main`.** Commit, push `beta`, check CI. **`main` moves only when
-  the maintainer says so** — then fast-forward it to `beta`. Vercel builds every branch, so `beta` has its
-  own preview.
-- **Never force-push.** Two bots merge straight to `main` — prices daily (`refresh-prices.yml`), streamer
-  gear on Mondays (`refresh-streamers.yml`) — so `main` is often ahead of `beta`: merge `main` into `beta`,
-  then push. A direct push to `main` prints `remote: Bypassed rule
-  violations` — expected.
-- Check CI through the public API: `https://api.github.com/repos/Dboire9/POE2_HTC/commits/<sha>/check-runs`
-  (and `…/status` for Vercel). Unauthenticated calls are limited to 60 an hour — poll 45 s or more apart.
+- **This fork: work lands on `ja`; production is `main`** (Vercel serves `main`). `main` moves only when
+  the maintainer says so — merge a `ja` → `main` PR. The price bot (daily) and the streamer bot (Mondays)
+  merge straight to `main`, so merge `main` into `ja` before pushing when it is ahead. The original app is
+  the `upstream` remote; take its changes with `git merge upstream/main` into `ja` (README.ja.md §4).
+- **Never force-push.**
+- Check CI through the public API: `https://api.github.com/repos/suteme-dot/poe2_htc/commits/<sha>/check-runs`.
+  Unauthenticated calls are limited to 60 an hour — poll 45 s or more apart.
 - `git add -A` sweeps in everything on disk: read `git diff --cached` before committing.
-- A commit message says what changed for the player. Releases: tag `vX.Y.Z` on `main`;
-  `build-release.yml` publishes the release page from `docs/CHANGELOG.md`.
-- Branches `C` (abandoned C/WASM engine) and `static` hold history found nowhere else — never delete
-  either without asking.
+- A commit message says what changed for the player.
 
 ## Writing: UI copy, docs, comments, commit messages
 
@@ -134,12 +129,13 @@ npm run lint && npm run type-check && npm run type-check:engine && npm run type-
 - `vercel.json` takes no comments (its schema rejects unknown keys). The CSP is a response header there,
   never a `<meta>` tag.
 - **Japanese game-term names (this fork) are display only.** They come from `data/i18n/ja/` (PoE2DB, never
-  edited here) through `src/i18n/gameTerms.ts`, installed by `loadEngine`; nothing under `packages/`, no
+  edited here) and its rune supplement `data/i18n/ja-extra/` (same source, built by pairing the /us and /jp pages) through `src/i18n/gameTerms.ts`, installed by `loadEngine`; nothing under `packages/`, no
   price key, trade link or paste ever reads them. A name the tables lack stays English.
 - **Prices come from poe.ninja**, never poe2db. **The trade site is links only**: `tradeUrl` builds a
   search the player opens; nothing fetches pathofexile.com (GGG ToS §7(c)/(f)).
-- **Secrets**: the app's Sentry DSN (`VITE_SENTRY_DSN`) is public by design. The feedback inbox's
-  (`FEEDBACK_SENTRY_DSN`) is server-only — never `VITE_`, never in the repo or `.env`.
+- **The fork sends nothing** (2026-12-09): no Sentry, no analytics, no bot check, no feedback API —
+  removed, not switched off. "ご意見・要望" only opens `SITE.feedbackUrl` (`src/siteConfig.ts`); the CSP's
+  `connect-src` is `'self'`. Never link the original app's Discord, donations or issues as this site's.
 - **Keep files under ~1,000 lines.** The true-cost solver is split by phase (`markovProblem.ts`,
   `markovLattice.ts`, `markovSolve.ts`, `markovReadout.ts`; `markovFromItem.ts` only wires them): new
   solver code goes in the phase it belongs to, or a module of its own. A new panel on the gear tabs goes in
@@ -181,7 +177,6 @@ Each was built or weighed, measured and turned down; the notes say why.
 - A desktop (Electron) build: Chromium blocks module Workers from `file://`.
 - Features Exiled Exchange 2 already covers (e.g. "paste a tablet: sell or bin?").
 - An Annulment Orb in a tablet plan, or a tablet finished Magic: tablets always run with four modifiers.
-- BotID Deep Analysis: it needs a CSP change first.
 
 ## Where the reasons are — `docs/engineering-notes.md`
 
@@ -198,7 +193,7 @@ Each was built or weighed, measured and turned down; the notes say why.
 | `prices.json`, `prices.mjs`, `cost.ts`, the price bot | Prices |
 | `src/` panels, Search effort, trade links | The app |
 | `src/features/tablets/`, `src/lib/tablet*.ts` | Tablets |
-| `vercel.json`, the CSP, Sentry, `api/feedback.ts`, the daily deploy, `e2e/` | Deploy, monitoring and security |
+| `vercel.json`, the CSP, the daily deploy, `e2e/` | Deploy, monitoring and security |
 | `markovReplay.ts`, `scripts/policy-vs-mc.mts`, timings | Testing and measuring |
 
 **Keeping this useful**: learn something the hard way → the rule goes here in one line, the story in the

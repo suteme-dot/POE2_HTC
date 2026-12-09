@@ -36,21 +36,10 @@ describe('vercel.json', () => {
     }
   });
 
-  /**
-   * "Rate the app" is guarded by Vercel's BotID, whose challenge the page fetches from paths on THIS
-   * site that Vercel proxies to its own API. The paths are fixed by the `botid` package, not chosen
-   * here: if an update moved them, every rating would be refused as a bot with nothing else failing.
-   * So they are read from the installed client rather than trusted.
-   */
-  it('proxies exactly the paths the installed BotID client asks for', () => {
-    const client = readFileSync('node_modules/botid/dist/client/core/index.mjs', 'utf8');
-    const to = (destination: string) => (config.rewrites ?? []).find((r) => r.destination === destination)?.source ?? '';
-    const script = to('https://api.vercel.com/bot-protection/v1/challenge');
-    const proxy = to('https://api.vercel.com/bot-protection/v1/proxy/:path*');
-    expect(script).not.toBe('');
-    expect(client).toContain(`"${script}"`);
-    expect(proxy).toMatch(/\/:path\*$/);
-    expect(client).toContain(`"${proxy.replace(/\/:path\*$/, '')}"`);
+  // This fork has no server code and no bot check: nothing on the page posts anywhere, so there is no
+  // path to proxy. A rewrite that came back would be a route to someone else's service.
+  it('rewrites nothing', () => {
+    expect(config.rewrites ?? []).toEqual([]);
   });
 
   // The whole reason this file exists: hashed assets cached forever, the unhashed entry point never.
@@ -97,12 +86,11 @@ describe('vercel.json', () => {
       expect(csp).toMatch(/worker-src 'self'/);
     });
 
-    // Sentry is off until VITE_SENTRY_DSN is set at BUILD time (see src/lib/sentry.ts). When it is
-    // turned on, the browser posts events to <org>.ingest.sentry.io — a CSP that forgot this would
-    // silently swallow every error report, which is the exact failure error tracking exists to
-    // prevent. `connect-src` stays otherwise closed: nothing else in the app calls out.
-    it('leaves room for Sentry to report, and nothing else', () => {
-      expect(csp).toMatch(/connect-src 'self' https:\/\/\*\.sentry\.io/);
+    // The page talks to its own origin and nothing else: this fork sends no error reports and no
+    // analytics, so `connect-src` admits no other host. One that reappeared would be a new place the
+    // page sends data to.
+    it('lets the page connect to its own origin only', () => {
+      expect(csp).toMatch(/connect-src 'self';/);
     });
 
     it('carries no dev-only or retired-backend allowances', () => {
@@ -151,7 +139,7 @@ describe('index.html says what the page is without JavaScript', () => {
   });
 
   it('names the product and what it does', () => {
-    expect(visibleText).toMatch(/POE2HTC/);
+    expect(visibleText).toMatch(/PoE2 クラフト計算/);
     expect(visibleText).toMatch(/Path of Exile 2/);
     expect(visibleText).toMatch(/クラフト/);
   });

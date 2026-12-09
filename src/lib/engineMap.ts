@@ -129,8 +129,8 @@ export function modTextAtTier(mod: EngineMod, tierDisplay: number): string {
 export const modLabel = (mod: Pick<EngineMod, 'text' | 'textJa'>): string => mod.textJa ?? mod.text;
 
 /** `textJa` for a mod, as an optional field: absent when the table has no Japanese for it. */
-const textJaOf = (id: string): { textJa?: string } => {
-  const ja = modTextJa(id);
+const textJaOf = (id: string, en: string): { textJa?: string } => {
+  const ja = modTextJa(id, en);
   return ja === undefined ? {} : { textJa: ja };
 };
 
@@ -157,7 +157,7 @@ export function toEngineMod(data: PatchData, modId: string, type: 'prefix' | 'su
     })
     .sort((a, b) => a.display - b.display);
   return {
-    id: mod.id, text: mod.text ?? mod.id, ...textJaOf(mod.id), type, family: mod.family,
+    id: mod.id, text: mod.text ?? mod.id, ...textJaOf(mod.id, mod.text ?? mod.id), type, family: mod.family,
     ...(mod.families && mod.families.length > 1 ? { families: mod.families } : {}),
     // A rune-pool modifier is `normal` to the engine and its own thing to a player: it is on offer
     // only because a rune is socketed, and the picker has to say so. `mod.rune` is the marker

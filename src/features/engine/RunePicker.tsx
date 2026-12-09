@@ -1,3 +1,4 @@
+import { currencyJa, runePoolJa } from '../../i18n/gameTerms.ts';
 import React from 'react';
 import { RUNES, type Rune } from '../../../packages/engine/src/runes.ts';
 import { t } from '../../i18n/index.ts';
@@ -36,7 +37,7 @@ const titled = (tag: string): string => tag.charAt(0).toUpperCase() + tag.slice(
  */
 const effectOf = (rune: Rune): string =>
   rune.effect.kind === 'pool'
-    ? t('{tag} modifiers to be rolled on it', { tag: titled(rune.effect.tag) })
+    ? t('{tag} modifiers to be rolled on it', { tag: runePoolJa(rune.effect.tag) ?? titled(rune.effect.tag) })
     : EFFECT[rune.id] ?? '';
 
 const RunePicker: React.FC<{
@@ -66,7 +67,8 @@ const RunePicker: React.FC<{
               onChange={() => toggle(r.id)}
               className="h-4 w-4 accent-amber-500"
             />
-            <span>{r.name}</span>
+            {/* The English name rides in the title: the trade site searches by it. */}
+            <span title={currencyJa(r.name) === undefined ? undefined : r.name}>{currencyJa(r.name) ?? r.name}</span>
             <span className="text-xs text-muted-foreground">— {effectOf(r)}</span>
           </label>
         ))}

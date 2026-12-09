@@ -144,12 +144,12 @@ describe.each(Object.entries(GUIDES))('the real guide (%s)', (_lang, file) => {
     for (const t of tables) expect(t.k === 'table' && t.head.length).toBeGreaterThan(0);
   });
 
-  // Nested inline is real here: `**[poe2htc.com](https://poe2htc.com)**` is bold wrapping a link.
+  // Nested inline is real here: the intro bolds a link (`**[name](url)**`), which must keep both.
   it('keeps a link nested inside bold', () => {
     const intro = nodes.find((n) => n.k === 'p');
-    expect(intro && plain(intro.k === 'p' ? intro.v : [])).toContain('poe2htc.com');
-    const hrefs = hrefsOf(nodes);
-    expect(hrefs).toContain('https://poe2htc.com');
+    const strong = intro?.k === 'p' ? intro.v.find((x) => x.k === 'strong') : undefined;
+    expect(strong?.k === 'strong' && strong.v.some((x) => x.k === 'link')).toBe(true);
+    expect(hrefsOf(nodes).some((h) => h.startsWith('https://'))).toBe(true);
   });
 
   // A guard against TOC drift, and it has already caught one: the heading "Why this tab reads

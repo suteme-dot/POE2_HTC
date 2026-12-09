@@ -17,6 +17,19 @@ export interface ModTerms {
   readonly tiers?: Readonly<Record<string, string>>;
 }
 
+/**
+ * The supplementary rune table (`data/i18n/ja-extra/runes.json`): names the main tables lack, taken from
+ * the same PoE2DB pages in English and Japanese. Rune-pool modifiers are keyed by their English text,
+ * because the same modifier sits under a different id on every base.
+ */
+export interface RuneTerms {
+  readonly names: Readonly<Record<string, string>>;
+  /** By the pool's tag in the app (`destruction`). */
+  readonly pools: Readonly<Record<string, string>>;
+  readonly modText: Readonly<Record<string, string>>;
+  readonly tiers: Readonly<Record<string, string>>;
+}
+
 export interface GameTermTables {
   /** By mod id (`mods[].id` in the patch data). */
   readonly mods: Readonly<Record<string, ModTerms>>;
@@ -26,6 +39,7 @@ export interface GameTermTables {
   readonly itemClasses: Readonly<Record<string, string>>;
   /** By the English item name ("Orb of Transmutation", "Omen of Whittling"). */
   readonly currencies: Readonly<Record<string, string>>;
+  readonly runes?: RuneTerms;
 }
 
 /** The files as they sit in `data/i18n/ja/`. */
@@ -44,9 +58,17 @@ export function installGameTerms(next: GameTermTables | null): void {
   missing.clear();
 }
 
-export function gameTermsFromFiles(mods: ModsTermFile, bases: BasesTermFile, currencies: CurrenciesTermFile): GameTermTables {
-  return { mods: mods.mods, bases: bases.bases, itemClasses: bases.itemClasses, currencies: currencies.names };
+export function gameTermsFromFiles(
+  mods: ModsTermFile, bases: BasesTermFile, currencies: CurrenciesTermFile, runes?: RuneTerms,
+): GameTermTables {
+  return {
+    mods: mods.mods, bases: bases.bases, itemClasses: bases.itemClasses, currencies: currencies.names,
+    ...(runes ? { runes } : {}),
+  };
 }
+
+/** The app writes some names with a typographic apostrophe ("Astrid’s"); the tables use a plain one. */
+const plain = (en: string): string => en.replace(/[’‘]/g, "'");
 
 export const gameTermsInstalled = (): boolean => tables !== null;
 
@@ -73,14 +95,21 @@ function miss(kind: string, key: string): undefined {
 
 // ── Lookups: each answers undefined when the table has no name ───────────────
 
-export function modTextJa(id: string): string | undefined {
+/** A modifier's Japanese text, by id; a rune-pool modifier, by its English text (`en`). */
+export function modTextJa(id: string, en?: string): string | undefined {
   if (tables === null) return undefined;
-  return tables.mods[id]?.text ?? miss('mod text', id);
+  return tables.mods[id]?.text ?? (en === undefined ? undefined : tables.runes?.modText[en]) ?? miss('mod text', id);
 }
 
 export function tierNameJa(id: string, enName: string): string | undefined {
   if (tables === null) return undefined;
-  return tables.mods[id]?.tiers?.[enName] ?? miss('tier name', `${id} · ${enName}`);
+  return tables.mods[id]?.tiers?.[enName] ?? tables.runes?.tiers[enName] ?? miss('tier name', `${id} · ${enName}`);
+}
+
+/** A rune-pool's name ("destruction" → デストラクション). */
+export function runePoolJa(tag: string): string | undefined {
+  if (tables === null) return undefined;
+  return tables.runes?.pools[tag] ?? miss('rune pool', tag);
 }
 
 export function baseJa(en: string): string | undefined {
@@ -93,15 +122,17 @@ export function itemClassJa(en: string): string | undefined {
   return tables.itemClasses[en] ?? miss('item class', en);
 }
 
+/** An item by its English name: orbs, omens, essences, bones — and runes, from either table. */
 export function currencyJa(en: string): string | undefined {
   if (tables === null) return undefined;
-  return tables.currencies[en] ?? miss('currency', en);
+  const key = plain(en);
+  return tables.currencies[en] ?? tables.currencies[key] ?? tables.runes?.names[key] ?? miss('currency', en);
 }
 
 // ── Display helpers: Japanese where the table has it, the English otherwise ──
 
 /** A modifier's text for display. */
-export const modName = (id: string, en: string): string => modTextJa(id) ?? en;
+export const modName = (id: string, en: string): string => modTextJa(id, en) ?? en;
 
 /** A tier's name for display. */
 export const tierName = (id: string, en: string): string => tierNameJa(id, en) ?? en;
@@ -121,7 +152,7 @@ export function fillHashes(text: string, values: readonly string[]): string {
  * one line with numbers, fills the Japanese.
  */
 export function modNameWithValues(id: string, en: string, values: readonly string[]): string {
-  const ja = modTextJa(id);
+  const ja = modTextJa(id, en);
   if (values.length === 0) return ja ?? en;
   if (ja === undefined) return fillHashes(en, values);
   const linesWithValues = ja.split('\n').filter((l) => l.includes('#')).length;

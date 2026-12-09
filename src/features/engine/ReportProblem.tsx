@@ -7,8 +7,7 @@ import { loadEngine, priceBasis } from '../../lib/engine';
 import { t } from '../../i18n/index.ts';
 import { tx } from '../../i18n/tx.ts';
 
-export const DISCORD_URL = 'https://discord.gg/RvxCWyFF3D';
-export const ISSUES_URL = 'https://github.com/Dboire9/POE2_HTC/issues/new';
+import { SITE } from '../../siteConfig.ts';
 
 /**
  * "Report a problem" — a report the user can paste anywhere, with the craft attached.
@@ -18,8 +17,7 @@ export const ISSUES_URL = 'https://github.com/Dboire9/POE2_HTC/issues/new';
  * entire workspace into a link (the Copy-link button), so the report carries one and a maintainer can
  * reproduce the exact state in a click.
  *
- * It is a COPYABLE BLOCK rather than a prefilled `issues/new?body=…` URL, deliberately: most players
- * have no GitHub account, and the same text works in Discord. It also means the report's length stops
+ * It is a COPYABLE BLOCK, deliberately: the same text works in the feedback form, a chat or a message. It also means the report's length stops
  * mattering, which a URL's would not.
  *
  * NOT A MODAL. There is no dialog primitive in this project and nothing else here renders one, so a
@@ -37,7 +35,7 @@ export function reportBody(
   version: string, url: string, userAgent: string, basis?: { patch?: string; asOf?: string },
 ): string {
   const build = [
-    `POE2HTC v${version}`,
+    `${SITE.name} v${version}`,
     basis?.patch ? `patch ${basis.patch}` : null,
     basis?.asOf ? `prices as of ${basis.asOf}` : null,
   ].filter(Boolean).join(' · ');
@@ -111,22 +109,18 @@ const ReportProblem: React.FC<{ version: string; open: boolean; onClose: () => v
         readOnly
         value={body}
         rows={9}
-        aria-label={t('Problem report — copy this and paste it into Discord or GitHub')}
+        aria-label={t('Problem report — copy this and paste it into the feedback form')}
         className="w-full rounded-md border border-input bg-background p-2 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-ring"
       />
       <div className="flex flex-wrap items-center gap-2">
         <Button onClick={() => void copy()} size="sm">{t('Copy report')}</Button>
-        <a
-          href={DISCORD_URL} target="_blank" rel="noopener noreferrer"
-          className="text-xs underline text-muted-foreground hover:text-foreground"
-        >
-          {t('Paste in Discord')}</a>
-        <a
-          href={ISSUES_URL} target="_blank" rel="noopener noreferrer"
-          className="text-xs underline text-muted-foreground hover:text-foreground"
-        >
-          {t('Open a GitHub issue')}</a>
-        <span className="text-[11px] text-muted-foreground">{t('— Discord needs no account.')}</span>
+        {SITE.feedbackUrl !== '' && (
+          <a
+            href={SITE.feedbackUrl} target="_blank" rel="noopener noreferrer"
+            className="text-xs underline text-muted-foreground hover:text-foreground"
+          >
+            {t('Paste it into the feedback form')}</a>
+        )}
       </div>
     </Card>
   );

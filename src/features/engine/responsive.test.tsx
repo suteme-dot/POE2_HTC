@@ -62,11 +62,10 @@ describe('the header actions survive a narrow screen', () => {
   // Hiding a button's TEXT at narrow widths leaves the emoji as its accessible name — a screen reader
   // would announce "💬". Every action states its own name instead, and the emoji is decorative.
   it('names every action explicitly rather than leaning on emoji text', () => {
-    for (const label of [
-      'Rate the app', 'What do you want next?', 'Report a problem', 'Join the Discord community', 'Support the project',
-    ]) {
+    for (const label of ['Feedback and requests — opens a form', 'Report a problem']) {
       expect(app).toContain(`aria-label={t('${label}')}`);
     }
+    expect(app).toContain("aria-label={t('Version {version} — open this site’s source'");
     expect(app).toContain('aria-hidden="true"');
   });
 });

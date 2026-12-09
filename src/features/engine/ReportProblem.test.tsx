@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import ReportProblem, { reportBody, DISCORD_URL, ISSUES_URL } from './ReportProblem';
+import ReportProblem, { reportBody } from './ReportProblem';
+import { SITE } from '../../siteConfig.ts';
 import { decodeWorkspace, getWorkspace, shareUrl } from '../../lib/workspace';
 import { loadPatch } from '../../../packages/engine/src/loadPatch.ts';
 
@@ -18,7 +19,7 @@ vi.mock('../../lib/engine', async (orig) => ({
 describe('the report body', () => {
   it('carries the version, the workspace link and the browser', () => {
     const body = reportBody('9.9.9', 'https://x/?s=abc', 'TestAgent/1.0', { patch: '0.5.0', asOf: '2026-08-22' });
-    expect(body).toContain('POE2HTC v9.9.9');
+    expect(body).toContain(`${SITE.name} v9.9.9`);
     expect(body).toContain('patch 0.5.0');
     expect(body).toContain('prices as of 2026-08-22');
     expect(body).toContain('Workspace: https://x/?s=abc');
@@ -31,7 +32,7 @@ describe('the report body', () => {
   // Guessing a patch is worse than omitting one: a wrong patch sends a maintainer down the wrong path.
   it('omits provenance rather than inventing it when the engine has not loaded', () => {
     const body = reportBody('9.9.9', 'https://x/?s=abc', 'TestAgent/1.0', undefined);
-    expect(body).toContain('POE2HTC v9.9.9');
+    expect(body).toContain(`${SITE.name} v9.9.9`);
     expect(body).not.toMatch(/patch/i);
     expect(body).not.toMatch(/prices as of/i);
   });
@@ -60,14 +61,13 @@ describe('the panel', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('shows the report in a labelled, copyable box and offers both channels', async () => {
+  it('shows the report in a labelled, copyable box, and points at no other site’s channels', async () => {
     render(<ReportProblem version="9.9.9" open onClose={() => {}} />);
-    const box = await screen.findByRole('textbox', { name: /Discord または GitHub に貼り付け/ });
-    expect((box as HTMLTextAreaElement).value).toContain('POE2HTC v9.9.9');
+    const box = await screen.findByRole('textbox', { name: /ご意見フォームなどに貼り付け/ });
+    expect((box as HTMLTextAreaElement).value).toContain(`${SITE.name} v9.9.9`);
     expect((box as HTMLTextAreaElement).value).toContain('Workspace: http');
-    // Discord needs no account, so it must be offered alongside GitHub rather than instead of it.
-    expect(screen.getByRole('link', { name: /Discord/i })).toHaveAttribute('href', DISCORD_URL);
-    expect(screen.getByRole('link', { name: /GitHub issue/i })).toHaveAttribute('href', ISSUES_URL);
+    // The original app's Discord and GitHub issues are not this site's to send people to.
+    expect(screen.queryByRole('link', { name: /Discord|GitHub/i })).toBeNull();
   });
 
   // Clipboard is permission-gated and absent over plain http. The text is already on screen, so a
